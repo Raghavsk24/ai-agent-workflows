@@ -1,2 +1,2 @@
-# my-claude-skills
-Workflow automations and skills for Claude
+# AI-Agent-Skill
+AI Workflows, Automations and Skills
