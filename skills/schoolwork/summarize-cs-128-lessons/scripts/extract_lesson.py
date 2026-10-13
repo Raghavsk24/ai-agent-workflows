@@ -1,21 +1,9 @@
 #!/usr/bin/env python3
-"""Extract the summarizable content of a CS 128 lesson page saved from cs128.org.
+"""Extract a saved CS 128 lesson page into Markdown the agent summarizes.
 
-Usage:
-    python extract_lesson.py LESSON.html --out WORK_DIR
+Usage: python extract_lesson.py LESSON.html --out WORK_DIR
 
-Reads from the first section after "Learning Objectives" through the "Summary"
-section, and stops at "Programming Activity" or "Additional Practice".
-
-Writes to WORK_DIR:
-    lesson_source.md  the in-bounds lesson in reading order: section headings with
-                      per-section length budgets, prose, code, tables, markers for
-                      figures, activities, and runnable programs, and the Summary
-                      section as a checklist
-    lesson.json       title, sections, character counts, targets, figures,
-                      activities, runnables (read by build_summary.py)
-    figures/          figure-NN.svg for every diagram that could be copied
-
+Writes lesson_source.md, lesson.json, and figures/ to WORK_DIR.
 Requires: pip install beautifulsoup4
 """
 
@@ -31,10 +19,10 @@ try:
 except ImportError:
     sys.exit("beautifulsoup4 is not installed. Run: pip install beautifulsoup4")
 
-# Share of the lesson's text characters that each summary depth targets.
+# Summary length per depth, as a fraction of the lesson's text.
 DEPTH_FRACTIONS = {"in-depth": 1 / 3, "standard": 1 / 4, "lightweight": 1 / 6}
 
-# Readable names for the site's interactive widgets, keyed by their first cs128-* class.
+# Display names for the site's activity widgets.
 ACTIVITY_KINDS = {
     "cs128-memory-diagram": "Memory diagram trace",
     "cs128-output-predictor": "Output prediction",
@@ -46,19 +34,16 @@ ACTIVITY_KINDS = {
     "cs128-interface-explorer": "Interface explorer",
 }
 
-# Widgets that draw memory diagrams step by step. The page's JavaScript draws each
-# step, so they can't be copied as images; they are reported as diagrams to view.
+# Activities that animate memory diagrams; the page's JavaScript draws them, so they can't be copied.
 VISUAL_ACTIVITIES = {"cs128-memory-diagram", "cs128-parameter-contrast", "cs128-grid-explorer"}
 
-# Widget prompts that only restate the activity type ("What does this program print?").
+# Prompts too generic to describe an activity.
 GENERIC_PROMPT = re.compile(r"^(what does this program print|what happens when|does this program compile)", re.I)
 
-# A sentence with one of these verbs states what an activity asks the student to do.
+# Verbs that mark the sentence stating an activity's task.
 TASK_VERBS = re.compile(r"\b(predict|step through|determine|identify|choose|classify|select|compare|decide)\b", re.I)
 
-# Light-theme colors for the CSS variables the site's memory diagrams draw with, so a
-# copied diagram renders on its own. The --md-* values come from the page's
-# .cs128-memory-diagram rules; the --bs-* values are Bootstrap 5's light theme.
+# Light-theme colors for the CSS variables in the site's diagrams, so copied SVGs render alone.
 SVG_VAR_COLORS = {
     "--md-ink": "#212529", "--md-muted": "#6c757d", "--md-scope-dash": "#adb5bd",
     "--md-new": "#0a58ca", "--md-hop-0": "#0072b2", "--md-hop-1": "#b84f00",
@@ -66,27 +51,26 @@ SVG_VAR_COLORS = {
     "--bs-body-color": "#212529", "--bs-secondary-color": "#6c757d",
     "--bs-border-color": "#dee2e6", "--bs-primary": "#0d6efd",
 }
-DEFAULT_INK = "#212529"  # any other CSS variable falls back to body text color
 
-# Elements skipped entirely when walking lesson prose.
+# Fallback color for unknown CSS variables.
+DEFAULT_INK = "#212529"
+
+# Tags ignored while reading lesson text.
 SKIP_TAGS = {"script", "style", "button", "nav", "noscript", "template", "hr", "form", "input"}
 
-# Activity descriptions in the report are cut to this many characters to stay scannable.
+# Max length of an activity description in the report.
 LEAD_IN_MAX = 200
 
-# Code blocks at least this many lines long are printed once; later copies become a
-# one-line reference (runnables and activities often repeat the same header file).
+# Repeated code blocks this long or longer are printed once.
 DEDUP_MIN_LINES = 4
 
-
-# ---------------------------------------------------------------- text helpers
 
 def norm(text):
     return re.sub(r"\s+", " ", text).strip()
 
 
 def code_span(text):
-    """Wrap text as a Markdown inline code span, widening the fence around backticks."""
+    """Wrap text in backticks, widening them if the text has backticks."""
     if not text:
         return ""
     fence = "`"
@@ -97,7 +81,7 @@ def code_span(text):
 
 
 def inline(node, md=True):
-    """Render a node's inline content as Markdown (md=True) or plain text."""
+    """Inline content of a node as Markdown or plain text."""
     out = []
     for child in node.children:
         if isinstance(child, Comment):
@@ -128,7 +112,7 @@ def inline(node, md=True):
 
 
 def code_text(pre):
-    """Source text of a <pre> block without Prism line-number or prompt decorations."""
+    """Code from a <pre> block, minus line numbers and prompts."""
     code = pre.find("code") or pre
     parts = []
     for node in code.descendants:
@@ -151,7 +135,7 @@ def split_sentences(text):
 
 
 def first_sentences(text, limit=LEAD_IN_MAX):
-    """The opening sentences of text, at most `limit` characters, never cut mid-word."""
+    """Leading sentences up to `limit` characters, never cut mid-word."""
     text = norm(text)
     if len(text) <= limit:
         return text
@@ -162,14 +146,15 @@ def first_sentences(text, limit=LEAD_IN_MAX):
         out = f"{out} {sentence}".strip()
     if not out:
         out = text[:limit].rsplit(" ", 1)[0].rstrip(",;:") + "..."
-    if out.count("`") % 2:  # cut inside a code span: drop the unclosed span
+
+    # Cut fell inside a code span: drop it.
+    if out.count("`") % 2:
         out = out[: out.rfind("`")].rstrip(" ,;:") + "..."
     return out
 
 
 def lead_in(paragraph, limit=LEAD_IN_MAX):
-    """Describe an activity from the paragraph before it: its opening sentences, or, when
-    a later sentence states the task, the opening sentence plus that task sentence."""
+    """Activity description: the paragraph's first sentence plus its task sentence."""
     sentences = split_sentences(paragraph)
     if not sentences:
         return ""
@@ -189,7 +174,7 @@ def classes(el):
 
 
 def standalone_svg(markup):
-    """Make page SVG render on its own: namespace, concrete colors, white background."""
+    """Make a page SVG standalone: namespace, real colors, white background."""
     if "xmlns=" not in markup.split(">", 1)[0]:
         markup = markup.replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"', 1)
 
@@ -208,8 +193,6 @@ def standalone_svg(markup):
     return markup
 
 
-# ---------------------------------------------------------------- extraction
-
 class Lesson:
     def __init__(self, raw, soup, html_path):
         self.raw = raw
@@ -224,12 +207,17 @@ class Lesson:
         self.figures = []
         self.activities = []
         self.runnables = []
-        self.seen_code = {}         # code text -> where it was first printed
-        self.state = "before"       # before -> objectives -> content -> summary -> done
-        self.current = None
-        self.last_md = ""           # most recent paragraph (Markdown): the next activity's lead-in
 
-    # --- bounds -------------------------------------------------------------
+        # Code already printed, mapped to where.
+        self.seen_code = {}
+
+        # before -> objectives -> content -> summary -> done
+        self.state = "before"
+        self.current = None
+
+        # Last paragraph seen, used to describe the next activity.
+        self.last_md = ""
+
 
     @staticmethod
     def h2_key(h2):
@@ -258,7 +246,7 @@ class Lesson:
         return self.state in ("content", "summary") and self.current is not None
 
     def add(self, chunk, text=""):
-        """Append a Markdown chunk; `text` is its plain prose, counted toward the lesson total."""
+        """Add a Markdown chunk; `text` counts toward the lesson length."""
         self.current["chunks"].append(chunk)
         plain = norm(text)
         self.current["text_chars"] += len(plain)
@@ -266,7 +254,7 @@ class Lesson:
             self.current["summary_md"].append(chunk)
 
     def code_block(self, code, lang, filename, where):
-        """A fenced block, or a one-line pointer if the same code was already printed."""
+        """Fenced code, or a pointer to an earlier identical copy."""
         body = code.rstrip("\n")
         label = f"File: {filename}" if filename else "Code"
         if body.count("\n") + 1 >= DEDUP_MIN_LINES:
@@ -282,13 +270,14 @@ class Lesson:
     def here(self):
         return f"section '{self.current['name']}'"
 
-    # --- walking ------------------------------------------------------------
 
     def run(self):
         blocks = self.soup.select("div.page-blocks > section") or self.soup.select("section.block")
         proses = [p for b in blocks for p in b.select("div.prose")]
         if not any(self.is_objectives(h) for p in proses for h in p.find_all("h2", recursive=False)):
-            self.state = "objectives"   # no objectives heading: start at the first section heading
+
+            # No Learning Objectives heading: start at the first section.
+            self.state = "objectives"
         for block in blocks:
             if self.state == "done":
                 break
@@ -377,7 +366,7 @@ class Lesson:
             self.walk_nested(el)
 
     def walk_nested(self, el):
-        """Unknown containers (div, details, section): process their children in place."""
+        """Read the children of an unrecognized container."""
         for child in list(el.children):
             if isinstance(child, Comment):
                 continue
@@ -390,7 +379,6 @@ class Lesson:
                 elif self.collecting:
                     self.element(child)
 
-    # --- prose structures ---------------------------------------------------
 
     def list_md(self, lst, depth=0):
         lines, texts = [], []
@@ -419,10 +407,9 @@ class Lesson:
         lines += ["| " + " | ".join(r) + " |" for r in rows[1:]]
         self.add("\n".join(lines), " ".join(texts))
 
-    # --- diagrams -----------------------------------------------------------
 
     def raw_svg(self, svg):
-        """The SVG exactly as written in the file (keeps case-sensitive names such as viewBox)."""
+        """SVG markup as written in the file (keeps viewBox casing)."""
         if svg.sourceline is None:
             return str(svg)
         start = self.line_starts[svg.sourceline - 1] + svg.sourcepos
@@ -473,7 +460,7 @@ class Lesson:
             self.failed_figure(title or "Figure", reason)
 
     def drawn_diagram(self, el):
-        """A static diagram the page draws (memory diagrams): copy its SVG."""
+        """Copy the SVG of a static memory diagram."""
         cap = el.select_one(".md-caption")
         caption = norm(el.get("data-caption") or (cap.get_text(" ") if cap else "")).replace("`", "")
         sr = el.select_one(".cs128i-sr-only")
@@ -485,7 +472,6 @@ class Lesson:
             self.failed_figure(caption or "Diagram", "the page draws it with HTML and CSS, which can't be copied "
                                "as an image", first_sentences(el.get_text(" "), 300))
 
-    # --- activities ---------------------------------------------------------
 
     @staticmethod
     def is_activity(el):
@@ -536,7 +522,9 @@ class Lesson:
                 files = []
             for f in files if isinstance(files, list) else []:
                 code, name = f.get("code", ""), f.get("name")
-                if "{&}" in code:  # the & the activity toggles: absent by value, present by reference
+
+                # {&} marks an & the activity toggles on and off.
+                if "{&}" in code:
                     for form, amp in (("by value", ""), ("by reference", "&")):
                         label = f"{name} ({form})" if name else form
                         blocks.append(self.code_block(code.replace("{&}", amp), "cpp", label, where))
@@ -560,7 +548,7 @@ class Lesson:
         self.add(chunk)
 
     def activity_block(self, block):
-        """An exercise block placed inside the lesson body, before the Summary."""
+        """An exercise block inside the lesson body."""
         title_el = block.select_one(".block-title, h3, h4")
         label_el = block.select_one(".text-label")
         title = norm(title_el.get_text(" ")) if title_el else re.sub(r"-\d+$", "", block.get("id") or "").replace("-", " ")
@@ -573,8 +561,6 @@ class Lesson:
                                 "prompt": title, "lead_in": lead_in(inline(first_p)) if first_p else ""})
         self.add(f"> **[ACTIVITY {n} · {kind}]** {title}")
 
-
-# ---------------------------------------------------------------- output
 
 def write_figures(figures, out_dir):
     fig_dir = out_dir / "figures"
@@ -634,7 +620,8 @@ def main():
     checklist = split_sentences(" ".join(summary["summary_md"])) if summary else []
     text_chars = sum(s["text_chars"] for s in lesson.sections)
     targets = {k: round(text_chars * v) for k, v in DEPTH_FRACTIONS.items()}
-    # The note has no Summary section, so the content sections share the whole target.
+
+    # The note has no Summary section, so content sections split the whole target.
     content_chars = sum(s["text_chars"] for s in content) or 1
     for s in content:
         s["budgets"] = {k: round(t * s["text_chars"] / content_chars) for k, t in targets.items()}

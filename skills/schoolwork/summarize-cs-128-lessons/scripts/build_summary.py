@@ -1,17 +1,10 @@
 #!/usr/bin/env python3
-"""Validate a drafted CS 128 lesson summary and assemble the final Markdown note.
+"""Check a drafted lesson summary and write the finished note.
 
-Usage:
-    python build_summary.py DRAFT.md --work WORK_DIR --depth in-depth \
-        --number 31 --date 10/14/2026 --out OUTPUT_DIR
+Usage: python build_summary.py DRAFT.md --work WORK_DIR --depth in-depth --number 31 --date 10/14/2026 --out OUT_DIR
 
-DRAFT.md is the summary body: one "## <section>" per lesson section, in lesson
-order, with a line containing only {{FIGURE n}} wherever a diagram goes. The
-properties block and the "# <lesson title>" line are added here.
-
-On success prints "WROTE <path>" and exits 0. Otherwise prints every problem,
-writes nothing, and exits 1. Either way prints the activity list and any
-diagrams that could not be copied, and saves that report to WORK_DIR/report.md.
+Prints WROTE <path> on success; otherwise prints every problem and writes nothing.
+Always prints the activity report and saves it to WORK_DIR/report.md.
 """
 
 import argparse
@@ -22,26 +15,22 @@ import re
 import sys
 from pathlib import Path
 
-# A summary passes when its text length is within this fraction of the depth target.
-# The user's three reference in-depth summaries land at 1.02x-1.19x of target; the
-# rejected ones land at 0.46x-0.80x and also skip sections.
+# Allowed distance from the length target (user's good examples: 1.02x-1.19x).
 LENGTH_TOLERANCE = 0.20
 
-# A section's budget is its share of the target, in proportion to its text. In the
-# user's reference summaries, well-covered sections land at 0.69x-2.51x of budget (short,
-# definition-heavy sections compress least), so below 0.5x a section has become a stub.
+# Sections under this fraction of their budget are flagged as stubs (good examples: 0.69x+).
 THIN_SECTION = 0.5
 
 DEPTH_FRACTIONS = {"in-depth": 1 / 3, "standard": 1 / 4, "lightweight": 1 / 6}
 
 PROPERTIES = {"Class": "CS 128", "Professor": "Michael Nowak", "Subject": "Computer Science"}
 
-# Phrases that point at the lesson page's widgets instead of standing alone as notes.
+# Phrases that refer to the lesson page instead of the note.
 PAGE_REFERENCES = re.compile(
     r"\b(step through|press next|interactive|the activity|this activity|the runnable|"
     r"click|predict (what|the|which)|run it|try it)\b", re.I)
 
-# At most this many unmatched code lines are listed, so one bad paste doesn't bury the rest.
+# Max unmatched code lines listed in one warning.
 MAX_CODE_WARNINGS = 8
 
 FIGURE_LINE = re.compile(r"^\s*\{\{\s*FIGURE\s+(\d+)\s*\}\}\s*$")
@@ -52,13 +41,12 @@ MIME = {".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".jp
 
 
 def key(text):
-    """Loose heading identity: ignores Markdown marks, case, and spacing."""
+    """Heading key that ignores Markdown marks, case, and spacing."""
     return re.sub(r"\s+", " ", re.sub(r"[`*_]", "", text)).strip().lower()
 
 
 def text_chars(lines):
-    """Prose characters, counted the way extract_lesson.py counts the lesson:
-    no code blocks, headings, figures, or Markdown syntax."""
+    """Prose characters, counted like the extractor: no code, headings, or markup."""
     out, in_code = [], None
     for line in lines:
         m = FENCE.match(line)
@@ -88,7 +76,7 @@ def safe_filename(title):
 
 
 def drop_comments(lines):
-    """Remove HTML comments outside code, such as budget notes copied from lesson_source.md."""
+    """Drop HTML comments outside code."""
     out, in_code, in_comment = [], None, False
     for line in lines:
         if in_comment:
@@ -114,7 +102,7 @@ def drop_comments(lines):
 
 
 def strip_preamble(lines):
-    """Drop a properties block and a leading '# title' line if the draft included them."""
+    """Drop a leading properties block and '# title' line."""
     i = 0
     while i < len(lines) and not lines[i].strip():
         i += 1
@@ -131,7 +119,7 @@ def strip_preamble(lines):
 
 
 def lesson_code_lines(work):
-    """Every code line in lesson_source.md, stripped: fenced blocks and inline code spans."""
+    """All code lines and inline code in lesson_source.md."""
     path = work / "lesson_source.md"
     if not path.is_file():
         return None
@@ -158,7 +146,9 @@ def check(body, meta, depth, lesson_code=None):
     current_body = None
     in_code = None
     first_heading_seen = False
-    unmatched, outputs = [], False  # code lines not in the lesson; inside a "// Prints" tail
+
+    # Code lines not found in the lesson; whether we're past a // Prints line.
+    unmatched, outputs = [], False
     for no, line in enumerate(body, 1):
         m = FENCE.match(line)
         if m:
@@ -260,9 +250,11 @@ def check(body, meta, depth, lesson_code=None):
     length = (f"Length: {chars:,} text characters = {chars / lesson_chars:.2f} of the lesson's "
               f"{lesson_chars:,} ({depth} target {target:,}; accepted {low:,}-{high:,}).")
 
-    # A section's budget is its share of the target, from the extractor (sums to the target).
+    # Each section's budget, from the extractor.
     content_chars = sum(s["text_chars"] for s in sections) or 1
-    rows = []  # (section name, characters in the draft, budget)
+
+    # (section, draft characters, budget)
+    rows = []
     for idx, sec_body in seen_sections:
         s = sections[idx]
         budget = s.get("budgets", {}).get(depth, target * s["text_chars"] / content_chars)
@@ -294,8 +286,7 @@ def section_table(rows):
 
 
 def tab_indent(lines):
-    """Rewrite nested-bullet indentation as one tab per level, as in the user's notes.
-    The draft may indent with spaces (any consistent width) or tabs."""
+    """Convert nested-bullet indentation (spaces or tabs) to one tab per level."""
     def width(ws):
         return len(ws.expandtabs(4))
 
@@ -374,7 +365,7 @@ def assemble(body, meta, work, number, date):
 
 
 def report(meta, placed):
-    """The activity list and diagram notes the user gets in chat, in page order."""
+    """The activity list and diagram notes for the chat reply."""
     lines = []
     acts, runs, figs = meta["activities"], meta["runnables"], meta["figures"]
     if acts:
