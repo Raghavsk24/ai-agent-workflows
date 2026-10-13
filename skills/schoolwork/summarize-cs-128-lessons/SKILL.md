@@ -5,7 +5,7 @@ description: Summarizes a CS 128 lesson page saved from cs128.org (.html) into a
 
 # Summarizing CS 128 lessons
 
-A standard CS 128 lesson at UIUC takes 1.5-2 hours to read. This skill enables an agent to generate a summary of that lesson while keeping the core outline, content, programming snippets and diagrams. Upload the lesson as a `.html` file and the agent will produce a markdown file as a summary of the lesson. Open the `.md` file on an application like Obsidian to read through it.
+A standard CS 128 lesson at UIUC takes 1.5-2 hours to read. This skill enables an agent to generate a summary of that lesson while keeping the core outline, content, programming snippets and diagrams. Upload the lesson as a `.html` file and the agent will produce a markdown file as a summary of the lesson. Open the `.md` file on an application like Obsidian to read through it.Choose whether the agent generates an in-depth summary, standard or lightweight summary of the lesson. 
 
 ## Workflow
 
