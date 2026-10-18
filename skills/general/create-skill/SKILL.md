@@ -1,6 +1,6 @@
 ---
-name: write-agent-skill
-description: Writes, restructures, and reviews SKILL.md files for agent skills following Anthropic's skill authoring best practices, covering the name and description fields, concise body writing, degrees of freedom, progressive disclosure with reference files, workflows, bundled scripts, and evaluations. Use when creating a new skill, turning a repeated workflow into a skill, editing or splitting an existing SKILL.md, writing a skill's name or description, or reviewing a skill before sharing it.
+name: create-skill
+description: Create, restructures, and reviews SKILL.md files for agent skills following Anthropic's skill authoring best practices, covering the name and description fields, concise body writing, degrees of freedom, progressive disclosure with reference files, workflows, bundled scripts, and evaluations. Use when creating a new skill, turning a repeated workflow into a skill, editing or splitting an existing SKILL.md, writing a skill's name or description, or reviewing a skill before sharing it.
 ---
 
 # Writing agent skills
@@ -78,7 +78,7 @@ description: Extracts text and tables from PDF files, fills forms, and merges do
 
 - Maximum 64 characters; lowercase letters, numbers, and hyphens only.
 - No XML tags. Must not contain the reserved words "anthropic" or "claude".
-- Use one naming pattern across the collection. Gerund form (`processing-pdfs`) is preferred; noun phrases (`pdf-processing`) and action form (`process-pdfs`) are acceptable. This repo already uses action form (`write-agent-skill`), so match it.
+- Use one naming pattern across the collection. Gerund form (`processing-pdfs`) is preferred; noun phrases (`pdf-processing`) and action form (`process-pdfs`) are acceptable. This repo already uses action form (`create-skill`), so match it.
 - Avoid vague names (`helper`, `utils`, `tools`) and generic ones (`documents`, `data`, `files`).
 
 ### `description`
