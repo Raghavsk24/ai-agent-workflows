@@ -68,7 +68,7 @@ python scripts/scan_repo.py path/to/repo --render WORK_DIR/layout.txt
 
 Draw the System Overview by hand (see the System Overview rules below).
 
-**Step 6: Draft the README** as `WORK_DIR/README.md`, following the Section rules below. Read [references/example_readme.md](references/example_readme.md) first: it has a complete README, both How it Works formats, and the image and diagram patterns.
+**Step 6: Draft the README** as `WORK_DIR/README.md`, following the Writing rules and Section rules below. Read [references/example_readme.md](references/example_readme.md) first: it has a complete README, both How it Works formats, and the image and diagram patterns.
 
 **Step 7: Check, and fix until it passes.**
 
@@ -85,6 +85,26 @@ python scripts/check_readme.py WORK_DIR/README.md --repo path/to/repo
 - Images you left out or still need, and any choices you made without their answer
 - Stale facts you found in the old README or agent docs, so they can fix those too
 - A mismatch between the folder name and the GitHub repo name, if `scan.md` notes one
+
+## Writing rules
+
+These apply to every sentence of prose in the README. The format rules in the next section decide where bullets, headings, and code go; these decide how the sentences read.
+
+- **Never invent.** Every fact, number, name, and claim comes from the code or from the user. If a detail is missing, ask for it rather than filling the gap with something generic or impressive-sounding.
+- **Make the reasoning explicit.** Say why with "because", "so", and "so that" instead of stating two facts and leaving the reader to connect them: "Requests are spaced 1.1 seconds apart because the API rate-limits bursts."
+- **Write in medium-length sentences** that chain clauses with commas, "and", "but", and "so", the way someone explains a project out loud. Avoid both clipped fragments and long academic sentences.
+- **Use plain transitions** such as "However,", "Yet,", "So", and "Finally,". Avoid stiff ones like "Furthermore," "Additionally," "Moreover," and "In conclusion."
+- **No em dashes and no semicolons.** Restructure with a comma, a colon, or a new sentence.
+- **No exclamation points**, anywhere.
+- **Concrete beats evocative.** Use the real detail, such as a model name, an accuracy figure, a component, or a port, instead of adjectives like "amazing", "powerful", "seamless", or "cutting-edge".
+- **No buzzwords or hype**: never "leverage", "synergy", "spearheaded", "revolutionary", "game-changing", or "passionate".
+- **Open with the fact itself**, never a generic hook. Start with "Trail Map plans hiking routes from a photo of a trailhead sign", not "In today's fast-paced world" or "Have you ever wondered".
+- **State limitations plainly.** If something isn't supported or a step is manual, say so flatly without apologizing or dramatizing it.
+- **Be confident without boasting.** State outcomes and achievements as facts and let the numbers persuade.
+- **Use technical vocabulary naturally.** Name frameworks, models, and components without over-explaining them, and keep the intro in plain words for a reader who hasn't seen the code.
+- **Never pad to hit a length target.** If a step or section is short of its target, add the missing what or why from the code, or ask the user for more.
+
+Before Step 7, reread the prose and ask whether it reads like a person who built the project wrote it or like a generated summary. Look for AI tells: perfectly parallel sentences, hedging, a summarizing tone, adjectives doing the work a specific detail should, and transitions that sound edited rather than spoken. Revise and reread, for at most 5 passes.
 
 ## Section rules
 
