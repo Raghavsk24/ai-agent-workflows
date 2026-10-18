@@ -1,11 +1,5 @@
 #!/usr/bin/env python3
-"""Check a drafted lesson summary and write the finished note.
-
-Usage: python build_summary.py DRAFT.md --work WORK_DIR --depth in-depth --number 31 --date 10/14/2026 --out OUT_DIR
-
-Prints WROTE <path> on success; otherwise prints every problem and writes nothing.
-Always prints the activity report and saves it to WORK_DIR/report.md.
-"""
+"""Checks a drafted lesson summary against the extracted lesson and assembles the final Markdown note."""
 
 import argparse
 import base64
@@ -40,13 +34,13 @@ MIME = {".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".jp
         ".gif": "image/gif", ".webp": "image/webp"}
 
 
+# Heading key that ignores Markdown marks, case, and spacing.
 def key(text):
-    """Heading key that ignores Markdown marks, case, and spacing."""
     return re.sub(r"\s+", " ", re.sub(r"[`*_]", "", text)).strip().lower()
 
 
+# Prose characters, counted like the extractor: no code, headings, or markup.
 def text_chars(lines):
-    """Prose characters, counted like the extractor: no code, headings, or markup."""
     out, in_code = [], None
     for line in lines:
         m = FENCE.match(line)
@@ -75,8 +69,8 @@ def safe_filename(title):
     return re.sub(r"\s+", " ", name).strip(" .")
 
 
+# Drop HTML comments outside code.
 def drop_comments(lines):
-    """Drop HTML comments outside code."""
     out, in_code, in_comment = [], None, False
     for line in lines:
         if in_comment:
@@ -101,8 +95,8 @@ def drop_comments(lines):
     return out
 
 
+# Drop a leading properties block and '# title' line.
 def strip_preamble(lines):
-    """Drop a leading properties block and '# title' line."""
     i = 0
     while i < len(lines) and not lines[i].strip():
         i += 1
@@ -118,8 +112,8 @@ def strip_preamble(lines):
     return lines[i:]
 
 
+# All code lines and inline code in lesson_source.md.
 def lesson_code_lines(work):
-    """All code lines and inline code in lesson_source.md."""
     path = work / "lesson_source.md"
     if not path.is_file():
         return None
@@ -285,8 +279,8 @@ def section_table(rows):
     return "\n".join(lines)
 
 
+# Convert nested-bullet indentation (spaces or tabs) to one tab per level.
 def tab_indent(lines):
-    """Convert nested-bullet indentation (spaces or tabs) to one tab per level."""
     def width(ws):
         return len(ws.expandtabs(4))
 
@@ -364,8 +358,8 @@ def assemble(body, meta, work, number, date):
     return "\n".join(props + ["", f"# {meta['title']}", ""] + out) + "\n"
 
 
+# The activity list and diagram notes for the chat reply.
 def report(meta, placed):
-    """The activity list and diagram notes for the chat reply."""
     lines = []
     acts, runs, figs = meta["activities"], meta["runnables"], meta["figures"]
     if acts:
