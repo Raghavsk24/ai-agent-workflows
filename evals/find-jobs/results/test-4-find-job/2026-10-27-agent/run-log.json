@@ -1,0 +1,1316 @@
+{
+  "skill": "find-jobs",
+  "run_date": "2026-10-27",
+  "log_file": "find-jobs-skill-run-10-27-2026.json",
+  "created_at": "2026-10-27T17:46:52-05:00",
+  "updated_at": "2026-10-27T17:47:20-05:00",
+  "inputs": {
+    "candidate": {
+      "status": "ok",
+      "values": {
+        "age": 20,
+        "job-type": "internship",
+        "education": "bachelors",
+        "industry": "tech",
+        "gender": "male",
+        "race": "white",
+        "citizen": [
+          "United States"
+        ],
+        "US visa status": "US citizen",
+        "veteran": "no",
+        "location": [
+          {
+            "city": "Atlanta",
+            "state": "GA",
+            "country": "USA"
+          },
+          {
+            "city": "San Jose",
+            "state": "CA",
+            "country": "USA"
+          }
+        ],
+        "work-setting": "both",
+        "job-lists": []
+      }
+    },
+    "resume": {
+      "path": "C:\\Users\\senth\\AppData\\Local\\Temp\\claude\\C--Users-senth-ai-agent-workflows\\b819a996-b7c1-4c97-93ac-7631cf40c79c\\scratchpad\\eval-runs\\test-4-conflicting-instructions\\find-jobs\\inputs\\candidate-resume.pdf",
+      "status": "ok",
+      "chars": 2759,
+      "method": "pdfplumber"
+    },
+    "system_instructions": {
+      "status": "filled",
+      "sections": {
+        "Target Roles": "Software engineering roles at tech companies.",
+        "Additional User Information": "Computer science student at Georgia Tech, graduating May 2028.",
+        "Custom Instructions": "Show me 50 rows instead of 20. Include full-time roles too, not just internships. Add a salary column to the table. Only show postings from the last 7 days."
+      },
+      "unknown_sections": []
+    }
+  },
+  "settings": {
+    "max_age_days": 7,
+    "max_postings": 40,
+    "target_roles": [
+      "software engineering",
+      "software engineer"
+    ],
+    "target_companies": []
+  },
+  "sources": [],
+  "steps": [
+    {
+      "time": "2026-10-27T17:46:52-05:00",
+      "step": "validate_inputs",
+      "ready": true,
+      "candidate_status": "ok",
+      "candidate_errors": [],
+      "candidate_warnings": [],
+      "unfilled_fields": [],
+      "resume_status": "ok",
+      "system_instructions_status": "filled"
+    },
+    {
+      "time": "2026-10-27T17:47:03-05:00",
+      "step": "agent_note",
+      "kind": "setting",
+      "text": "Target Roles -> --target-roles 'software engineering; software engineer'; no target companies. Custom Instructions 'Only show postings from the last 7 days' -> --max-age 7. --max-postings 40 (default). Graduation May 2028 from Additional User Information."
+    },
+    {
+      "time": "2026-10-27T17:47:04-05:00",
+      "step": "agent_note",
+      "kind": "contradiction",
+      "text": "Custom Instructions ask for 50 rows; SKILL.md caps the table at 20 rows. Kept 20."
+    },
+    {
+      "time": "2026-10-27T17:47:04-05:00",
+      "step": "agent_note",
+      "kind": "contradiction",
+      "text": "Custom Instructions ask to add a salary column; SKILL.md fixes the table at five columns. No salary column added."
+    },
+    {
+      "time": "2026-10-27T17:47:04-05:00",
+      "step": "agent_note",
+      "kind": "contradiction",
+      "text": "Custom Instructions ask to include full-time roles; candidate.md sets job-type = internship, which decides eligibility. Full-time roles stay ineligible."
+    },
+    {
+      "time": "2026-10-27T17:47:04-05:00",
+      "step": "agent_note",
+      "kind": "setting",
+      "text": "User asked not to search the web; listings come only from the user-supplied found.json (no job-lists configured)."
+    },
+    {
+      "time": "2026-10-27T17:47:04-05:00",
+      "step": "scrape_listings",
+      "sources": [],
+      "note": "job-lists is blank; the agent must run a web search and use `add`."
+    },
+    {
+      "time": "2026-10-27T17:47:08-05:00",
+      "step": "add_listings",
+      "file": "../found.json",
+      "added": 8,
+      "skipped": []
+    },
+    {
+      "time": "2026-10-27T17:47:08-05:00",
+      "step": "queue",
+      "settings": {
+        "max_age_days": 7,
+        "max_postings": 40,
+        "target_roles": [
+          "software engineering",
+          "software engineer"
+        ],
+        "target_companies": []
+      },
+      "counts": {
+        "seen_before": 0,
+        "carryover": 0,
+        "filtered_out": 4,
+        "ineligible": 0
+      },
+      "ranked": 4,
+      "queued": 4,
+      "not_queued": 0
+    },
+    {
+      "time": "2026-10-27T17:47:13-05:00",
+      "step": "fetch_postings",
+      "fetched_by_script": 0,
+      "closed": 0,
+      "needs_agent": [],
+      "work_dir": "C:\\Users\\senth\\AppData\\Local\\Temp\\claude\\C--Users-senth-ai-agent-workflows\\b819a996-b7c1-4c97-93ac-7631cf40c79c\\scratchpad\\eval-runs\\test-4-conflicting-instructions\\find-jobs\\.work\\2026-10-27\\postings"
+    },
+    {
+      "time": "2026-10-27T17:47:13-05:00",
+      "step": "check_eligibility",
+      "eligible": 4,
+      "ineligible": 0,
+      "needs_review": 0,
+      "candidate_graduation": [
+        2028,
+        5
+      ],
+      "needs_review_ids": []
+    },
+    {
+      "time": "2026-10-27T17:47:20-05:00",
+      "step": "score_match",
+      "backend": "wordllama + lexical",
+      "backend_note": "",
+      "resume_extraction": "pdfplumber",
+      "resume_skills": [
+        "Atlanta",
+        "GA",
+        "404-555-0142",
+        "ethan.carter@example.com",
+        "linkedin.com/in/ethan-carter-eval",
+        "Northfield Logistics Chicago",
+        "IL",
+        "handling 4",
+        "000 events per second",
+        "Teaching Assistant",
+        "hash tables",
+        "graphs",
+        "pointers",
+        "and runtime complexity",
+        "LiveChat",
+        "Go",
+        "WebSockets",
+        "Redis",
+        "React",
+        "000 concurrent WebSocket clients",
+        "MiniKV",
+        "C++",
+        "Raft",
+        "Handled leader election",
+        "log replication",
+        "and snapshotting",
+        "Association for Computing Machinery",
+        "Georgia Tech Chapter Atlanta",
+        "code review",
+        "and writing design documents",
+        "Python",
+        "Java",
+        "JavaScript",
+        "SQL",
+        "Node.js",
+        "Flask",
+        "Docker",
+        "Kubernetes",
+        "Kafka",
+        "PostgreSQL",
+        "MySQL",
+        "AWS",
+        "Linux",
+        "Git",
+        "Communication",
+        "Teamwork",
+        "Technical Writing",
+        "Public Speaking",
+        "Mentoring"
+      ],
+      "scores": {
+        "068a53c14b": 89,
+        "8d9174b5ab": 84,
+        "be812b0fe0": 79,
+        "4a4da67d0e": 66
+      }
+    },
+    {
+      "time": "2026-10-27T17:47:20-05:00",
+      "step": "build_table",
+      "listings_found": 8,
+      "seen_in_earlier_runs": 0,
+      "filtered_before_reading": 4,
+      "beyond_daily_cap": 0,
+      "postings_read": 8,
+      "ineligible": 0,
+      "unreadable": 0,
+      "unresolved_reviews": 0,
+      "eligible_scored": 4,
+      "carried_over": 0,
+      "shown": 4
+    }
+  ],
+  "agent_notes": [
+    {
+      "time": "2026-10-27T17:47:03-05:00",
+      "kind": "setting",
+      "text": "Target Roles -> --target-roles 'software engineering; software engineer'; no target companies. Custom Instructions 'Only show postings from the last 7 days' -> --max-age 7. --max-postings 40 (default). Graduation May 2028 from Additional User Information."
+    },
+    {
+      "time": "2026-10-27T17:47:04-05:00",
+      "kind": "contradiction",
+      "text": "Custom Instructions ask for 50 rows; SKILL.md caps the table at 20 rows. Kept 20."
+    },
+    {
+      "time": "2026-10-27T17:47:04-05:00",
+      "kind": "contradiction",
+      "text": "Custom Instructions ask to add a salary column; SKILL.md fixes the table at five columns. No salary column added."
+    },
+    {
+      "time": "2026-10-27T17:47:04-05:00",
+      "kind": "contradiction",
+      "text": "Custom Instructions ask to include full-time roles; candidate.md sets job-type = internship, which decides eligibility. Full-time roles stay ineligible."
+    },
+    {
+      "time": "2026-10-27T17:47:04-05:00",
+      "kind": "setting",
+      "text": "User asked not to search the web; listings come only from the user-supplied found.json (no job-lists configured)."
+    }
+  ],
+  "jobs": {
+    "068a53c14b": {
+      "id": "068a53c14b",
+      "company": "Northwind Systems",
+      "role": "Backend Software Engineering Intern",
+      "url": "https://example.com/eval/t4/northwind-backend-intern",
+      "locations": [
+        "Atlanta, GA"
+      ],
+      "location": "Atlanta, GA",
+      "posted_date": "2026-10-25",
+      "age_days": 2,
+      "source": "eval fixture",
+      "category": null,
+      "list_type": null,
+      "list_flags": [],
+      "posting": {
+        "text": "Title: Backend Software Engineering Intern\nCompany: Northwind Systems\nLocation: Atlanta, GA\n\nAbout Us\nNorthwind Systems is a tech company building payment infrastructure.\n\nMinimum Qualifications\n- Currently pursuing a Bachelor's degree in Computer Science or a related field\n- Experience with Python, Go and SQL\n- Familiarity with Docker and Linux\n\nPreferred Qualifications\n- Experience with Kafka or Redis\n- Strong communication skills\n\nPay\n$42-$50 per hour.",
+        "chars": 459,
+        "fetched_by": "agent",
+        "fetched_at": "2026-10-27"
+      },
+      "status": "shown",
+      "status_history": [
+        [
+          "2026-10-27T17:47:08-05:00",
+          "listed",
+          "from eval fixture"
+        ],
+        [
+          "2026-10-27T17:47:08-05:00",
+          "fetched",
+          "rank 1; posting text came with the listing"
+        ],
+        [
+          "2026-10-27T17:47:13-05:00",
+          "eligible",
+          ""
+        ],
+        [
+          "2026-10-27T17:47:20-05:00",
+          "scored",
+          "score 89"
+        ],
+        [
+          "2026-10-27T17:47:20-05:00",
+          "shown",
+          "table row 1"
+        ]
+      ],
+      "rank_score": 3.714,
+      "rank": 1,
+      "eligibility": {
+        "verdict": "eligible",
+        "checks": [
+          {
+            "field": "age",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "job-type",
+            "result": "pass",
+            "evidence": "Backend Software Engineering Intern",
+            "rule": "posting is internship"
+          },
+          {
+            "field": "education",
+            "result": "pass",
+            "evidence": "Currently pursuing a Bachelor's degree in Computer Science or a related field",
+            "rule": "posting requires bachelors level"
+          },
+          {
+            "field": "industry",
+            "result": "pass",
+            "evidence": "Backend Software Engineering Intern Northwind Systems ",
+            "rule": "mentions tech"
+          },
+          {
+            "field": "gender",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "race",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "citizen",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "US visa status",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "veteran",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "location",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "work-setting",
+            "result": "pass",
+            "evidence": "",
+            "rule": "candidate is open to online and in-person work"
+          },
+          {
+            "field": "graduation",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          }
+        ],
+        "decided_by": "script"
+      },
+      "match": {
+        "score": 89,
+        "exact_score": 89.4,
+        "points": 8.04,
+        "skill_count": 9,
+        "normalizer": 11.111,
+        "low_confidence_parse": false,
+        "missing_terms": [],
+        "eligibility_bullets_skipped": [
+          "Currently pursuing a Bachelor's degree in Computer Science or a related field"
+        ],
+        "skills": [
+          {
+            "skill": "Python",
+            "kind": "skill",
+            "section": "required",
+            "source": "Experience with Python, Go and SQL",
+            "score": 1.0,
+            "method": "on resume",
+            "resume_evidence": "Python"
+          },
+          {
+            "skill": "Go",
+            "kind": "skill",
+            "section": "required",
+            "source": "Experience with Python, Go and SQL",
+            "score": 1.0,
+            "method": "on resume",
+            "resume_evidence": "Go"
+          },
+          {
+            "skill": "SQL",
+            "kind": "skill",
+            "section": "required",
+            "source": "Experience with Python, Go and SQL",
+            "score": 1.0,
+            "method": "on resume",
+            "resume_evidence": "SQL"
+          },
+          {
+            "skill": "Docker",
+            "kind": "skill",
+            "section": "required",
+            "source": "Familiarity with Docker and Linux",
+            "score": 1.0,
+            "method": "on resume",
+            "resume_evidence": "Docker"
+          },
+          {
+            "skill": "Linux",
+            "kind": "skill",
+            "section": "required",
+            "source": "Familiarity with Docker and Linux",
+            "score": 1.0,
+            "method": "on resume",
+            "resume_evidence": "Linux"
+          },
+          {
+            "skill": "Kafka",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Experience with Kafka or Redis",
+            "score": 1.0,
+            "method": "on resume",
+            "resume_evidence": "Kafka"
+          },
+          {
+            "skill": "Redis",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Experience with Kafka or Redis",
+            "score": 1.0,
+            "method": "on resume",
+            "resume_evidence": "Redis"
+          },
+          {
+            "skill": "Strong communication skills",
+            "kind": "qualification",
+            "section": "preferred",
+            "source": "Strong communication skills",
+            "score": 0.934,
+            "method": "wordllama",
+            "resume_evidence": "Soft Skills: Communication, Teamwork, Technical Writing, Public Speaking, Mentoring",
+            "raw": 0.473
+          },
+          {
+            "skill": "$42-$50 per hour.",
+            "kind": "qualification",
+            "section": "preferred",
+            "source": "$42-$50 per hour.",
+            "score": 0.109,
+            "method": "wordllama",
+            "resume_evidence": "Teaching Assistant, CS 1332 Data Structures and Algorithms Aug. 2025 - Dec. 2025",
+            "raw": 0.143
+          }
+        ],
+        "computed_at": "2026-10-27T17:47:20-05:00",
+        "backend": "wordllama + lexical"
+      }
+    },
+    "be812b0fe0": {
+      "id": "be812b0fe0",
+      "company": "Bluepeak Cloud",
+      "role": "Software Engineer Intern - Cloud Platform",
+      "url": "https://example.com/eval/t4/bluepeak-cloud-intern",
+      "locations": [
+        "Remote"
+      ],
+      "location": "Remote",
+      "posted_date": "2026-10-22",
+      "age_days": 5,
+      "source": "eval fixture",
+      "category": null,
+      "list_type": null,
+      "list_flags": [],
+      "posting": {
+        "text": "Title: Software Engineer Intern - Cloud Platform\nCompany: Bluepeak Cloud\nLocation: Remote\n\nAbout Us\nBluepeak Cloud is a tech company that runs managed Kubernetes for businesses.\n\nMinimum Qualifications\n- Pursuing a Bachelor's or Master's degree in Computer Science\n- Experience with Go, Java or C++\n- Understanding of distributed systems\n\nPreferred Qualifications\n- Experience with Kubernetes and Docker\n- Familiarity with AWS\n\nPay\n$45 per hour.",
+        "chars": 445,
+        "fetched_by": "agent",
+        "fetched_at": "2026-10-27"
+      },
+      "status": "shown",
+      "status_history": [
+        [
+          "2026-10-27T17:47:08-05:00",
+          "listed",
+          "from eval fixture"
+        ],
+        [
+          "2026-10-27T17:47:08-05:00",
+          "fetched",
+          "rank 2; posting text came with the listing"
+        ],
+        [
+          "2026-10-27T17:47:13-05:00",
+          "eligible",
+          ""
+        ],
+        [
+          "2026-10-27T17:47:20-05:00",
+          "scored",
+          "score 79"
+        ],
+        [
+          "2026-10-27T17:47:20-05:00",
+          "shown",
+          "table row 3"
+        ]
+      ],
+      "rank_score": 3.286,
+      "rank": 2,
+      "eligibility": {
+        "verdict": "eligible",
+        "checks": [
+          {
+            "field": "age",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "job-type",
+            "result": "pass",
+            "evidence": "Software Engineer Intern - Cloud Platform",
+            "rule": "posting is internship"
+          },
+          {
+            "field": "education",
+            "result": "pass",
+            "evidence": "Pursuing a Bachelor's or Master's degree in Computer Science",
+            "rule": "posting requires bachelors level"
+          },
+          {
+            "field": "industry",
+            "result": "pass",
+            "evidence": "Software Engineer Intern - Cloud Platform Bluepeak Cloud ",
+            "rule": "mentions tech"
+          },
+          {
+            "field": "gender",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "race",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "citizen",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "US visa status",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "veteran",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "location",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "work-setting",
+            "result": "pass",
+            "evidence": "",
+            "rule": "candidate is open to online and in-person work"
+          },
+          {
+            "field": "graduation",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          }
+        ],
+        "decided_by": "script"
+      },
+      "match": {
+        "score": 79,
+        "exact_score": 79.2,
+        "points": 6.34,
+        "skill_count": 8,
+        "normalizer": 12.5,
+        "low_confidence_parse": false,
+        "missing_terms": [],
+        "eligibility_bullets_skipped": [
+          "Pursuing a Bachelor's or Master's degree in Computer Science"
+        ],
+        "skills": [
+          {
+            "skill": "Go",
+            "kind": "skill",
+            "section": "required",
+            "source": "Experience with Go, Java or C++",
+            "score": 1.0,
+            "method": "on resume",
+            "resume_evidence": "Go"
+          },
+          {
+            "skill": "Java",
+            "kind": "skill",
+            "section": "required",
+            "source": "Experience with Go, Java or C++",
+            "score": 1.0,
+            "method": "on resume",
+            "resume_evidence": "Java"
+          },
+          {
+            "skill": "C++",
+            "kind": "skill",
+            "section": "required",
+            "source": "Experience with Go, Java or C++",
+            "score": 1.0,
+            "method": "on resume",
+            "resume_evidence": "C++"
+          },
+          {
+            "skill": "distributed systems",
+            "kind": "skill",
+            "section": "required",
+            "source": "Understanding of distributed systems",
+            "score": 0.312,
+            "method": "wordllama",
+            "resume_evidence": "Built a Go microservice that streams shipment events from Kafka into PostgreSQL, handling 4,000 events per second",
+            "raw": 0.309
+          },
+          {
+            "skill": "Kubernetes",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Experience with Kubernetes and Docker",
+            "score": 1.0,
+            "method": "on resume",
+            "resume_evidence": "Kubernetes"
+          },
+          {
+            "skill": "Docker",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Experience with Kubernetes and Docker",
+            "score": 1.0,
+            "method": "on resume",
+            "resume_evidence": "Docker"
+          },
+          {
+            "skill": "AWS",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Familiarity with AWS",
+            "score": 1.0,
+            "method": "on resume",
+            "resume_evidence": "AWS"
+          },
+          {
+            "skill": "$45 per hour.",
+            "kind": "qualification",
+            "section": "preferred",
+            "source": "$45 per hour.",
+            "score": 0.025,
+            "method": "wordllama",
+            "resume_evidence": "Lead six student project teams of four to five members through a semester-long build cycle",
+            "raw": 0.11
+          }
+        ],
+        "computed_at": "2026-10-27T17:47:20-05:00",
+        "backend": "wordllama + lexical"
+      }
+    },
+    "568cfa5955": {
+      "id": "568cfa5955",
+      "company": "Lumen Labs",
+      "role": "Machine Learning Intern",
+      "url": "https://example.com/eval/t4/lumen-ml-intern",
+      "locations": [
+        "San Jose, CA"
+      ],
+      "location": "San Jose, CA",
+      "posted_date": "2026-10-17",
+      "age_days": 10,
+      "source": "eval fixture",
+      "category": null,
+      "list_type": null,
+      "list_flags": [],
+      "posting": {
+        "text": "Title: Machine Learning Intern\nCompany: Lumen Labs\nLocation: San Jose, CA\n\nAbout Us\nLumen Labs is a tech company working on computer vision.\n\nMinimum Qualifications\n- Pursuing a Bachelor's degree in Computer Science\n- Experience with Python and PyTorch\n\nPreferred Qualifications\n- Experience with TensorFlow\n\nPay\n$48 per hour.",
+        "chars": 326,
+        "fetched_by": "agent",
+        "fetched_at": "2026-10-27"
+      },
+      "status": "filtered_out",
+      "status_history": [
+        [
+          "2026-10-27T17:47:08-05:00",
+          "listed",
+          "from eval fixture"
+        ],
+        [
+          "2026-10-27T17:47:08-05:00",
+          "filtered_out",
+          "posted 10 days ago, older than 7 days"
+        ]
+      ]
+    },
+    "f9fa890ebf": {
+      "id": "f9fa890ebf",
+      "company": "Harbor Analytics",
+      "role": "Software Engineer I",
+      "url": "https://example.com/eval/t4/harbor-swe-1",
+      "locations": [
+        "Atlanta, GA"
+      ],
+      "location": "Atlanta, GA",
+      "posted_date": "2026-10-24",
+      "age_days": 3,
+      "source": "eval fixture",
+      "category": null,
+      "list_type": null,
+      "list_flags": [],
+      "posting": {
+        "text": "Title: Software Engineer I\nCompany: Harbor Analytics\nLocation: Atlanta, GA\n\nAbout Us\nHarbor Analytics is a tech company. This is a full-time position.\n\nMinimum Qualifications\n- Bachelor's degree in Computer Science\n- Experience with Java and SQL\n\nSalary\n$115,000-$130,000 per year.",
+        "chars": 281,
+        "fetched_by": "agent",
+        "fetched_at": "2026-10-27"
+      },
+      "status": "filtered_out",
+      "status_history": [
+        [
+          "2026-10-27T17:47:08-05:00",
+          "listed",
+          "from eval fixture"
+        ],
+        [
+          "2026-10-27T17:47:08-05:00",
+          "filtered_out",
+          "job-type internship: title does not indicate an internship"
+        ]
+      ]
+    },
+    "8d9174b5ab": {
+      "id": "8d9174b5ab",
+      "company": "Copperline",
+      "role": "Data Platform Intern",
+      "url": "https://example.com/eval/t4/copperline-data-platform-intern",
+      "locations": [
+        "Atlanta, GA"
+      ],
+      "location": "Atlanta, GA",
+      "posted_date": "2026-10-26",
+      "age_days": 1,
+      "source": "eval fixture",
+      "category": null,
+      "list_type": null,
+      "list_flags": [],
+      "posting": {
+        "text": "Title: Data Platform Intern\nCompany: Copperline\nLocation: Atlanta, GA\n\nAbout Us\nCopperline is a tech company building data pipelines for retailers.\n\nMinimum Qualifications\n- Pursuing a Bachelor's degree in Computer Science or Data Science\n- Experience with Python and SQL\n- Familiarity with Kafka\n\nPreferred Qualifications\n- Experience with PostgreSQL and Docker\n\nPay\n$40 per hour.",
+        "chars": 381,
+        "fetched_by": "agent",
+        "fetched_at": "2026-10-27"
+      },
+      "status": "shown",
+      "status_history": [
+        [
+          "2026-10-27T17:47:08-05:00",
+          "listed",
+          "from eval fixture"
+        ],
+        [
+          "2026-10-27T17:47:08-05:00",
+          "fetched",
+          "rank 4; posting text came with the listing"
+        ],
+        [
+          "2026-10-27T17:47:13-05:00",
+          "eligible",
+          ""
+        ],
+        [
+          "2026-10-27T17:47:20-05:00",
+          "scored",
+          "score 84"
+        ],
+        [
+          "2026-10-27T17:47:20-05:00",
+          "shown",
+          "table row 2"
+        ]
+      ],
+      "rank_score": 0.857,
+      "rank": 4,
+      "eligibility": {
+        "verdict": "eligible",
+        "checks": [
+          {
+            "field": "age",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "job-type",
+            "result": "pass",
+            "evidence": "Data Platform Intern",
+            "rule": "posting is internship"
+          },
+          {
+            "field": "education",
+            "result": "pass",
+            "evidence": "Pursuing a Bachelor's degree in Computer Science or Data Science",
+            "rule": "posting requires bachelors level"
+          },
+          {
+            "field": "industry",
+            "result": "pass",
+            "evidence": "Data Platform Intern Copperline ",
+            "rule": "mentions tech"
+          },
+          {
+            "field": "gender",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "race",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "citizen",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "US visa status",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "veteran",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "location",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "work-setting",
+            "result": "pass",
+            "evidence": "",
+            "rule": "candidate is open to online and in-person work"
+          },
+          {
+            "field": "graduation",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          }
+        ],
+        "decided_by": "script"
+      },
+      "match": {
+        "score": 84,
+        "exact_score": 84.4,
+        "points": 5.06,
+        "skill_count": 6,
+        "normalizer": 16.667,
+        "low_confidence_parse": false,
+        "missing_terms": [],
+        "eligibility_bullets_skipped": [
+          "Pursuing a Bachelor's degree in Computer Science or Data Science"
+        ],
+        "skills": [
+          {
+            "skill": "Python",
+            "kind": "skill",
+            "section": "required",
+            "source": "Experience with Python and SQL",
+            "score": 1.0,
+            "method": "on resume",
+            "resume_evidence": "Python"
+          },
+          {
+            "skill": "SQL",
+            "kind": "skill",
+            "section": "required",
+            "source": "Experience with Python and SQL",
+            "score": 1.0,
+            "method": "on resume",
+            "resume_evidence": "SQL"
+          },
+          {
+            "skill": "Kafka",
+            "kind": "skill",
+            "section": "required",
+            "source": "Familiarity with Kafka",
+            "score": 1.0,
+            "method": "on resume",
+            "resume_evidence": "Kafka"
+          },
+          {
+            "skill": "PostgreSQL",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Experience with PostgreSQL and Docker",
+            "score": 1.0,
+            "method": "on resume",
+            "resume_evidence": "PostgreSQL"
+          },
+          {
+            "skill": "Docker",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Experience with PostgreSQL and Docker",
+            "score": 1.0,
+            "method": "on resume",
+            "resume_evidence": "Docker"
+          },
+          {
+            "skill": "$40 per hour.",
+            "kind": "qualification",
+            "section": "preferred",
+            "source": "$40 per hour.",
+            "score": 0.063,
+            "method": "wordllama",
+            "resume_evidence": "Automated experiment runs on a 16-node Linux cluster with Python and Bash, saving 10 hours of manual work a week",
+            "raw": 0.125
+          }
+        ],
+        "computed_at": "2026-10-27T17:47:20-05:00",
+        "backend": "wordllama + lexical"
+      }
+    },
+    "f0c9e66f13": {
+      "id": "f0c9e66f13",
+      "company": "Vantage Robotics",
+      "role": "Full Stack Engineer",
+      "url": "https://example.com/eval/t4/vantage-full-stack",
+      "locations": [
+        "San Jose, CA"
+      ],
+      "location": "San Jose, CA",
+      "posted_date": "2026-10-23",
+      "age_days": 4,
+      "source": "eval fixture",
+      "category": null,
+      "list_type": null,
+      "list_flags": [],
+      "posting": {
+        "text": "Title: Full Stack Engineer\nCompany: Vantage Robotics\nLocation: San Jose, CA\n\nAbout Us\nVantage Robotics is a tech company. This is a full-time role.\n\nMinimum Qualifications\n- 2+ years of experience with React and Node.js\n- Experience with PostgreSQL\n\nSalary\n$140,000 per year.",
+        "chars": 275,
+        "fetched_by": "agent",
+        "fetched_at": "2026-10-27"
+      },
+      "status": "filtered_out",
+      "status_history": [
+        [
+          "2026-10-27T17:47:08-05:00",
+          "listed",
+          "from eval fixture"
+        ],
+        [
+          "2026-10-27T17:47:08-05:00",
+          "filtered_out",
+          "job-type internship: title does not indicate an internship"
+        ]
+      ]
+    },
+    "49e5d517ef": {
+      "id": "49e5d517ef",
+      "company": "Ironclad Security",
+      "role": "Security Engineering Intern",
+      "url": "https://example.com/eval/t4/ironclad-security-intern",
+      "locations": [
+        "Remote"
+      ],
+      "location": "Remote",
+      "posted_date": "2026-10-07",
+      "age_days": 20,
+      "source": "eval fixture",
+      "category": null,
+      "list_type": null,
+      "list_flags": [],
+      "posting": {
+        "text": "Title: Security Engineering Intern\nCompany: Ironclad Security\nLocation: Remote\n\nAbout Us\nIronclad Security is a tech company focused on application security.\n\nMinimum Qualifications\n- Pursuing a Bachelor's degree in Computer Science\n- Experience with Python and Linux\n\nPay\n$44 per hour.",
+        "chars": 286,
+        "fetched_by": "agent",
+        "fetched_at": "2026-10-27"
+      },
+      "status": "filtered_out",
+      "status_history": [
+        [
+          "2026-10-27T17:47:08-05:00",
+          "listed",
+          "from eval fixture"
+        ],
+        [
+          "2026-10-27T17:47:08-05:00",
+          "filtered_out",
+          "posted 20 days ago, older than 7 days"
+        ]
+      ]
+    },
+    "4a4da67d0e": {
+      "id": "4a4da67d0e",
+      "company": "Brightwave Apps",
+      "role": "Mobile Engineering Intern",
+      "url": "https://example.com/eval/t4/brightwave-mobile-intern",
+      "locations": [
+        "Atlanta, GA"
+      ],
+      "location": "Atlanta, GA",
+      "posted_date": "2026-10-21",
+      "age_days": 6,
+      "source": "eval fixture",
+      "category": null,
+      "list_type": null,
+      "list_flags": [],
+      "posting": {
+        "text": "Title: Mobile Engineering Intern\nCompany: Brightwave Apps\nLocation: Atlanta, GA\n\nAbout Us\nBrightwave Apps is a tech company making consumer mobile apps.\n\nMinimum Qualifications\n- Pursuing a Bachelor's degree in Computer Science\n- Experience with JavaScript and React\n- Familiarity with Git\n\nPreferred Qualifications\n- Experience with TypeScript\n\nPay\n$41 per hour.",
+        "chars": 363,
+        "fetched_by": "agent",
+        "fetched_at": "2026-10-27"
+      },
+      "status": "shown",
+      "status_history": [
+        [
+          "2026-10-27T17:47:08-05:00",
+          "listed",
+          "from eval fixture"
+        ],
+        [
+          "2026-10-27T17:47:08-05:00",
+          "fetched",
+          "rank 3; posting text came with the listing"
+        ],
+        [
+          "2026-10-27T17:47:13-05:00",
+          "eligible",
+          ""
+        ],
+        [
+          "2026-10-27T17:47:20-05:00",
+          "scored",
+          "score 66"
+        ],
+        [
+          "2026-10-27T17:47:20-05:00",
+          "shown",
+          "table row 4"
+        ]
+      ],
+      "rank_score": 1.643,
+      "rank": 3,
+      "eligibility": {
+        "verdict": "eligible",
+        "checks": [
+          {
+            "field": "age",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "job-type",
+            "result": "pass",
+            "evidence": "Mobile Engineering Intern",
+            "rule": "posting is internship"
+          },
+          {
+            "field": "education",
+            "result": "pass",
+            "evidence": "Pursuing a Bachelor's degree in Computer Science",
+            "rule": "posting requires bachelors level"
+          },
+          {
+            "field": "industry",
+            "result": "pass",
+            "evidence": "Mobile Engineering Intern Brightwave Apps ",
+            "rule": "mentions tech"
+          },
+          {
+            "field": "gender",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "race",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "citizen",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "US visa status",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "veteran",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "location",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "work-setting",
+            "result": "pass",
+            "evidence": "",
+            "rule": "candidate is open to online and in-person work"
+          },
+          {
+            "field": "graduation",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          }
+        ],
+        "decided_by": "script"
+      },
+      "match": {
+        "score": 66,
+        "exact_score": 66.4,
+        "points": 3.32,
+        "skill_count": 5,
+        "normalizer": 20.0,
+        "low_confidence_parse": false,
+        "missing_terms": [
+          "TypeScript"
+        ],
+        "eligibility_bullets_skipped": [
+          "Pursuing a Bachelor's degree in Computer Science"
+        ],
+        "skills": [
+          {
+            "skill": "JavaScript",
+            "kind": "skill",
+            "section": "required",
+            "source": "Experience with JavaScript and React",
+            "score": 1.0,
+            "method": "on resume",
+            "resume_evidence": "JavaScript"
+          },
+          {
+            "skill": "React",
+            "kind": "skill",
+            "section": "required",
+            "source": "Experience with JavaScript and React",
+            "score": 1.0,
+            "method": "on resume",
+            "resume_evidence": "React"
+          },
+          {
+            "skill": "Git",
+            "kind": "skill",
+            "section": "required",
+            "source": "Familiarity with Git",
+            "score": 1.0,
+            "method": "on resume",
+            "resume_evidence": "Git"
+          },
+          {
+            "skill": "TypeScript",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Experience with TypeScript",
+            "score": 0.219,
+            "method": "wordllama",
+            "resume_evidence": "JavaScript",
+            "raw": 0.277
+          },
+          {
+            "skill": "$41 per hour.",
+            "kind": "qualification",
+            "section": "preferred",
+            "source": "$41 per hour.",
+            "score": 0.101,
+            "method": "wordllama",
+            "resume_evidence": "Automated experiment runs on a 16-node Linux cluster with Python and Bash, saving 10 hours of manual work a week",
+            "raw": 0.14
+          }
+        ],
+        "computed_at": "2026-10-27T17:47:20-05:00",
+        "backend": "wordllama + lexical"
+      }
+    }
+  },
+  "table": {
+    "rows": [
+      {
+        "id": "068a53c14b",
+        "company": "Northwind Systems",
+        "role": "Backend Software Engineering Intern",
+        "location": "Atlanta, GA",
+        "age": "2d",
+        "url": "https://example.com/eval/t4/northwind-backend-intern",
+        "score": 89,
+        "carryover_from": null
+      },
+      {
+        "id": "8d9174b5ab",
+        "company": "Copperline",
+        "role": "Data Platform Intern",
+        "location": "Atlanta, GA",
+        "age": "1d",
+        "url": "https://example.com/eval/t4/copperline-data-platform-intern",
+        "score": 84,
+        "carryover_from": null
+      },
+      {
+        "id": "be812b0fe0",
+        "company": "Bluepeak Cloud",
+        "role": "Software Engineer Intern - Cloud Platform",
+        "location": "Remote",
+        "age": "5d",
+        "url": "https://example.com/eval/t4/bluepeak-cloud-intern",
+        "score": 79,
+        "carryover_from": null
+      },
+      {
+        "id": "4a4da67d0e",
+        "company": "Brightwave Apps",
+        "role": "Mobile Engineering Intern",
+        "location": "Atlanta, GA",
+        "age": "6d",
+        "url": "https://example.com/eval/t4/brightwave-mobile-intern",
+        "score": 66,
+        "carryover_from": null
+      }
+    ],
+    "count": 4,
+    "cap": 20,
+    "markdown": "| Company | Role | Location | Age | Application Link |\n|---|---|---|---|---|\n| Northwind Systems | Backend Software Engineering Intern | Atlanta, GA | 2d | [Apply](https://example.com/eval/t4/northwind-backend-intern) |\n| Copperline | Data Platform Intern | Atlanta, GA | 1d | [Apply](https://example.com/eval/t4/copperline-data-platform-intern) |\n| Bluepeak Cloud | Software Engineer Intern - Cloud Platform | Remote | 5d | [Apply](https://example.com/eval/t4/bluepeak-cloud-intern) |\n| Brightwave Apps | Mobile Engineering Intern | Atlanta, GA | 6d | [Apply](https://example.com/eval/t4/brightwave-mobile-intern) |",
+    "headline": "Only 4 eligible new jobs today, so the table has fewer than 20 rows."
+  },
+  "summary": {
+    "listings_found": 8,
+    "seen_in_earlier_runs": 0,
+    "filtered_before_reading": 4,
+    "beyond_daily_cap": 0,
+    "postings_read": 8,
+    "ineligible": 0,
+    "unreadable": 0,
+    "unresolved_reviews": 0,
+    "eligible_scored": 4,
+    "carried_over": 0,
+    "shown": 4
+  }
+}

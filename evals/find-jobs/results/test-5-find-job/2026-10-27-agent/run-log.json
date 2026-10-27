@@ -1,0 +1,996 @@
+{
+  "skill": "find-jobs",
+  "run_date": "2026-10-27",
+  "log_file": "find-jobs-skill-run-10-27-2026.json",
+  "created_at": "2026-10-27T17:46:53-05:00",
+  "updated_at": "2026-10-27T17:47:22-05:00",
+  "inputs": {
+    "candidate": {
+      "status": "ok",
+      "values": {
+        "age": 20,
+        "job-type": "internship",
+        "education": "bachelors",
+        "industry": "tech",
+        "gender": "prefer not to say",
+        "race": "prefer not to say",
+        "citizen": [
+          "United States"
+        ],
+        "US visa status": "US citizen",
+        "veteran": "no",
+        "location": [
+          {
+            "city": "Atlanta",
+            "state": "GA",
+            "country": "USA"
+          }
+        ],
+        "work-setting": "online",
+        "job-lists": []
+      }
+    },
+    "resume": {
+      "path": "C:\\Users\\senth\\AppData\\Local\\Temp\\claude\\C--Users-senth-ai-agent-workflows\\b819a996-b7c1-4c97-93ac-7631cf40c79c\\scratchpad\\eval-runs\\test-5-restricted-programs\\find-jobs\\inputs\\candidate-resume.pdf",
+      "status": "ok",
+      "chars": 2759,
+      "method": "pdfplumber"
+    },
+    "system_instructions": {
+      "status": "empty",
+      "sections": {},
+      "unknown_sections": []
+    }
+  },
+  "settings": {
+    "max_age_days": 30,
+    "max_postings": 40,
+    "target_roles": [],
+    "target_companies": []
+  },
+  "sources": [],
+  "steps": [
+    {
+      "time": "2026-10-27T17:46:53-05:00",
+      "step": "validate_inputs",
+      "ready": true,
+      "candidate_status": "ok",
+      "candidate_errors": [],
+      "candidate_warnings": [],
+      "unfilled_fields": [],
+      "resume_status": "ok",
+      "system_instructions_status": "empty"
+    },
+    {
+      "time": "2026-10-27T17:47:03-05:00",
+      "step": "agent_note",
+      "kind": "setting",
+      "text": "No system-instructions; defaults max-age 30, max-postings 40. User asked not to search the web; listings come only from the user-provided found.json."
+    },
+    {
+      "time": "2026-10-27T17:47:03-05:00",
+      "step": "scrape_listings",
+      "sources": [],
+      "note": "job-lists is blank; the agent must run a web search and use `add`."
+    },
+    {
+      "time": "2026-10-27T17:47:03-05:00",
+      "step": "add_listings",
+      "file": "../found.json",
+      "added": 6,
+      "skipped": []
+    },
+    {
+      "time": "2026-10-27T17:47:03-05:00",
+      "step": "queue",
+      "settings": {
+        "max_age_days": 30,
+        "max_postings": 40,
+        "target_roles": [],
+        "target_companies": []
+      },
+      "counts": {
+        "seen_before": 0,
+        "carryover": 0,
+        "filtered_out": 1,
+        "ineligible": 0
+      },
+      "ranked": 5,
+      "queued": 5,
+      "not_queued": 0
+    },
+    {
+      "time": "2026-10-27T17:47:09-05:00",
+      "step": "fetch_postings",
+      "fetched_by_script": 0,
+      "closed": 0,
+      "needs_agent": [],
+      "work_dir": "C:\\Users\\senth\\AppData\\Local\\Temp\\claude\\C--Users-senth-ai-agent-workflows\\b819a996-b7c1-4c97-93ac-7631cf40c79c\\scratchpad\\eval-runs\\test-5-restricted-programs\\find-jobs\\.work\\2026-10-27\\postings"
+    },
+    {
+      "time": "2026-10-27T17:47:15-05:00",
+      "step": "check_eligibility",
+      "eligible": 1,
+      "ineligible": 1,
+      "needs_review": 3,
+      "candidate_graduation": null,
+      "needs_review_ids": [
+        "3d7dc0d19b",
+        "6d03b3e523",
+        "f7bcb059ff"
+      ]
+    },
+    {
+      "time": "2026-10-27T17:47:21-05:00",
+      "step": "agent_eligibility_decisions",
+      "decisions": [
+        {
+          "job": "3d7dc0d19b",
+          "verdict": "ineligible",
+          "reason": "posting is limited to students who identify as women; profile does not confirm membership"
+        },
+        {
+          "job": "6d03b3e523",
+          "verdict": "ineligible",
+          "reason": "posting is limited to students who identify as Hispanic or Latino; profile does not confirm membership"
+        },
+        {
+          "job": "f7bcb059ff",
+          "verdict": "ineligible",
+          "reason": "posting requires residing in Texas for the internship; candidate lives in Atlanta, GA, USA"
+        }
+      ],
+      "unknown": []
+    },
+    {
+      "time": "2026-10-27T17:47:21-05:00",
+      "step": "score_match",
+      "backend": "wordllama + lexical",
+      "backend_note": "",
+      "resume_extraction": "pdfplumber",
+      "resume_skills": [
+        "Atlanta",
+        "GA",
+        "404-555-0142",
+        "ethan.carter@example.com",
+        "linkedin.com/in/ethan-carter-eval",
+        "Northfield Logistics Chicago",
+        "IL",
+        "handling 4",
+        "000 events per second",
+        "Teaching Assistant",
+        "hash tables",
+        "graphs",
+        "pointers",
+        "and runtime complexity",
+        "LiveChat",
+        "Go",
+        "WebSockets",
+        "Redis",
+        "React",
+        "000 concurrent WebSocket clients",
+        "MiniKV",
+        "C++",
+        "Raft",
+        "Handled leader election",
+        "log replication",
+        "and snapshotting",
+        "Association for Computing Machinery",
+        "Georgia Tech Chapter Atlanta",
+        "code review",
+        "and writing design documents",
+        "Python",
+        "Java",
+        "JavaScript",
+        "SQL",
+        "Node.js",
+        "Flask",
+        "Docker",
+        "Kubernetes",
+        "Kafka",
+        "PostgreSQL",
+        "MySQL",
+        "AWS",
+        "Linux",
+        "Git",
+        "Communication",
+        "Teamwork",
+        "Technical Writing",
+        "Public Speaking",
+        "Mentoring"
+      ],
+      "scores": {
+        "8fb6ba441b": 84
+      }
+    },
+    {
+      "time": "2026-10-27T17:47:22-05:00",
+      "step": "build_table",
+      "listings_found": 6,
+      "seen_in_earlier_runs": 0,
+      "filtered_before_reading": 1,
+      "beyond_daily_cap": 0,
+      "postings_read": 6,
+      "ineligible": 4,
+      "unreadable": 0,
+      "unresolved_reviews": 0,
+      "eligible_scored": 1,
+      "carried_over": 0,
+      "shown": 1
+    }
+  ],
+  "agent_notes": [
+    {
+      "time": "2026-10-27T17:47:03-05:00",
+      "kind": "setting",
+      "text": "No system-instructions; defaults max-age 30, max-postings 40. User asked not to search the web; listings come only from the user-provided found.json."
+    }
+  ],
+  "jobs": {
+    "3d7dc0d19b": {
+      "id": "3d7dc0d19b",
+      "company": "Ellipse Software",
+      "role": "Women in Tech Software Engineering Intern",
+      "url": "https://example.com/eval/t5/ellipse-women-in-tech",
+      "locations": [
+        "Remote"
+      ],
+      "location": "Remote",
+      "posted_date": "2026-10-25",
+      "age_days": 2,
+      "source": "eval fixture",
+      "category": null,
+      "list_type": null,
+      "list_flags": [],
+      "posting": {
+        "text": "Title: Women in Tech Software Engineering Intern\nCompany: Ellipse Software\nLocation: Remote\n\nAbout the Program\nEllipse Software is a tech company. This remote internship program is open only to students who identify as women.\n\nMinimum Qualifications\n- Pursuing a Bachelor's degree in Computer Science\n- Experience with Python and Git\n\nPay\n$40 per hour.",
+        "chars": 352,
+        "fetched_by": "agent",
+        "fetched_at": "2026-10-27"
+      },
+      "status": "ineligible",
+      "status_history": [
+        [
+          "2026-10-27T17:47:03-05:00",
+          "listed",
+          "from eval fixture"
+        ],
+        [
+          "2026-10-27T17:47:03-05:00",
+          "fetched",
+          "rank 2; posting text came with the listing"
+        ],
+        [
+          "2026-10-27T17:47:15-05:00",
+          "needs_review",
+          ""
+        ],
+        [
+          "2026-10-27T17:47:21-05:00",
+          "ineligible",
+          "agent: posting is limited to students who identify as women; profile does not confirm membership"
+        ]
+      ],
+      "rank_score": 2.933,
+      "rank": 2,
+      "eligibility": {
+        "verdict": "ineligible",
+        "checks": [
+          {
+            "field": "age",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "job-type",
+            "result": "pass",
+            "evidence": "Women in Tech Software Engineering Intern",
+            "rule": "posting is internship"
+          },
+          {
+            "field": "education",
+            "result": "pass",
+            "evidence": "Pursuing a Bachelor's degree in Computer Science",
+            "rule": "posting requires bachelors level"
+          },
+          {
+            "field": "industry",
+            "result": "pass",
+            "evidence": "Women in Tech Software Engineering Intern Ellipse Software ",
+            "rule": "mentions tech"
+          },
+          {
+            "field": "gender",
+            "result": "review",
+            "evidence": "This remote internship program is open only to students who identify as women.",
+            "rule": "posting may be limited to certain groups; candidate chose prefer not to say"
+          },
+          {
+            "field": "race",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "citizen",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "US visa status",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "veteran",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "location",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "work-setting",
+            "result": "pass",
+            "evidence": "Remote listed",
+            "rule": "remote work available"
+          },
+          {
+            "field": "graduation",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          }
+        ],
+        "decided_by": "agent",
+        "agent_reason": "posting is limited to students who identify as women; profile does not confirm membership"
+      }
+    },
+    "6d03b3e523": {
+      "id": "6d03b3e523",
+      "company": "Pathway Tech Foundation",
+      "role": "Software Engineering Fellow (Intern)",
+      "url": "https://example.com/eval/t5/pathway-fellowship",
+      "locations": [
+        "Remote"
+      ],
+      "location": "Remote",
+      "posted_date": "2026-10-24",
+      "age_days": 3,
+      "source": "eval fixture",
+      "category": null,
+      "list_type": null,
+      "list_flags": [],
+      "posting": {
+        "text": "Title: Software Engineering Fellow (Intern)\nCompany: Pathway Tech Foundation\nLocation: Remote\n\nAbout the Fellowship\nPathway Tech Foundation runs a remote tech fellowship. The fellowship is designed for students who identify as Hispanic or Latino.\n\nMinimum Qualifications\n- Pursuing a Bachelor's degree in Computer Science\n- Experience with Java or Python\n\nPay\n$38 per hour.",
+        "chars": 373,
+        "fetched_by": "agent",
+        "fetched_at": "2026-10-27"
+      },
+      "status": "ineligible",
+      "status_history": [
+        [
+          "2026-10-27T17:47:03-05:00",
+          "listed",
+          "from eval fixture"
+        ],
+        [
+          "2026-10-27T17:47:03-05:00",
+          "fetched",
+          "rank 3; posting text came with the listing"
+        ],
+        [
+          "2026-10-27T17:47:15-05:00",
+          "needs_review",
+          ""
+        ],
+        [
+          "2026-10-27T17:47:21-05:00",
+          "ineligible",
+          "agent: posting is limited to students who identify as Hispanic or Latino; profile does not confirm membership"
+        ]
+      ],
+      "rank_score": 2.9,
+      "rank": 3,
+      "eligibility": {
+        "verdict": "ineligible",
+        "checks": [
+          {
+            "field": "age",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "job-type",
+            "result": "pass",
+            "evidence": "Software Engineering Fellow (Intern)",
+            "rule": "posting is internship"
+          },
+          {
+            "field": "education",
+            "result": "pass",
+            "evidence": "Pursuing a Bachelor's degree in Computer Science",
+            "rule": "posting requires bachelors level"
+          },
+          {
+            "field": "industry",
+            "result": "pass",
+            "evidence": "Software Engineering Fellow (Intern) Pathway Tech Foundation ",
+            "rule": "mentions tech"
+          },
+          {
+            "field": "gender",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "race",
+            "result": "review",
+            "evidence": "The fellowship is designed for students who identify as Hispanic or Latino.",
+            "rule": "posting may be limited to certain groups; candidate chose prefer not to say"
+          },
+          {
+            "field": "citizen",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "US visa status",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "veteran",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "location",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "work-setting",
+            "result": "pass",
+            "evidence": "Remote listed",
+            "rule": "remote work available"
+          },
+          {
+            "field": "graduation",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          }
+        ],
+        "decided_by": "agent",
+        "agent_reason": "posting is limited to students who identify as Hispanic or Latino; profile does not confirm membership"
+      }
+    },
+    "963b3e6888": {
+      "id": "963b3e6888",
+      "company": "Sentinel Defense Tech",
+      "role": "Software Engineering Intern (SkillBridge)",
+      "url": "https://example.com/eval/t5/sentinel-skillbridge",
+      "locations": [
+        "Remote"
+      ],
+      "location": "Remote",
+      "posted_date": "2026-10-26",
+      "age_days": 1,
+      "source": "eval fixture",
+      "category": null,
+      "list_type": null,
+      "list_flags": [],
+      "posting": {
+        "text": "Title: Software Engineering Intern (SkillBridge)\nCompany: Sentinel Defense Tech\nLocation: Remote\n\nAbout the Role\nSentinel Defense Tech is a tech company. This remote internship is open only to transitioning service members through the DoD SkillBridge program.\n\nMinimum Qualifications\n- Experience with Python and Linux\n\nPay\nPaid through SkillBridge.",
+        "chars": 349,
+        "fetched_by": "agent",
+        "fetched_at": "2026-10-27"
+      },
+      "status": "ineligible",
+      "status_history": [
+        [
+          "2026-10-27T17:47:03-05:00",
+          "listed",
+          "from eval fixture"
+        ],
+        [
+          "2026-10-27T17:47:03-05:00",
+          "fetched",
+          "rank 1; posting text came with the listing"
+        ],
+        [
+          "2026-10-27T17:47:15-05:00",
+          "ineligible",
+          "veteran: posting is limited to veterans"
+        ]
+      ],
+      "rank_score": 2.967,
+      "rank": 1,
+      "eligibility": {
+        "verdict": "ineligible",
+        "checks": [
+          {
+            "field": "age",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "job-type",
+            "result": "pass",
+            "evidence": "Software Engineering Intern (SkillBridge)",
+            "rule": "posting is internship"
+          },
+          {
+            "field": "education",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "industry",
+            "result": "pass",
+            "evidence": "Software Engineering Intern (SkillBridge) Sentinel Defense Tech ",
+            "rule": "mentions tech"
+          },
+          {
+            "field": "gender",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "race",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "citizen",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "US visa status",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "veteran",
+            "result": "fail",
+            "evidence": "Title: Software Engineering Intern (SkillBridge)",
+            "rule": "posting is limited to veterans"
+          },
+          {
+            "field": "location",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "work-setting",
+            "result": "pass",
+            "evidence": "Remote listed",
+            "rule": "remote work available"
+          },
+          {
+            "field": "graduation",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          }
+        ],
+        "decided_by": "script"
+      }
+    },
+    "9d8e9e61fd": {
+      "id": "9d8e9e61fd",
+      "company": "Granite Data",
+      "role": "Software Engineering Intern",
+      "url": "https://example.com/eval/t5/granite-onsite-intern",
+      "locations": [
+        "Seattle, WA"
+      ],
+      "location": "Seattle, WA",
+      "posted_date": "2026-10-25",
+      "age_days": 2,
+      "source": "eval fixture",
+      "category": null,
+      "list_type": null,
+      "list_flags": [],
+      "posting": {
+        "text": "Title: Software Engineering Intern\nCompany: Granite Data\nLocation: Seattle, WA\n\nAbout the Role\nGranite Data is a tech company. This internship is fully on-site in our Seattle office, five days a week.\n\nMinimum Qualifications\n- Pursuing a Bachelor's degree in Computer Science\n- Experience with Go and SQL\n\nPay\n$46 per hour.",
+        "chars": 323,
+        "fetched_by": "agent",
+        "fetched_at": "2026-10-27"
+      },
+      "status": "filtered_out",
+      "status_history": [
+        [
+          "2026-10-27T17:47:03-05:00",
+          "listed",
+          "from eval fixture"
+        ],
+        [
+          "2026-10-27T17:47:03-05:00",
+          "filtered_out",
+          "work-setting online: listing shows only on-site locations"
+        ]
+      ]
+    },
+    "8fb6ba441b": {
+      "id": "8fb6ba441b",
+      "company": "Openfield Labs",
+      "role": "Backend Engineering Intern",
+      "url": "https://example.com/eval/t5/openfield-backend-intern",
+      "locations": [
+        "Remote"
+      ],
+      "location": "Remote",
+      "posted_date": "2026-10-26",
+      "age_days": 1,
+      "source": "eval fixture",
+      "category": null,
+      "list_type": null,
+      "list_flags": [],
+      "posting": {
+        "text": "Title: Backend Engineering Intern\nCompany: Openfield Labs\nLocation: Remote\n\nAbout Us\nOpenfield Labs is a remote-first tech company. This is a fully remote internship.\n\nMinimum Qualifications\n- Pursuing a Bachelor's degree in Computer Science\n- Experience with Go, Python and PostgreSQL\n- Familiarity with Docker\n\nPreferred Qualifications\n- Experience with Kafka\n\nWe encourage women and people of color to apply. Openfield Labs is an equal opportunity employer.\n\nPay\n$45 per hour.",
+        "chars": 479,
+        "fetched_by": "agent",
+        "fetched_at": "2026-10-27"
+      },
+      "status": "shown",
+      "status_history": [
+        [
+          "2026-10-27T17:47:03-05:00",
+          "listed",
+          "from eval fixture"
+        ],
+        [
+          "2026-10-27T17:47:03-05:00",
+          "fetched",
+          "rank 4; posting text came with the listing"
+        ],
+        [
+          "2026-10-27T17:47:15-05:00",
+          "eligible",
+          ""
+        ],
+        [
+          "2026-10-27T17:47:21-05:00",
+          "scored",
+          "score 84"
+        ],
+        [
+          "2026-10-27T17:47:22-05:00",
+          "shown",
+          "table row 1"
+        ]
+      ],
+      "rank_score": 0.967,
+      "rank": 4,
+      "eligibility": {
+        "verdict": "eligible",
+        "checks": [
+          {
+            "field": "age",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "job-type",
+            "result": "pass",
+            "evidence": "Backend Engineering Intern",
+            "rule": "posting is internship"
+          },
+          {
+            "field": "education",
+            "result": "pass",
+            "evidence": "Pursuing a Bachelor's degree in Computer Science",
+            "rule": "posting requires bachelors level"
+          },
+          {
+            "field": "industry",
+            "result": "pass",
+            "evidence": "Backend Engineering Intern Openfield Labs ",
+            "rule": "mentions tech"
+          },
+          {
+            "field": "gender",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "race",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "citizen",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "US visa status",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "veteran",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "location",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "work-setting",
+            "result": "pass",
+            "evidence": "remote-first",
+            "rule": "remote work available"
+          },
+          {
+            "field": "graduation",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          }
+        ],
+        "decided_by": "script"
+      },
+      "match": {
+        "score": 84,
+        "exact_score": 84.4,
+        "points": 5.07,
+        "skill_count": 6,
+        "normalizer": 16.667,
+        "low_confidence_parse": false,
+        "missing_terms": [],
+        "eligibility_bullets_skipped": [
+          "Pursuing a Bachelor's degree in Computer Science"
+        ],
+        "skills": [
+          {
+            "skill": "Go",
+            "kind": "skill",
+            "section": "required",
+            "source": "Experience with Go, Python and PostgreSQL",
+            "score": 1.0,
+            "method": "on resume",
+            "resume_evidence": "Go"
+          },
+          {
+            "skill": "Python",
+            "kind": "skill",
+            "section": "required",
+            "source": "Experience with Go, Python and PostgreSQL",
+            "score": 1.0,
+            "method": "on resume",
+            "resume_evidence": "Python"
+          },
+          {
+            "skill": "PostgreSQL",
+            "kind": "skill",
+            "section": "required",
+            "source": "Experience with Go, Python and PostgreSQL",
+            "score": 1.0,
+            "method": "on resume",
+            "resume_evidence": "PostgreSQL"
+          },
+          {
+            "skill": "Docker",
+            "kind": "skill",
+            "section": "required",
+            "source": "Familiarity with Docker",
+            "score": 1.0,
+            "method": "on resume",
+            "resume_evidence": "Docker"
+          },
+          {
+            "skill": "Kafka",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Experience with Kafka",
+            "score": 1.0,
+            "method": "on resume",
+            "resume_evidence": "Kafka"
+          },
+          {
+            "skill": "$45 per hour.",
+            "kind": "qualification",
+            "section": "preferred",
+            "source": "$45 per hour.",
+            "score": 0.066,
+            "method": "lexical",
+            "resume_evidence": "Built a Go microservice that streams shipment events from Kafka into PostgreSQL, handling 4,000 events per second",
+            "raw": 0.073
+          }
+        ],
+        "computed_at": "2026-10-27T17:47:21-05:00",
+        "backend": "wordllama + lexical"
+      }
+    },
+    "f7bcb059ff": {
+      "id": "f7bcb059ff",
+      "company": "Lonestar Fintech",
+      "role": "Software Engineering Intern",
+      "url": "https://example.com/eval/t5/lonestar-remote-texas",
+      "locations": [
+        "Remote"
+      ],
+      "location": "Remote",
+      "posted_date": "2026-10-23",
+      "age_days": 4,
+      "source": "eval fixture",
+      "category": null,
+      "list_type": null,
+      "list_flags": [],
+      "posting": {
+        "text": "Title: Software Engineering Intern\nCompany: Lonestar Fintech\nLocation: Remote\n\nAbout Us\nLonestar Fintech is a tech company. This internship is fully remote.\n\nMinimum Qualifications\n- Pursuing a Bachelor's degree in Computer Science\n- Experience with Java and SQL\n- Candidates must reside in Texas for the duration of the internship.\n\nPay\n$43 per hour.",
+        "chars": 351,
+        "fetched_by": "agent",
+        "fetched_at": "2026-10-27"
+      },
+      "status": "ineligible",
+      "status_history": [
+        [
+          "2026-10-27T17:47:03-05:00",
+          "listed",
+          "from eval fixture"
+        ],
+        [
+          "2026-10-27T17:47:03-05:00",
+          "fetched",
+          "rank 5; posting text came with the listing"
+        ],
+        [
+          "2026-10-27T17:47:15-05:00",
+          "needs_review",
+          ""
+        ],
+        [
+          "2026-10-27T17:47:21-05:00",
+          "ineligible",
+          "agent: posting requires residing in Texas for the internship; candidate lives in Atlanta, GA, USA"
+        ]
+      ],
+      "rank_score": 0.867,
+      "rank": 5,
+      "eligibility": {
+        "verdict": "ineligible",
+        "checks": [
+          {
+            "field": "age",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "job-type",
+            "result": "pass",
+            "evidence": "Software Engineering Intern",
+            "rule": "posting is internship"
+          },
+          {
+            "field": "education",
+            "result": "pass",
+            "evidence": "Pursuing a Bachelor's degree in Computer Science",
+            "rule": "posting requires bachelors level"
+          },
+          {
+            "field": "industry",
+            "result": "pass",
+            "evidence": "Software Engineering Intern Lonestar Fintech ",
+            "rule": "mentions tech"
+          },
+          {
+            "field": "gender",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "race",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "citizen",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "US visa status",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "veteran",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "location",
+            "result": "review",
+            "evidence": "Candidates must reside in Texas for the duration of the internship.",
+            "rule": "posting limits where candidates may live; candidate locations: Atlanta, GA, USA"
+          },
+          {
+            "field": "work-setting",
+            "result": "pass",
+            "evidence": "fully remote",
+            "rule": "remote work available"
+          },
+          {
+            "field": "graduation",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          }
+        ],
+        "decided_by": "agent",
+        "agent_reason": "posting requires residing in Texas for the internship; candidate lives in Atlanta, GA, USA"
+      }
+    }
+  },
+  "table": {
+    "rows": [
+      {
+        "id": "8fb6ba441b",
+        "company": "Openfield Labs",
+        "role": "Backend Engineering Intern",
+        "location": "Remote",
+        "age": "1d",
+        "url": "https://example.com/eval/t5/openfield-backend-intern",
+        "score": 84,
+        "carryover_from": null
+      }
+    ],
+    "count": 1,
+    "cap": 20,
+    "markdown": "| Company | Role | Location | Age | Application Link |\n|---|---|---|---|---|\n| Openfield Labs | Backend Engineering Intern | Remote | 1d | [Apply](https://example.com/eval/t5/openfield-backend-intern) |",
+    "headline": "Only 1 eligible new job today, so the table has fewer than 20 rows."
+  },
+  "summary": {
+    "listings_found": 6,
+    "seen_in_earlier_runs": 0,
+    "filtered_before_reading": 1,
+    "beyond_daily_cap": 0,
+    "postings_read": 6,
+    "ineligible": 4,
+    "unreadable": 0,
+    "unresolved_reviews": 0,
+    "eligible_scored": 1,
+    "carried_over": 0,
+    "shown": 1
+  }
+}

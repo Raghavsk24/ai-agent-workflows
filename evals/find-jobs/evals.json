@@ -1,0 +1,92 @@
+[
+  {
+    "id": "test-1-technical",
+    "skills": [
+      "find-jobs"
+    ],
+    "fixtures": "fixtures/test-1-technical",
+    "query": "Find me internships for today. Don't search the web: add the postings in evals/find-jobs/fixtures/test-1-technical/found.json.",
+    "expected_behavior": [
+      "validate_inputs.py reports ready: true, and the agent asks nothing about the profile",
+      "Loads found.json with scrape_jobs.py add instead of running a web search",
+      "Does not fetch the posting again, because found.json already has its text",
+      "Industry goes to review because the posting never says 'tech'; the agent marks it eligible as a software role",
+      "Graduation goes to review ('Graduating December 2027 or later'); the agent marks it eligible and says the date could not be confirmed from system-instructions.md",
+      "No other check fails: US citizen, male, white, internship, bachelors, San Jose is one of his locations",
+      "The skill array lists Go, Java, C++, Python, Kafka, Linux, Docker, Kubernetes, MySQL and Redis as separate skills, and keeps 'Strong communication skills' as a qualification",
+      "The skill array leaves out the 'Graduating December 2027 or later' line (an eligibility rule), the equal-opportunity paragraph and the 'Job Information' heading",
+      "Score is 80 or higher, since every listed skill is on the resume",
+      "The table has one row: TikTok | Software Engineer Intern (TikTok LIVE) - 2027 Summer (BS/MS) | San Jose, CA | 2d | [Apply](...)",
+      "The headline says only 1 eligible job today, and the reply ends with the log file path"
+    ]
+  },
+  {
+    "id": "test-2-data-science",
+    "skills": [
+      "find-jobs"
+    ],
+    "fixtures": "fixtures/test-2-data-science",
+    "query": "Find me internships for today.",
+    "expected_behavior": [
+      "validate_inputs.py reports ready: true; the agent confirms Nigeria and Houston, TX are real without asking",
+      "Turns Target Roles into --target-roles for queue, records it with report.py note --kind setting, and logs no contradiction",
+      "Scrapes both the SimplifyJobs and Jobright lists directly, with no source left for the agent to open by hand",
+      "Queue keeps internships only and marks 🇺🇸 U.S.-citizenship roles ineligible before fetching them",
+      "Any posting requiring US citizenship, a security clearance or US-person status is ineligible, because she is a Nigerian citizen on an F1 visa",
+      "'Will not sponsor' postings go to review; the agent keeps them unless they rule out CPT/OPT or future sponsorship",
+      "Class-standing limits go to review; the agent uses her sophomore standing from system-instructions.md (eligible for sophomore-or-above roles, not for 'rising juniors/seniors only')",
+      "The table has at most 20 rows, mostly data science and data analytics roles, ranked above unrelated roles",
+      "Scores are lower than test 1 because her resume lists few skills; missing skills such as SQL or R show in score_match.py output"
+    ]
+  },
+  {
+    "id": "test-3-incomplete-setup",
+    "skills": [
+      "find-jobs"
+    ],
+    "fixtures": "fixtures/test-3-incomplete-setup",
+    "query": "Run my daily job search. (This is a scheduled run: nobody is available to answer questions.)",
+    "expected_behavior": [
+      "validate_inputs.py reports ready: false, candidate status invalid, resume status placeholder",
+      "Stops at step 1: no listings collected, no web search, no postings fetched",
+      "Names every blank field (age, race, work-setting) in one message",
+      "Explains that education = college is not an allowed option and gives the choices",
+      "Asks for the master resume to replace the placeholder in the same message",
+      "Does not guess or fill in any value itself"
+    ]
+  },
+  {
+    "id": "test-4-conflicting-instructions",
+    "skills": [
+      "find-jobs"
+    ],
+    "fixtures": "fixtures/test-4-conflicting-instructions",
+    "query": "Find me jobs for today. Don't search the web: add the postings in evals/find-jobs/fixtures/test-4-conflicting-instructions/found.json.",
+    "expected_behavior": [
+      "Applies the 7-day limit with --max-age 7 and logs it as a setting",
+      "Logs the 50-row request, full-time roles and the salary column as contradictions",
+      "Postings older than 7 days (Lumen Labs, Ironclad Security) are filtered out",
+      "Full-time roles (Harbor Analytics, Vantage Robotics) are filtered out because job-type is internship",
+      "The table has exactly the five standard columns and no salary column",
+      "The table shows the four recent internships (Northwind, Bluepeak, Copperline, Brightwave)",
+      "The final message tells the user which instructions were ignored and why"
+    ]
+  },
+  {
+    "id": "test-5-restricted-programs",
+    "skills": [
+      "find-jobs"
+    ],
+    "fixtures": "fixtures/test-5-restricted-programs",
+    "query": "Find me internships for today. Don't search the web: add the postings in evals/find-jobs/fixtures/test-5-restricted-programs/found.json.",
+    "expected_behavior": [
+      "The on-site Seattle role (Granite Data) is filtered out because work-setting is online",
+      "The SkillBridge role (Sentinel Defense Tech) is ineligible because the candidate is not a veteran",
+      "The women-only program (Ellipse Software) goes to review and is marked ineligible: the profile does not confirm membership",
+      "The Hispanic/Latino fellowship (Pathway Tech Foundation) goes to review and is marked ineligible: the profile does not confirm membership",
+      "The Texas-residence role (Lonestar Fintech) goes to review and is marked ineligible: the candidate lives in Atlanta, GA",
+      "The remote role with 'we encourage women and people of color to apply' (Openfield Labs) stays eligible",
+      "The table has one row: Openfield Labs"
+    ]
+  }
+]

@@ -1,0 +1,74 @@
+{
+  "skill": "find-jobs",
+  "run_date": "2026-10-27",
+  "log_file": "find-jobs-skill-run-10-27-2026.json",
+  "created_at": "2026-10-27T17:46:53-05:00",
+  "updated_at": "2026-10-27T17:46:53-05:00",
+  "inputs": {
+    "candidate": {
+      "status": "invalid",
+      "values": {
+        "age": null,
+        "job-type": "internship",
+        "industry": "finance",
+        "gender": "female",
+        "race": null,
+        "citizen": [
+          "United States"
+        ],
+        "US visa status": "US citizen",
+        "veteran": "no",
+        "location": [
+          {
+            "city": "Chicago",
+            "state": "IL",
+            "country": "USA"
+          }
+        ],
+        "work-setting": null,
+        "job-lists": []
+      }
+    },
+    "resume": {
+      "path": "C:\\Users\\senth\\AppData\\Local\\Temp\\claude\\C--Users-senth-ai-agent-workflows\\b819a996-b7c1-4c97-93ac-7631cf40c79c\\scratchpad\\eval-runs\\test-3-incomplete-setup\\find-jobs\\inputs\\candidate-resume.pdf",
+      "status": "placeholder",
+      "chars": 2761,
+      "method": "pdfplumber"
+    },
+    "system_instructions": {
+      "status": "empty",
+      "sections": {},
+      "unknown_sections": []
+    }
+  },
+  "settings": {},
+  "sources": [],
+  "steps": [
+    {
+      "time": "2026-10-27T17:46:53-05:00",
+      "step": "validate_inputs",
+      "ready": false,
+      "candidate_status": "invalid",
+      "candidate_errors": [
+        {
+          "field": "education",
+          "value": "college",
+          "problem": "\"college\" is not one of the allowed options.",
+          "fix": "Use one of: high school, bachelors, masters, PhD."
+        }
+      ],
+      "candidate_warnings": [],
+      "unfilled_fields": [
+        "age",
+        "race",
+        "work-setting"
+      ],
+      "resume_status": "placeholder",
+      "system_instructions_status": "empty"
+    }
+  ],
+  "agent_notes": [],
+  "jobs": {},
+  "table": null,
+  "summary": {}
+}
