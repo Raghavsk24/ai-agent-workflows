@@ -1,11 +1,5 @@
-# Core dependencies for the find-jobs scripts
 requests>=2.28
 beautifulsoup4>=4.11
 pypdf>=3.17
-
-# Better resume text extraction for some PDFs (tried before pypdf)
 pdfplumber>=0.10
-
-# Semantic matching in score_match.py. The model ships inside the package, so it works offline.
-# Without it, scoring falls back to word-overlap matching.
 wordllama>=0.4

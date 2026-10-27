@@ -1,6 +1,6 @@
 # System Instructions
 
-This file is optional. You can choose to fill in any of the three section to give the agent more direction when it runs the `find-job` skill. 
+<!-- "This file is optional. You can choose to fill in any of the three sections to give the agent more direction when it runs the `find-job` skill." -->
 
 ## Target Roles
 
