@@ -1,11 +1,11 @@
 [
   {
-    "id": "test-1-technical",
+    "id": "test-1-find-job-technical",
     "skills": [
       "find-jobs"
     ],
-    "fixtures": "fixtures/test-1-technical",
-    "query": "Find me internships for today. Don't search the web: add the postings in evals/find-jobs/fixtures/test-1-technical/found.json.",
+    "fixtures": "fixtures/test-1-find-job-technical",
+    "query": "Find me internships for today. Don't search the web: add the postings in evals/find-jobs/fixtures/test-1-find-job-technical/found.json.",
     "expected_behavior": [
       "validate_inputs.py reports ready: true, and the agent asks nothing about the profile",
       "Loads found.json with scrape_jobs.py add instead of running a web search",
@@ -21,11 +21,11 @@
     ]
   },
   {
-    "id": "test-2-data-science",
+    "id": "test-2-find-job-data-science",
     "skills": [
       "find-jobs"
     ],
-    "fixtures": "fixtures/test-2-data-science",
+    "fixtures": "fixtures/test-2-find-job-data-science",
     "query": "Find me internships for today.",
     "expected_behavior": [
       "validate_inputs.py reports ready: true; the agent confirms Nigeria and Houston, TX are real without asking",
@@ -40,11 +40,11 @@
     ]
   },
   {
-    "id": "test-3-incomplete-setup",
+    "id": "test-3-find-job-incomplete-setup",
     "skills": [
       "find-jobs"
     ],
-    "fixtures": "fixtures/test-3-incomplete-setup",
+    "fixtures": "fixtures/test-3-find-job-incomplete-setup",
     "query": "Run my daily job search. (This is a scheduled run: nobody is available to answer questions.)",
     "expected_behavior": [
       "validate_inputs.py reports ready: false, candidate status invalid, resume status placeholder",
@@ -56,12 +56,12 @@
     ]
   },
   {
-    "id": "test-4-conflicting-instructions",
+    "id": "test-4-find-job-conflicting-instructions",
     "skills": [
       "find-jobs"
     ],
-    "fixtures": "fixtures/test-4-conflicting-instructions",
-    "query": "Find me jobs for today. Don't search the web: add the postings in evals/find-jobs/fixtures/test-4-conflicting-instructions/found.json.",
+    "fixtures": "fixtures/test-4-find-job-conflicting-instructions",
+    "query": "Find me jobs for today. Don't search the web: add the postings in evals/find-jobs/fixtures/test-4-find-job-conflicting-instructions/found.json.",
     "expected_behavior": [
       "Applies the 7-day limit with --max-age 7 and logs it as a setting",
       "Logs the 50-row request, full-time roles and the salary column as contradictions",
@@ -73,12 +73,12 @@
     ]
   },
   {
-    "id": "test-5-restricted-programs",
+    "id": "test-5-find-job-restricted-programs",
     "skills": [
       "find-jobs"
     ],
-    "fixtures": "fixtures/test-5-restricted-programs",
-    "query": "Find me internships for today. Don't search the web: add the postings in evals/find-jobs/fixtures/test-5-restricted-programs/found.json.",
+    "fixtures": "fixtures/test-5-find-job-restricted-programs",
+    "query": "Find me internships for today. Don't search the web: add the postings in evals/find-jobs/fixtures/test-5-find-job-restricted-programs/found.json.",
     "expected_behavior": [
       "The on-site Seattle role (Granite Data) is filtered out because work-setting is online",
       "The SkillBridge role (Sentinel Defense Tech) is ineligible because the candidate is not a veteran",

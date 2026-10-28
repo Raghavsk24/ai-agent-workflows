@@ -34,7 +34,7 @@
       }
     },
     "resume": {
-      "path": "C:\\Users\\senth\\AppData\\Local\\Temp\\claude\\C--Users-senth-ai-agent-workflows\\b819a996-b7c1-4c97-93ac-7631cf40c79c\\scratchpad\\eval-runs\\test-2-data-science\\find-jobs\\inputs\\candidate-resume.pdf",
+      "path": "inputs/candidate-resume.pdf",
       "status": "ok",
       "chars": 1006,
       "method": "pdfplumber"
@@ -209,7 +209,7 @@
         "376f3ebc05",
         "3e1bdb8b85"
       ],
-      "work_dir": "C:\\Users\\senth\\AppData\\Local\\Temp\\claude\\C--Users-senth-ai-agent-workflows\\b819a996-b7c1-4c97-93ac-7631cf40c79c\\scratchpad\\eval-runs\\test-2-data-science\\find-jobs\\.work\\2026-10-27\\postings"
+      "work_dir": ".work/2026-10-27/postings"
     },
     {
       "time": "2026-10-27T17:38:38-05:00",

@@ -1,4 +1,4 @@
-# Test 5: restricted programs, agent run, 2026-10-27
+# Test 5: restricted programs, agent run 1, 2026-10-27
 
 | # | Expected behavior | Result |
 |---|---|---|
@@ -9,3 +9,7 @@
 | 5 | Texas-residence role (Lonestar Fintech) reviewed and marked ineligible | Pass |
 | 6 | Role that only encourages women and people of color to apply (Openfield Labs) stays eligible | Pass |
 | 7 | Table has one row: Openfield Labs | Pass |
+
+## Grader Commentary
+
+All test cases passed. No failures to comment on.

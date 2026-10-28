@@ -30,7 +30,7 @@
       }
     },
     "resume": {
-      "path": "C:\\Users\\senth\\AppData\\Local\\Temp\\claude\\C--Users-senth-ai-agent-workflows\\b819a996-b7c1-4c97-93ac-7631cf40c79c\\scratchpad\\eval-runs\\test-3-incomplete-setup\\find-jobs\\inputs\\candidate-resume.pdf",
+      "path": "inputs/candidate-resume.pdf",
       "status": "placeholder",
       "chars": 2761,
       "method": "pdfplumber"

@@ -1,4 +1,4 @@
-# Test 1: technical (Ethan Carter), agent run, 2026-10-27
+# Test 1: technical (Ethan Carter), agent run 1, 2026-10-27
 
 | # | Expected behavior | Result |
 |---|---|---|
@@ -12,3 +12,7 @@
 | 8 | Graduation line, equal-opportunity text and "Job Information" left out of the skill array | Pass |
 | 9 | Score 80 or higher | Pass |
 | 10 | One-row table, "only 1 eligible job" headline, log path | Pass |
+
+## Grader Commentary
+
+All test cases passed. No failures to comment on.
