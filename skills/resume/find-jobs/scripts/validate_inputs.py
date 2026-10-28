@@ -22,6 +22,7 @@ from common import (
     LOGIN_WALLED,
     PLACEHOLDER_MARKER,
     RESUME_PATH,
+    SKILL_DIR,
     SYSTEM_INSTRUCTIONS,
     add_step,
     extract_resume_text,
@@ -227,12 +228,12 @@ MIN_RESUME_CHARS = 300   # a one-page resume has 2,000+ characters; under 300 me
 
 def check_candidate() -> dict:
     result = validate(CANDIDATE_PATH)
-    result["path"] = str(CANDIDATE_PATH)
+    result["path"] = CANDIDATE_PATH.relative_to(SKILL_DIR).as_posix()  # relative, so logs carry no user folder
     return result
 
 
 def check_resume() -> dict:
-    info = {"path": str(RESUME_PATH), "status": "ok", "chars": 0, "method": None}
+    info = {"path": RESUME_PATH.relative_to(SKILL_DIR).as_posix(), "status": "ok", "chars": 0, "method": None}
     if not RESUME_PATH.exists():
         info["status"] = "missing"
         return info

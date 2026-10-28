@@ -32,6 +32,7 @@ from common import (
     DEFAULT_MAX_AGE_DAYS,
     DEFAULT_MAX_POSTINGS,
     LOGIN_WALLED,
+    SKILL_DIR,
     FetchError,
     add_step,
     clean_url,
@@ -795,7 +796,7 @@ def cmd_fetch(args: argparse.Namespace) -> None:
             set_status(job, "needs_agent_fetch", str(exc))
             agent.append(job)
     folder = work_dir()
-    add_step(log, "fetch_postings", fetched_by_script=ok, closed=closed, needs_agent=[j["id"] for j in agent], work_dir=str(folder))
+    add_step(log, "fetch_postings", fetched_by_script=ok, closed=closed, needs_agent=[j["id"] for j in agent], work_dir=folder.relative_to(SKILL_DIR).as_posix())  # relative, so logs carry no user folder
     save_log(log)
     print(f"Fetched {ok} postings. {closed} were closed. {len(agent)} need the agent's web tool.")
     if agent:
