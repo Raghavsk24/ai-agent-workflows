@@ -127,22 +127,68 @@ def html_to_text(html: str) -> str:
     return normalize_ws(soup.get_text())
 
 
-def fetch_posting(url: str) -> str:
-    """Posting text from the page's JSON-LD JobPosting description, else the page text. Raises on failure."""
+def _get(url: str, accept_json: bool = False) -> str:
     import requests
 
-    resp = requests.get(url, headers={"User-Agent": USER_AGENT, "Accept-Language": "en-US,en;q=0.9"}, timeout=REQUEST_TIMEOUT)
+    headers = {"User-Agent": USER_AGENT, "Accept-Language": "en-US,en;q=0.9"}
+    if accept_json:
+        headers["Accept"] = "application/json"
+    resp = requests.get(url, headers=headers, timeout=REQUEST_TIMEOUT)
     resp.raise_for_status()
-    html = resp.text
-    for block in re.findall(r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>', html, re.S | re.I):
+    return resp.text
+
+
+def fetch_posting(url: str) -> str:
+    """Posting text from the job board's public API (Greenhouse, Lever, Ashby, Workday, as in find-jobs),
+    else the page's JSON-LD JobPosting description, else the page text. Raises on failure."""
+    from html import unescape
+    from urllib.parse import urlparse
+
+    parts = urlparse(url)
+    host = parts.netloc.lower()
+    path = [s for s in parts.path.split("/") if s]
+    def greenhouse(board: str, jid: str) -> str:
+        job = json.loads(_get(f"https://boards-api.greenhouse.io/v1/boards/{board}/jobs/{jid}", True))
+        return html_to_text(unescape(job.get("content", "")))
+
+    if "greenhouse.io" in host and "jobs" in path:
+        return greenhouse(path[0], path[path.index("jobs") + 1])
+    gh = re.search(r"[?&]gh_jid=(\d+)", url)
+    if gh:  # a company site embedding a Greenhouse job; the board name is usually the domain name
+        try:
+            return greenhouse(host.removeprefix("www.").split(".")[0], gh.group(1))
+        except Exception:
+            pass
+    if host.endswith("lever.co") and len(path) >= 2:
+        api = "api.eu.lever.co" if ".eu." in host else "api.lever.co"
+        job = json.loads(_get(f"https://{api}/v0/postings/{path[0]}/{path[1]}", True))
+        texts = [job.get("descriptionPlain", "")]
+        for block in job.get("lists", []):
+            texts += [block.get("text", ""), html_to_text(block.get("content", ""))]
+        return normalize_ws("\n".join(texts + [job.get("additionalPlain", "")]))
+    if host == "jobs.ashbyhq.com" and len(path) >= 2:
+        for job in json.loads(_get(f"https://api.ashbyhq.com/posting-api/job-board/{path[0]}", True)).get("jobs", []):
+            if path[1] in job.get("jobUrl", "") or job.get("id") == path[1]:
+                return job.get("descriptionPlain") or html_to_text(job.get("descriptionHtml", ""))
+    if "myworkdayjobs.com" in host:
+        segs = [s for s in path if not re.fullmatch(r"[a-z]{2}-[A-Z]{2}", s)]  # drop locale segments like en-US
+        site = segs[0] if segs else ""
+        ext = parts.path.split(f"/{site}", 1)[-1]
+        info = json.loads(_get(f"https://{host}/wday/cxs/{host.split('.')[0]}/{site}{ext}", True)).get("jobPostingInfo", {})
+        return html_to_text(unescape(info.get("jobDescription", "")))
+    page = _get(url)
+    for block in re.findall(r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>', page, re.S | re.I):
         try:
             data = json.loads(block.strip())
         except json.JSONDecodeError:
             continue
         for item in data if isinstance(data, list) else data.get("@graph", [data]):
             if isinstance(item, dict) and item.get("@type") == "JobPosting" and item.get("description"):
-                return html_to_text(item["description"])
-    return html_to_text(html)
+                desc = unescape(item["description"])
+                if re.search(r"&lt;\w", desc):  # some boards escape the HTML twice
+                    desc = unescape(desc)
+                return html_to_text(desc)
+    return html_to_text(page)
 
 
 # ---------------------------------------------------------------------------

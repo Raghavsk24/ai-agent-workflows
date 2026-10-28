@@ -21,6 +21,7 @@ import re
 from common import (
     OUTPUTS_DIR,
     RESUME_PATH,
+    SKILL_DIR,
     SKILL_MAX_WORDS,
     Similarity,
     count_in,
@@ -50,6 +51,19 @@ SECTION_HEADINGS = {
 
 def split_list(value: str) -> list[str]:
     return [v.strip() for v in re.split(r"[;\n]", value or "") if v.strip()]
+
+
+def own_mentions(word: str, posting: str, keywords: list[str]) -> int:
+    """Posting mentions of `word` outside longer posting keywords that contain it.
+
+    "Financial Analysis" inside "Quantitative Financial Analysis" is not a request for the short form, so the
+    short form can still be swapped for the long one.
+    """
+    n = count_in(word, posting)
+    for k in keywords:
+        if k.lower() != word.lower() and count_in(word, k):
+            n -= count_in(k, posting)
+    return n
 
 
 def file_hash(path) -> str:
@@ -144,7 +158,7 @@ def plan_row(row: dict, lines: list[dict], resume_text: str, sections: list[str]
         for start, end, word in items:
             # Only remove what the posting never asks for, the user did not protect, and appears once on the resume,
             # so a swap never strips a keyword another section depends on.
-            if not count_in(word, posting) and word.lower() not in keep_l and count_in(word, resume_text) == 1:
+            if own_mentions(word, posting, keywords) <= 0 and word.lower() not in keep_l and count_in(word, resume_text) == 1:
                 removable.append({"line": li, "start": start, "end": end, "remove": word})
     addable = [(rank, kw) for rank, kw in enumerate(keywords, 1) if not count_in(kw, resume_text)]
 
@@ -356,7 +370,8 @@ def apply_row(row: dict, resume_hash: str) -> None:
     with pymupdf.open(str(out)) as check:
         text = "\n".join(page.get_text() for page in check)
     missing = [p["add"] for p in swapped if not count_in(p["add"], text)]
-    plan["result"] = {"output": str(out), "swapped": [[p["remove"], p["add"]] for p in swapped],
+    plan["result"] = {"output": out.relative_to(SKILL_DIR).as_posix(),  # relative, so plans carry no user folder
+"swapped": [[p["remove"], p["add"]] for p in swapped],
                       "rejected": [[p["remove"], p["add"], why] for p, why in rejected], "notes": notes,
                       "unreviewed": len(unreviewed), "not_readable_after_write": missing}
     write_json(plan_file, plan)

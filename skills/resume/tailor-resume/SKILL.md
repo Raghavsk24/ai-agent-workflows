@@ -15,7 +15,7 @@ A swap changes one keyword and nothing else. Sentences, phrasing, bullets, secti
 |---|---|
 | `inputs/resume.pdf` | The user's master resume. Ships as a Jake's Resume placeholder that must be replaced |
 | `inputs/application-table.md` | One row per application: Company, Role, Age, URL, in that order |
-| `inputs/system-prompt.md` | Optional: one `## System Prompt` section with extra tailoring instructions |
+| `inputs/system-prompt.md` | Optional: one `## Instructions` section with extra tailoring instructions |
 | `outputs/<company>-<role>.pdf` | The tailored resume for each row. Gitignored |
 | `.work/` | Posting text, keyword arrays and swap plans. Gitignored |
 
@@ -57,7 +57,9 @@ Tailor-resume progress:
 Read `inputs/application-table.md` and `inputs/system-prompt.md` yourself. Stop and ask the user when:
 
 - `inputs/resume.pdf` is missing or is still the Jake's Resume placeholder. `extract_keywords.py` stops with a message saying which. Ask them to replace it with their master resume under the same file name.
-- The table has no filled rows, or a row has no URL. Each row is `| Company | Role | Age | URL |`, in that order; the URL may be bare or `[Apply](url)`. The script prints a `Table problem` line for each malformed row.
+- The table has no filled rows, or any row is malformed: it has more or fewer than four cells, no URL, or a URL outside the fourth cell. Each row is `| Company | Role | Age | URL |`, in that order; the URL may be bare or `[Apply](url)`. The script prints a `Table problem` line for each malformed row.
+
+A malformed row blocks the whole run, not only that row. Tailor nothing, not even the well-formed rows, until the user fixes the table or tells you to skip the bad rows. This holds even when the request only mentions the valid rows or provides postings for them, because a guessed fix (dropping an extra cell, reordering columns) can tailor the wrong job. In one message, name each malformed row by company and role, say what is wrong, give the fix, and repeat the required column order.
 
 Turn the system prompt into settings: `--sections "Skills; Projects"` when it names extra sections, `--keep "Excel; SQL"` for keywords it says never to remove. With no system prompt, both stay at their defaults (Skills section only, nothing kept).
 
@@ -67,7 +69,7 @@ Turn the system prompt into settings: `--sections "Skills; Projects"` when it na
 python scripts/extract_keywords.py
 ```
 
-For each row the script fetches the posting, extracts its keywords and saves them as `.work/<row id>/keywords.json`. It prints the rows whose posting it could not read. Open each of those URLs with your web tool, save the full posting text as `.work/<row id>/posting.txt`, and run the script again. It skips rows already done. With a fetch tool that summarizes, use this prompt so no keyword is lost:
+For each row the script fetches the posting (Greenhouse, Lever, Ashby and Workday postings through their public APIs, other sites from the page), extracts its keywords and saves them as `.work/<row id>/keywords.json`. It prints the rows whose posting it could not read. Open each of those URLs with your web tool, save the full posting text as `.work/<row id>/posting.txt`, and run the script again. It skips rows already done. With a fetch tool that summarizes, use this prompt so no keyword is lost:
 
 > Give the full text of this job posting: title, responsibilities, required qualifications, preferred qualifications. Keep every skill, tool, library, language and method name exactly as written. Do not summarize.
 
@@ -117,6 +119,10 @@ Cosine similarity finds candidates but cannot judge relevance on its own: SQL an
 | Two different programming languages | Python to C++, Java to Go |
 | A technical skill for a soft skill, or the other way around | SQL to Communication |
 | A keyword that the resume's other sections depend on | Removing Kafka from Skills when a project bullet says "built with Kafka" |
+| A generic category in place of a named skill | JavaScript to scripting, MongoDB to databases, GraphQL to APIs, Data Validation to data analysis |
+| A phrase in place of a keyword | Linux to "Unix environment", Excel to "Strong Excel skills", OrCAD to "Experience working with KiCAD" |
+
+The keyword you add must be a specific name an ATS would match and a recruiter would list in a Skills section: a language, library, tool, platform, method or certification. "A broader form" means a broader named skill (Statistical Analysis for Data Analysis), never a category word such as databases, scripting, APIs or experimentation. When the script proposes a phrase, swap in the keyword inside it if it passes these rules (Linux to Unix, OrCAD to KiCAD), as a pair you add.
 
 When in doubt, reject the pair. A smaller tailored resume beats a misleading one. You may add a pair the script missed if it passes these rules, for example in a section the system prompt names. Add it to `pairs` in `plan.json` as `{"remove": "Redis", "add": "MongoDB", "approved": true, "reason": "..."}`. `apply` swaps the first whole-word match of `remove` on the resume.
 
