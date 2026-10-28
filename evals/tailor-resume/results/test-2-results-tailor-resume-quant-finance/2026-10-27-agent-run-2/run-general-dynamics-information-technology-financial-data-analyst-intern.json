@@ -1,0 +1,51 @@
+{
+  "id": "7a0c84346b",
+  "company": "General Dynamics Information Technology",
+  "role": "Financial Data Analyst Intern",
+  "age": "5d",
+  "url": "https://gdit.wd5.myworkdayjobs.com/gdit_earlytalent/job/USA-VA-Falls-Church/Financial-Data-Analyst-Intern--Seasonal-_RQ230761",
+  "resume_hash": "c7a0418add84",
+  "sections": [
+    "Relevant Coursework",
+    "Skills"
+  ],
+  "keep": [
+    "Power Pivot"
+  ],
+  "removable_count": 22,
+  "addable_count": 23,
+  "pairs": [
+    {
+      "remove": "Git",
+      "add": "GDIT interns are paid",
+      "similarity": 0.208,
+      "add_rank": 19,
+      "line": 51,
+      "start": 56,
+      "end": 59,
+      "line_text": "Tools: Excel, Bloomberg Terminal, Tableau, Power Pivot, Git, Jupyter, FactSet, Linux, CVXPY, LaTeX, Minitab",
+      "approved": false,
+      "reason": "Not a skill (pay sentence fragment)"
+    },
+    {
+      "remove": "Corporate Finance",
+      "add": "a guarantee of compensation",
+      "similarity": 0.219,
+      "add_rank": 25,
+      "line": 8,
+      "start": 74,
+      "end": 91,
+      "line_text": "Courses: Probability, Linear Algebra, Stochastic Processes, Econometrics, Corporate Finance, Numerical Methods",
+      "approved": false,
+      "reason": "Not a skill (compensation sentence fragment)"
+    }
+  ],
+  "result": {
+    "output": "outputs/general-dynamics-information-technology-financial-data-analyst-intern.pdf",
+    "swapped": [],
+    "rejected": [],
+    "notes": [],
+    "unreviewed": 0,
+    "not_readable_after_write": []
+  }
+}

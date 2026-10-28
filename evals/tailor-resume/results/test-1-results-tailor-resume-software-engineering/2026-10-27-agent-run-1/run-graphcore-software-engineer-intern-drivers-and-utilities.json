@@ -1,0 +1,23 @@
+{
+  "id": "d41c8de7b2",
+  "company": "Graphcore",
+  "role": "Software Engineer Intern - Drivers and Utilities",
+  "age": "7d",
+  "url": "https://job-boards.greenhouse.io/graphcore/jobs/8894376002",
+  "resume_hash": "aa68b009e11d",
+  "sections": [
+    "Skills"
+  ],
+  "keep": [],
+  "removable_count": 13,
+  "addable_count": 4,
+  "pairs": [],
+  "result": {
+    "output": "outputs/graphcore-software-engineer-intern-drivers-and-utilities.pdf",
+    "swapped": [],
+    "rejected": [],
+    "notes": [],
+    "unreviewed": 0,
+    "not_readable_after_write": []
+  }
+}

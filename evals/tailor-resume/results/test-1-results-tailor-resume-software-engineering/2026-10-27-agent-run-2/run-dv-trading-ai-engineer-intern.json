@@ -1,0 +1,86 @@
+{
+  "id": "a143766fb3",
+  "company": "DV Trading",
+  "role": "AI Engineer Intern",
+  "age": "30d",
+  "url": "https://job-boards.greenhouse.io/dvtrading/jobs/4732429005",
+  "resume_hash": "aa68b009e11d",
+  "sections": [
+    "Skills"
+  ],
+  "keep": [],
+  "removable_count": 13,
+  "addable_count": 32,
+  "pairs": [
+    {
+      "remove": "GraphQL",
+      "add": "knowledge-base style data",
+      "similarity": 0.228,
+      "add_rank": 10,
+      "line": 56,
+      "start": 91,
+      "end": 98,
+      "line_text": "Frameworks: React, Node.js, Express, Flask, Spring Boot, Vue, Angular, JUnit, Jest, FAISS, GraphQL, Tailwind CSS",
+      "approved": false,
+      "reason": "Phrase, unrelated"
+    },
+    {
+      "remove": "MongoDB",
+      "add": "Git workflow: branches",
+      "similarity": 0.287,
+      "add_rank": 12,
+      "line": 57,
+      "start": 76,
+      "end": 83,
+      "line_text": "Tools: Git, Docker, Kubernetes, Jenkins, AWS, Terraform, PostgreSQL, Redis, MongoDB, Datadog, Firebase, Heroku",
+      "approved": false,
+      "reason": "Phrase, unrelated"
+    },
+    {
+      "remove": "Bash",
+      "add": "Linux fundamentals",
+      "similarity": 0.238,
+      "add_rank": 19,
+      "line": 55,
+      "start": 78,
+      "end": 82,
+      "line_text": "Languages: Python, Java, TypeScript, JavaScript, C++, SQL, Kotlin, Go, Swift, Bash, HTML, CSS, MATLAB",
+      "approved": false,
+      "reason": "Phrase; inner keyword Linux is already on the resume"
+    },
+    {
+      "remove": "Tailwind CSS",
+      "add": "ingress Coursework",
+      "similarity": 0.221,
+      "add_rank": 26,
+      "line": 56,
+      "start": 100,
+      "end": 112,
+      "line_text": "Frameworks: React, Node.js, Express, Flask, Spring Boot, Vue, Angular, JUnit, Jest, FAISS, GraphQL, Tailwind CSS",
+      "approved": false,
+      "reason": "Phrase, unrelated"
+    },
+    {
+      "remove": "Heroku",
+      "add": "GCP",
+      "approved": true,
+      "reason": "Competing cloud hosting platform; posting lists AWS/GCP/Azure",
+      "line": 57,
+      "start": 104,
+      "end": 110
+    }
+  ],
+  "result": {
+    "output": "outputs/dv-trading-ai-engineer-intern.pdf",
+    "swapped": [
+      [
+        "Heroku",
+        "GCP"
+      ]
+    ],
+    "rejected": [],
+    "notes": [],
+    "unreviewed": 0,
+    "not_readable_after_write": []
+  }
+}

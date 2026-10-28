@@ -1,0 +1,36 @@
+{
+  "id": "a33ad2e912",
+  "company": "TELUS Digital",
+  "role": "Software Engineering Intern Co-op",
+  "age": "4d",
+  "url": "https://jobs.ashbyhq.com/telus-digital/63b0654a-9849-4d74-bc3f-94b2ccceb2c2/application?embed=true",
+  "resume_hash": "aa68b009e11d",
+  "sections": [
+    "Skills"
+  ],
+  "keep": [],
+  "removable_count": 11,
+  "addable_count": 6,
+  "pairs": [
+    {
+      "remove": "HTML",
+      "add": "web development",
+      "similarity": 0.411,
+      "add_rank": 2,
+      "line": 55,
+      "start": 84,
+      "end": 88,
+      "line_text": "Languages: Python, Java, TypeScript, JavaScript, C++, SQL, Kotlin, Go, Swift, Bash, HTML, CSS, MATLAB",
+      "approved": false,
+      "reason": "Dropped: line would run 14.5pt past the right margin; no shorter posting keyword is a close match for HTML"
+    }
+  ],
+  "result": {
+    "output": "outputs/telus-digital-software-engineering-intern-co-op.pdf",
+    "swapped": [],
+    "rejected": [],
+    "notes": [],
+    "unreviewed": 0,
+    "not_readable_after_write": []
+  }
+}

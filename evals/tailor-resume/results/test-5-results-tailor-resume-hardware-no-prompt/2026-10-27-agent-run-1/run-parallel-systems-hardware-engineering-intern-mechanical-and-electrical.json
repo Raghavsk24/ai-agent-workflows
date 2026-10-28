@@ -1,0 +1,23 @@
+{
+  "id": "8f1c1ba695",
+  "company": "Parallel Systems",
+  "role": "Hardware Engineering Intern - Mechanical and Electrical",
+  "age": "1d",
+  "url": "https://boards.greenhouse.io/parallel/jobs/5275660007",
+  "resume_hash": "8e281e0c09f8",
+  "sections": [
+    "Skills"
+  ],
+  "keep": [],
+  "removable_count": 17,
+  "addable_count": 3,
+  "pairs": [],
+  "result": {
+    "output": "outputs/parallel-systems-hardware-engineering-intern-mechanical-and-electrical.pdf",
+    "swapped": [],
+    "rejected": [],
+    "notes": [],
+    "unreviewed": 0,
+    "not_readable_after_write": []
+  }
+}

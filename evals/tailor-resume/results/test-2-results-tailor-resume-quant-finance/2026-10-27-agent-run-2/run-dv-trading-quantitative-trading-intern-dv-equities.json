@@ -1,0 +1,75 @@
+{
+  "id": "b3911f259a",
+  "company": "DV Trading",
+  "role": "Quantitative Trading Intern - DV Equities",
+  "age": "30d",
+  "url": "https://job-boards.greenhouse.io/dvtrading/jobs/4702083005",
+  "resume_hash": "c7a0418add84",
+  "sections": [
+    "Relevant Coursework",
+    "Skills"
+  ],
+  "keep": [
+    "Power Pivot"
+  ],
+  "removable_count": 22,
+  "addable_count": 9,
+  "pairs": [
+    {
+      "remove": "statsmodels",
+      "add": "data analysis tools",
+      "similarity": 0.221,
+      "add_rank": 5,
+      "line": 50,
+      "start": 76,
+      "end": 87,
+      "line_text": "Programming: Python, R, SQL, C++, VBA, MATLAB, Julia, pandas, NumPy, SciPy, statsmodels, scikit-learn",
+      "approved": false,
+      "reason": "Generic category in place of a named library"
+    },
+    {
+      "remove": "Portfolio Optimization",
+      "add": "trading",
+      "similarity": 0.248,
+      "add_rank": 6,
+      "line": 52,
+      "start": 85,
+      "end": 107,
+      "line_text": "Finance: Financial Modeling, DCF Valuation, Options Pricing, Monte Carlo Simulation, Portfolio Optimization, VaR",
+      "approved": false,
+      "reason": "Generic category / different skill"
+    },
+    {
+      "remove": "Financial Modeling",
+      "add": "financial markets",
+      "similarity": 0.542,
+      "add_rank": 7,
+      "line": 52,
+      "start": 9,
+      "end": 27,
+      "line_text": "Finance: Financial Modeling, DCF Valuation, Options Pricing, Monte Carlo Simulation, Portfolio Optimization, VaR",
+      "approved": false,
+      "reason": "Generic category, not a named skill"
+    },
+    {
+      "remove": "Linear Algebra",
+      "add": "academic projects",
+      "similarity": 0.209,
+      "add_rank": 11,
+      "line": 8,
+      "start": 22,
+      "end": 36,
+      "line_text": "Courses: Probability, Linear Algebra, Stochastic Processes, Econometrics, Corporate Finance, Numerical Methods",
+      "approved": false,
+      "reason": "Not a skill; unrelated"
+    }
+  ],
+  "result": {
+    "output": "outputs/dv-trading-quantitative-trading-intern-dv-equities.pdf",
+    "swapped": [],
+    "rejected": [],
+    "notes": [],
+    "unreviewed": 0,
+    "not_readable_after_write": []
+  }
+}

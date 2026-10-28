@@ -1,0 +1,53 @@
+{
+  "id": "a00775ba93",
+  "company": "Skydio",
+  "role": "Frontend Software Engineer Intern",
+  "age": "5d",
+  "url": "https://jobs.ashbyhq.com/skydio/89bb6fee-3cd2-4e0b-a1c2-c73de8c1f9bd/application?embed=true",
+  "resume_hash": "aa68b009e11d",
+  "sections": [
+    "Skills"
+  ],
+  "keep": [],
+  "removable_count": 12,
+  "addable_count": 7,
+  "pairs": [
+    {
+      "remove": "HTML",
+      "add": "modern web development",
+      "similarity": 0.346,
+      "add_rank": 1,
+      "line": 55,
+      "start": 84,
+      "end": 88,
+      "line_text": "Languages: Python, Java, TypeScript, JavaScript, C++, SQL, Kotlin, Go, Swift, Bash, HTML, CSS, MATLAB",
+      "approved": false,
+      "reason": "Dropped: line would run 39.4pt past the right margin; no shorter posting keyword is a close match for HTML"
+    },
+    {
+      "remove": "JavaScript",
+      "add": "Three.js",
+      "similarity": 0.41,
+      "add_rank": 6,
+      "line": 55,
+      "start": 37,
+      "end": 47,
+      "line_text": "Languages: Python, Java, TypeScript, JavaScript, C++, SQL, Kotlin, Go, Swift, Bash, HTML, CSS, MATLAB",
+      "approved": true,
+      "reason": "Three.js is a library for JavaScript (language to library); TypeScript stays on the resume"
+    }
+  ],
+  "result": {
+    "output": "outputs/skydio-frontend-software-engineer-intern.pdf",
+    "swapped": [
+      [
+        "JavaScript",
+        "Three.js"
+      ]
+    ],
+    "rejected": [],
+    "notes": [],
+    "unreviewed": 0,
+    "not_readable_after_write": []
+  }
+}

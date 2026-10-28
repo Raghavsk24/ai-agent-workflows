@@ -1,0 +1,99 @@
+{
+  "id": "87d534f655",
+  "company": "Coinbase",
+  "role": "Data Science Intern - Strategy, Execution, & Analytics - Platform",
+  "age": "30d",
+  "url": "https://boards.greenhouse.io/embed/job_app?token=8175462",
+  "resume_hash": "bd7d8ed463ea",
+  "sections": [
+    "Projects",
+    "Skills"
+  ],
+  "keep": [],
+  "removable_count": 22,
+  "addable_count": 7,
+  "pairs": [
+    {
+      "remove": "statsmodels",
+      "add": "modeling",
+      "similarity": 0.453,
+      "add_rank": 1,
+      "line": 55,
+      "start": 71,
+      "end": 82,
+      "line_text": "Programming: Python, R, SQL, Bash, pandas, NumPy, scikit-learn, Keras, statsmodels, spaCy, XGBoost, LightGBM",
+      "approved": false,
+      "reason": "library vs a vague general activity; not a like-for-like keyword"
+    },
+    {
+      "remove": "Data Validation",
+      "add": "SQL for data analysis",
+      "similarity": 0.391,
+      "add_rank": 3,
+      "line": 57,
+      "start": 82,
+      "end": 97,
+      "line_text": "Methods: Regression, Classification, Time Series Forecasting, Hypothesis Testing, Data Validation, Survey Analysis",
+      "approved": false,
+      "reason": "phrase, not a keyword; SQL already on resume"
+    },
+    {
+      "remove": "NumPy",
+      "add": "Python for programming",
+      "similarity": 0.46,
+      "add_rank": 4,
+      "line": 55,
+      "start": 43,
+      "end": 48,
+      "line_text": "Programming: Python, R, SQL, Bash, pandas, NumPy, scikit-learn, Keras, statsmodels, spaCy, XGBoost, LightGBM",
+      "approved": false,
+      "reason": "phrase; Python already on resume; library for its own language would duplicate"
+    },
+    {
+      "remove": "Hypothesis Testing",
+      "add": "Demonstrated interest in experimentation",
+      "similarity": 0.268,
+      "add_rank": 5,
+      "line": 57,
+      "start": 62,
+      "end": 80,
+      "line_text": "Methods: Regression, Classification, Time Series Forecasting, Hypothesis Testing, Data Validation, Survey Analysis",
+      "approved": false,
+      "reason": "sentence fragment, not a keyword"
+    },
+    {
+      "remove": "Classification",
+      "add": "machine learning through coursework",
+      "similarity": 0.252,
+      "add_rank": 7,
+      "line": 57,
+      "start": 21,
+      "end": 35,
+      "line_text": "Methods: Regression, Classification, Time Series Forecasting, Hypothesis Testing, Data Validation, Survey Analysis",
+      "approved": false,
+      "reason": "sentence fragment, not a keyword"
+    },
+    {
+      "remove": "Hypothesis Testing",
+      "add": "A/B testing",
+      "approved": true,
+      "reason": "narrower form of the same skill; posting keyword #6; backed by the experiment bullet",
+      "line": 57,
+      "start": 62,
+      "end": 80
+    }
+  ],
+  "result": {
+    "output": "outputs/coinbase-data-science-intern-strategy-execution-analytics-platform.pdf",
+    "swapped": [
+      [
+        "Hypothesis Testing",
+        "A/B testing"
+      ]
+    ],
+    "rejected": [],
+    "notes": [],
+    "unreviewed": 0,
+    "not_readable_after_write": []
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "505ac7a9f9",
+  "company": "Graphcore",
+  "role": "Manufacturing Operations Intern - Product Test",
+  "age": "7d",
+  "url": "https://job-boards.greenhouse.io/graphcore/jobs/8894363002",
+  "resume_hash": "8e281e0c09f8",
+  "sections": [
+    "Skills"
+  ],
+  "keep": [],
+  "removable_count": 15,
+  "addable_count": 2,
+  "pairs": [
+    {
+      "remove": "Python",
+      "add": "ideally with Python",
+      "similarity": 0.722,
+      "add_rank": 3,
+      "line": 57,
+      "start": 23,
+      "end": 29,
+      "line_text": "Programming and Tools: Python, C++, Simulink, GD&T, Excel, Git, Linux, Minitab, Jira, Microsoft Office",
+      "approved": false,
+      "reason": "Python is wanted by the posting; 'ideally with Python' is a parse fragment, not a keyword"
+    }
+  ],
+  "result": {
+    "output": "outputs/graphcore-manufacturing-operations-intern-product-test.pdf",
+    "swapped": [],
+    "rejected": [],
+    "notes": [],
+    "unreviewed": 0,
+    "not_readable_after_write": []
+  }
+}

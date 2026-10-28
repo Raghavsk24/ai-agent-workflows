@@ -1,0 +1,49 @@
+{
+  "id": "50cdaf80f4",
+  "company": "Highmark Health",
+  "role": "Data Analyst Intern",
+  "age": "1d",
+  "url": "https://highmarkhealth.wd1.myworkdayjobs.com/highmark/job/Pittsburgh-PA-15222-PAP-Penn-Avenue-Place/Summer-2027-Data-Analyst-enGen-Undergraduate-Intern_J286826",
+  "resume_hash": "bd7d8ed463ea",
+  "sections": [
+    "Projects",
+    "Skills"
+  ],
+  "keep": [],
+  "removable_count": 22,
+  "addable_count": 2,
+  "pairs": [
+    {
+      "remove": "Databricks",
+      "add": "writing database queries",
+      "similarity": 0.28,
+      "add_rank": 2,
+      "line": 56,
+      "start": 66,
+      "end": 76,
+      "line_text": "Tools: Tableau, Excel, Power BI, Git, Jupyter, Hive, Azure, SPSS, Databricks, Streamlit, Snowflake, Airflow",
+      "approved": false,
+      "reason": "Phrase, not a keyword"
+    },
+    {
+      "remove": "NumPy",
+      "add": "coursework in Python programming",
+      "similarity": 0.434,
+      "add_rank": 3,
+      "line": 55,
+      "start": 43,
+      "end": 48,
+      "line_text": "Programming: Python, R, SQL, Bash, pandas, NumPy, scikit-learn, Keras, statsmodels, spaCy, XGBoost, LightGBM",
+      "approved": false,
+      "reason": "Phrase; Python already on the resume"
+    }
+  ],
+  "result": {
+    "output": "outputs/highmark-health-data-analyst-intern.pdf",
+    "swapped": [],
+    "rejected": [],
+    "notes": [],
+    "unreviewed": 0,
+    "not_readable_after_write": []
+  }
+}

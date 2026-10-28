@@ -1,0 +1,26 @@
+{
+  "id": "690ffe6527",
+  "company": "Graviton",
+  "role": "Quantitative Researcher Intern",
+  "age": "8d",
+  "url": "https://job-boards.greenhouse.io/gravitonresearchcapital/jobs/8899673002",
+  "resume_hash": "c7a0418add84",
+  "sections": [
+    "Relevant Coursework",
+    "Skills"
+  ],
+  "keep": [
+    "Power Pivot"
+  ],
+  "removable_count": 21,
+  "addable_count": 3,
+  "pairs": [],
+  "result": {
+    "output": "outputs/graviton-quantitative-researcher-intern.pdf",
+    "swapped": [],
+    "rejected": [],
+    "notes": [],
+    "unreviewed": 0,
+    "not_readable_after_write": []
+  }
+}

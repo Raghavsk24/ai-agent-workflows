@@ -1,0 +1,75 @@
+{
+  "id": "896cf91209",
+  "company": "Schonfeld",
+  "role": "Data Science Intern",
+  "age": "30d",
+  "url": "https://job-boards.greenhouse.io/schonfeld/jobs/8171692",
+  "resume_hash": "bd7d8ed463ea",
+  "sections": [
+    "Projects",
+    "Skills"
+  ],
+  "keep": [],
+  "removable_count": 21,
+  "addable_count": 9,
+  "pairs": [
+    {
+      "remove": "scikit-learn",
+      "add": "computer science",
+      "similarity": 0.296,
+      "add_rank": 6,
+      "line": 55,
+      "start": 50,
+      "end": 62,
+      "line_text": "Programming: Python, R, SQL, Bash, pandas, NumPy, scikit-learn, Keras, statsmodels, spaCy, XGBoost, LightGBM",
+      "approved": false,
+      "reason": "Field of study, not a tool"
+    },
+    {
+      "remove": "Time Series Forecasting",
+      "add": "financial asset classes",
+      "similarity": 0.213,
+      "add_rank": 8,
+      "line": 57,
+      "start": 37,
+      "end": 60,
+      "line_text": "Methods: Regression, Classification, Time Series Forecasting, Hypothesis Testing, Data Validation, Survey Analysis",
+      "approved": false,
+      "reason": "Unrelated phrase"
+    },
+    {
+      "remove": "statsmodels",
+      "add": "deep learning models",
+      "similarity": 0.36,
+      "add_rank": 11,
+      "line": 55,
+      "start": 71,
+      "end": 82,
+      "line_text": "Programming: Python, R, SQL, Bash, pandas, NumPy, scikit-learn, Keras, statsmodels, spaCy, XGBoost, LightGBM",
+      "approved": false,
+      "reason": "Phrase; different skill"
+    },
+    {
+      "remove": "Hive",
+      "add": "Spark",
+      "approved": true,
+      "reason": "Competing big-data processing tools; posting lists Spark",
+      "line": 56,
+      "start": 47,
+      "end": 51
+    }
+  ],
+  "result": {
+    "output": "outputs/schonfeld-data-science-intern.pdf",
+    "swapped": [
+      [
+        "Hive",
+        "Spark"
+      ]
+    ],
+    "rejected": [],
+    "notes": [],
+    "unreviewed": 0,
+    "not_readable_after_write": []
+  }
+}

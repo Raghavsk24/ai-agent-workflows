@@ -1,0 +1,26 @@
+{
+  "id": "5f44c286e6",
+  "company": "JP Morgan Chase",
+  "role": "Asset Management Data Scientist – Summer Associate Intern",
+  "age": "5d",
+  "url": "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210802931",
+  "resume_hash": "c7a0418add84",
+  "sections": [
+    "Relevant Coursework",
+    "Skills"
+  ],
+  "keep": [
+    "Power Pivot"
+  ],
+  "removable_count": 22,
+  "addable_count": 0,
+  "pairs": [],
+  "result": {
+    "output": "outputs/jp-morgan-chase-asset-management-data-scientist-summer-associate-intern.pdf",
+    "swapped": [],
+    "rejected": [],
+    "notes": [],
+    "unreviewed": 0,
+    "not_readable_after_write": []
+  }
+}

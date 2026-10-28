@@ -1,0 +1,86 @@
+{
+  "id": "0847ea1fcb",
+  "company": "Rockwell Automation",
+  "role": "Hardware Development Engineer Intern",
+  "age": "7d",
+  "url": "https://rockwellautomation.wd1.myworkdayjobs.com/External-Rockwell-Automation-Early-Careers/job/Mayfield-Heights-Ohio-United-States/Intern--Hardware-Development-Engineer--May---Aug-2027-_R26-6892-2",
+  "resume_hash": "8e281e0c09f8",
+  "sections": [
+    "Skills"
+  ],
+  "keep": [],
+  "removable_count": 16,
+  "addable_count": 24,
+  "pairs": [
+    {
+      "remove": "Simulink",
+      "add": "analog",
+      "similarity": 0.212,
+      "add_rank": 7,
+      "line": 57,
+      "start": 36,
+      "end": 44,
+      "line_text": "Programming and Tools: Python, C++, Simulink, GD&T, Excel, Git, Linux, Minitab, Jira, Microsoft Office",
+      "approved": false,
+      "reason": "'analog' is a generic category, not a named tool; unrelated to Simulink"
+    },
+    {
+      "remove": "PLC Programming",
+      "add": "programmable devices",
+      "similarity": 0.275,
+      "add_rank": 9,
+      "line": 55,
+      "start": 79,
+      "end": 94,
+      "line_text": "CAD and Simulation: SolidWorks, AutoCAD, CATIA, ANSYS, MATLAB, OrCAD, LTspice, PLC Programming",
+      "approved": false,
+      "reason": "'programmable devices' is a generic category; posting also asks for programmable logic controllers, so PLC Programming should stay"
+    },
+    {
+      "remove": "GD&T",
+      "add": "CPLDs",
+      "similarity": 0.265,
+      "add_rank": 10,
+      "line": 57,
+      "start": 46,
+      "end": 50,
+      "line_text": "Programming and Tools: Python, C++, Simulink, GD&T, Excel, Git, Linux, Minitab, Jira, Microsoft Office",
+      "approved": false,
+      "reason": "unrelated fields: mechanical tolerancing vs programmable logic devices"
+    },
+    {
+      "remove": "OrCAD",
+      "add": "Experience working with KiCAD",
+      "similarity": 0.539,
+      "add_rank": 16,
+      "line": 55,
+      "start": 63,
+      "end": 68,
+      "line_text": "CAD and Simulation: SolidWorks, AutoCAD, CATIA, ANSYS, MATLAB, OrCAD, LTspice, PLC Programming",
+      "approved": false,
+      "reason": "phrase in place of a keyword; replaced by hand-added OrCAD -> KiCAD pair"
+    },
+    {
+      "remove": "OrCAD",
+      "add": "Altium",
+      "approved": true,
+      "reason": "competing PCB design capture tool; posting asks for KiCAD, Eagle and Altium; Altium chosen over KiCAD because the resume font lacks 'K'",
+      "line": 55,
+      "start": 63,
+      "end": 68
+    }
+  ],
+  "result": {
+    "output": "outputs/rockwell-automation-hardware-development-engineer-intern.pdf",
+    "swapped": [
+      [
+        "OrCAD",
+        "Altium"
+      ]
+    ],
+    "rejected": [],
+    "notes": [],
+    "unreviewed": 0,
+    "not_readable_after_write": []
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "225a7f1d97",
+  "company": "Peak Energy",
+  "role": "Systems Integration and Test Engineer Intern",
+  "age": "4d",
+  "url": "https://peakenergy.com/get-in-touch/careers/jobs?job_id=5272567007&gh_jid=5272567007",
+  "resume_hash": "8e281e0c09f8",
+  "sections": [
+    "Skills"
+  ],
+  "keep": [],
+  "removable_count": 16,
+  "addable_count": 13,
+  "pairs": [
+    {
+      "remove": "Microsoft Office",
+      "add": "BMS",
+      "similarity": 0.25,
+      "add_rank": 3,
+      "line": 57,
+      "start": 86,
+      "end": 102,
+      "line_text": "Programming and Tools: Python, C++, Simulink, GD&T, Excel, Git, Linux, Minitab, Jira, Microsoft Office",
+      "approved": false,
+      "reason": "Unrelated fields: office software vs battery management systems"
+    }
+  ],
+  "result": {
+    "output": "outputs/peak-energy-systems-integration-and-test-engineer-intern.pdf",
+    "swapped": [],
+    "rejected": [],
+    "notes": [],
+    "unreviewed": 0,
+    "not_readable_after_write": []
+  }
+}

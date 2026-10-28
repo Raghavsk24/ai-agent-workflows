@@ -1,0 +1,61 @@
+{
+  "id": "5a1cc0a61c",
+  "company": "CVS Health",
+  "role": "Medicaid Data Analytics Intern",
+  "age": "5d",
+  "url": "https://cvshealth.wd1.myworkdayjobs.com/CVS_Health_Careers/job/CT---Hartford/Medicaid-Data-Analytics-Corporate-Internship---Summer-2027--Undergraduate-_R1052342",
+  "resume_hash": "bd7d8ed463ea",
+  "sections": [
+    "Projects",
+    "Skills"
+  ],
+  "keep": [],
+  "removable_count": 20,
+  "addable_count": 7,
+  "pairs": [
+    {
+      "remove": "Databricks",
+      "add": "databases",
+      "similarity": 0.301,
+      "add_rank": 4,
+      "line": 56,
+      "start": 66,
+      "end": 76,
+      "line_text": "Tools: Tableau, Excel, Power BI, Git, Jupyter, Hive, Azure, SPSS, Databricks, Streamlit, Snowflake, Airflow",
+      "approved": false,
+      "reason": "Generic category (SKILL.md forbids MongoDB to databases)"
+    },
+    {
+      "remove": "Survey Analysis",
+      "add": "data analysis",
+      "similarity": 0.375,
+      "add_rank": 5,
+      "line": 57,
+      "start": 99,
+      "end": 114,
+      "line_text": "Methods: Regression, Classification, Time Series Forecasting, Hypothesis Testing, Data Validation, Survey Analysis",
+      "approved": false,
+      "reason": "Generic data analysis; the Research Assistant bullet on survey data depends on Survey Analysis"
+    },
+    {
+      "remove": "scikit-learn",
+      "add": "data visualization",
+      "similarity": 0.206,
+      "add_rank": 6,
+      "line": 55,
+      "start": 50,
+      "end": 62,
+      "line_text": "Programming: Python, R, SQL, Bash, pandas, NumPy, scikit-learn, Keras, statsmodels, spaCy, XGBoost, LightGBM",
+      "approved": false,
+      "reason": "Unrelated (ML library vs visualization)"
+    }
+  ],
+  "result": {
+    "output": "outputs/cvs-health-medicaid-data-analytics-intern.pdf",
+    "swapped": [],
+    "rejected": [],
+    "notes": [],
+    "unreviewed": 0,
+    "not_readable_after_write": []
+  }
+}

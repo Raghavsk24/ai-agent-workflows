@@ -1,0 +1,37 @@
+{
+  "id": "d91a6caffb",
+  "company": "WebstaurantStore",
+  "role": "Data Science Summer Intern",
+  "age": "1d",
+  "url": "https://www.webstaurantstore.com/careers/department/marketing/47622/104178/",
+  "resume_hash": "bd7d8ed463ea",
+  "sections": [
+    "Projects",
+    "Skills"
+  ],
+  "keep": [],
+  "removable_count": 22,
+  "addable_count": 3,
+  "pairs": [
+    {
+      "remove": "LightGBM",
+      "add": "gt",
+      "similarity": 0.238,
+      "add_rank": 2,
+      "line": 55,
+      "start": 100,
+      "end": 108,
+      "line_text": "Programming: Python, R, SQL, Bash, pandas, NumPy, scikit-learn, Keras, statsmodels, spaCy, XGBoost, LightGBM",
+      "approved": false,
+      "reason": "'gt' is an HTML-escape artifact, not a keyword"
+    }
+  ],
+  "result": {
+    "output": "outputs/webstaurantstore-data-science-summer-intern.pdf",
+    "swapped": [],
+    "rejected": [],
+    "notes": [],
+    "unreviewed": 0,
+    "not_readable_after_write": []
+  }
+}

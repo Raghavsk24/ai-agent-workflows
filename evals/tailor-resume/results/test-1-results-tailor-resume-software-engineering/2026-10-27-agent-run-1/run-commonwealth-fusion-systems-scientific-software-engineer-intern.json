@@ -1,0 +1,23 @@
+{
+  "id": "5ac6be71fd",
+  "company": "Commonwealth Fusion Systems",
+  "role": "Scientific Software Engineer Intern",
+  "age": "0d",
+  "url": "https://jobs.lever.co/cfsenergy/912d6878-25dd-4bdc-8df8-8f7002999619/apply",
+  "resume_hash": "aa68b009e11d",
+  "sections": [
+    "Skills"
+  ],
+  "keep": [],
+  "removable_count": 13,
+  "addable_count": 7,
+  "pairs": [],
+  "result": {
+    "output": "outputs/commonwealth-fusion-systems-scientific-software-engineer-intern.pdf",
+    "swapped": [],
+    "rejected": [],
+    "notes": [],
+    "unreviewed": 0,
+    "not_readable_after_write": []
+  }
+}

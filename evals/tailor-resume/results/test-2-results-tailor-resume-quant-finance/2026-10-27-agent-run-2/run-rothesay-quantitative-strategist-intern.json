@@ -1,0 +1,26 @@
+{
+  "id": "76a45864c4",
+  "company": "Rothesay",
+  "role": "Quantitative Strategist Intern",
+  "age": "30d",
+  "url": "https://job-boards.greenhouse.io/rothesaygraduates/jobs/8811533002",
+  "resume_hash": "c7a0418add84",
+  "sections": [
+    "Relevant Coursework",
+    "Skills"
+  ],
+  "keep": [
+    "Power Pivot"
+  ],
+  "removable_count": 22,
+  "addable_count": 0,
+  "pairs": [],
+  "result": {
+    "output": "outputs/rothesay-quantitative-strategist-intern.pdf",
+    "swapped": [],
+    "rejected": [],
+    "notes": [],
+    "unreviewed": 0,
+    "not_readable_after_write": []
+  }
+}

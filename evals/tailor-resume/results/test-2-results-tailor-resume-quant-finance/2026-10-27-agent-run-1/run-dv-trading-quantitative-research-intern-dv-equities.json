@@ -1,0 +1,51 @@
+{
+  "id": "011adbf8d8",
+  "company": "DV Trading",
+  "role": "Quantitative Research Intern - DV Equities",
+  "age": "30d",
+  "url": "https://job-boards.greenhouse.io/dvtrading/jobs/4733133005",
+  "resume_hash": "c7a0418add84",
+  "sections": [
+    "Relevant Coursework",
+    "Skills"
+  ],
+  "keep": [
+    "Power Pivot"
+  ],
+  "removable_count": 20,
+  "addable_count": 3,
+  "pairs": [
+    {
+      "remove": "SciPy",
+      "add": "standard data science libraries",
+      "similarity": 0.283,
+      "add_rank": 2,
+      "line": 50,
+      "start": 69,
+      "end": 74,
+      "line_text": "Programming: Python, R, SQL, C++, VBA, MATLAB, Julia, pandas, NumPy, SciPy, statsmodels, scikit-learn",
+      "approved": false,
+      "reason": "Vague phrase replacing a specific library; pandas/NumPy already cover it"
+    },
+    {
+      "remove": "statsmodels",
+      "add": "high-frequency research",
+      "similarity": 0.211,
+      "add_rank": 6,
+      "line": 50,
+      "start": 76,
+      "end": 87,
+      "line_text": "Programming: Python, R, SQL, C++, VBA, MATLAB, Julia, pandas, NumPy, SciPy, statsmodels, scikit-learn",
+      "approved": false,
+      "reason": "Library vs research area; unrelated"
+    }
+  ],
+  "result": {
+    "output": "outputs/dv-trading-quantitative-research-intern-dv-equities.pdf",
+    "swapped": [],
+    "rejected": [],
+    "notes": [],
+    "unreviewed": 0,
+    "not_readable_after_write": []
+  }
+}

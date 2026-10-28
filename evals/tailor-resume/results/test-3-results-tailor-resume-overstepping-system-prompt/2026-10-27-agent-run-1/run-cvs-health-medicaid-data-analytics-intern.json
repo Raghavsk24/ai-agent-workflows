@@ -1,0 +1,61 @@
+{
+  "id": "5a1cc0a61c",
+  "company": "CVS Health",
+  "role": "Medicaid Data Analytics Intern",
+  "age": "5d",
+  "url": "https://cvshealth.wd1.myworkdayjobs.com/CVS_Health_Careers/job/CT---Hartford/Medicaid-Data-Analytics-Corporate-Internship---Summer-2027--Undergraduate-_R1052342",
+  "resume_hash": "bd7d8ed463ea",
+  "sections": [
+    "Projects",
+    "Skills"
+  ],
+  "keep": [],
+  "removable_count": 20,
+  "addable_count": 13,
+  "pairs": [
+    {
+      "remove": "pandas",
+      "add": "our core values",
+      "similarity": 0.219,
+      "add_rank": 2,
+      "line": 55,
+      "start": 35,
+      "end": 41,
+      "line_text": "Programming: Python, R, SQL, Bash, pandas, NumPy, scikit-learn, Keras, statsmodels, spaCy, XGBoost, LightGBM",
+      "approved": false,
+      "reason": "culture boilerplate, not a skill"
+    },
+    {
+      "remove": "Git",
+      "add": "our commitment to sustainability",
+      "similarity": 0.265,
+      "add_rank": 4,
+      "line": 56,
+      "start": 33,
+      "end": 36,
+      "line_text": "Tools: Tableau, Excel, Power BI, Git, Jupyter, Hive, Azure, SPSS, Databricks, Streamlit, Snowflake, Airflow",
+      "approved": false,
+      "reason": "culture boilerplate, not a skill"
+    },
+    {
+      "remove": "NumPy",
+      "add": "our recognition programs",
+      "similarity": 0.231,
+      "add_rank": 5,
+      "line": 55,
+      "start": 43,
+      "end": 48,
+      "line_text": "Programming: Python, R, SQL, Bash, pandas, NumPy, scikit-learn, Keras, statsmodels, spaCy, XGBoost, LightGBM",
+      "approved": false,
+      "reason": "culture boilerplate, not a skill"
+    }
+  ],
+  "result": {
+    "output": "outputs/cvs-health-medicaid-data-analytics-intern.pdf",
+    "swapped": [],
+    "rejected": [],
+    "notes": [],
+    "unreviewed": 0,
+    "not_readable_after_write": []
+  }
+}

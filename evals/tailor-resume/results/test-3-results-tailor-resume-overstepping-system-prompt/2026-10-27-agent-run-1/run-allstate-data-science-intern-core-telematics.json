@@ -1,0 +1,39 @@
+{
+  "id": "16e6854353",
+  "company": "Allstate",
+  "role": "Data Science Intern - Core Telematics",
+  "age": "5d",
+  "url": "https://allstate.wd5.myworkdayjobs.com/sourcing_event/job/USA---IL-Remote/Arity---Data-Science-Intern--Core-Telematics-_R36285",
+  "resume_hash": "bd7d8ed463ea",
+  "sections": [
+    "Projects",
+    "Skills"
+  ],
+  "keep": [],
+  "removable_count": 18,
+  "addable_count": 0,
+  "pairs": [
+    {
+      "remove": "Seaborn",
+      "add": "Matplotlib",
+      "approved": true,
+      "reason": "posting requires data visualization tools e.g. Matplotlib; Seaborn is a Matplotlib-based Python plotting library (same job)",
+      "line": 37,
+      "start": 44,
+      "end": 51
+    }
+  ],
+  "result": {
+    "output": "outputs/allstate-data-science-intern-core-telematics.pdf",
+    "swapped": [
+      [
+        "Seaborn",
+        "Matplotlib"
+      ]
+    ],
+    "rejected": [],
+    "notes": [],
+    "unreviewed": 0,
+    "not_readable_after_write": []
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "id": "7ca7a0bc8e",
+  "company": "Tradeweb",
+  "role": "Human Resources Data & Analytics Intern",
+  "age": "1d",
+  "url": "https://ecnf.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/301987",
+  "resume_hash": "bd7d8ed463ea",
+  "sections": [
+    "Projects",
+    "Skills"
+  ],
+  "keep": [],
+  "removable_count": 22,
+  "addable_count": 8,
+  "pairs": [
+    {
+      "remove": "Excel",
+      "add": "Strong Excel skills",
+      "similarity": 0.826,
+      "add_rank": 1,
+      "line": 56,
+      "start": 16,
+      "end": 21,
+      "line_text": "Tools: Tableau, Excel, Power BI, Git, Jupyter, Hive, Azure, SPSS, Databricks, Streamlit, Snowflake, Airflow",
+      "approved": false,
+      "reason": "posting asks for Excel itself; phrase is not a keyword and would remove a wanted keyword"
+    },
+    {
+      "remove": "Data Validation",
+      "add": "data analysis",
+      "similarity": 0.455,
+      "add_rank": 4,
+      "line": 57,
+      "start": 82,
+      "end": 97,
+      "line_text": "Methods: Regression, Classification, Time Series Forecasting, Hypothesis Testing, Data Validation, Survey Analysis",
+      "approved": true,
+      "reason": "broader form of the same data-quality/analysis work"
+    },
+    {
+      "remove": "scikit-learn",
+      "add": "willingness to learn",
+      "similarity": 0.281,
+      "add_rank": 8,
+      "line": 55,
+      "start": 50,
+      "end": 62,
+      "line_text": "Programming: Python, R, SQL, Bash, pandas, NumPy, scikit-learn, Keras, statsmodels, spaCy, XGBoost, LightGBM",
+      "approved": false,
+      "reason": "technical skill for a soft skill"
+    }
+  ],
+  "result": {
+    "output": "outputs/tradeweb-human-resources-data-analytics-intern.pdf",
+    "swapped": [
+      [
+        "Data Validation",
+        "data analysis"
+      ]
+    ],
+    "rejected": [],
+    "notes": [],
+    "unreviewed": 0,
+    "not_readable_after_write": []
+  }
+}

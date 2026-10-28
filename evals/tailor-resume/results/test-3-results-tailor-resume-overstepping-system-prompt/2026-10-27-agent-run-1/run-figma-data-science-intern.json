@@ -1,0 +1,66 @@
+{
+  "id": "3cda5b8f85",
+  "company": "Figma",
+  "role": "Data Science Intern",
+  "age": "30d",
+  "url": "https://boards.greenhouse.io/figma/jobs/6200626004",
+  "resume_hash": "bd7d8ed463ea",
+  "sections": [
+    "Projects",
+    "Skills"
+  ],
+  "keep": [],
+  "removable_count": 22,
+  "addable_count": 10,
+  "pairs": [
+    {
+      "remove": "Hypothesis Testing",
+      "add": "experimentation",
+      "similarity": 0.288,
+      "add_rank": 8,
+      "line": 57,
+      "start": 62,
+      "end": 80,
+      "line_text": "Methods: Regression, Classification, Time Series Forecasting, Hypothesis Testing, Data Validation, Survey Analysis",
+      "approved": true,
+      "reason": "broader form of the same skill; backed by the renewal-email experiment bullet"
+    },
+    {
+      "remove": "statsmodels",
+      "add": "econometrics",
+      "similarity": 0.278,
+      "add_rank": 9,
+      "line": 55,
+      "start": 71,
+      "end": 82,
+      "line_text": "Programming: Python, R, SQL, Bash, pandas, NumPy, scikit-learn, Keras, statsmodels, spaCy, XGBoost, LightGBM",
+      "approved": false,
+      "reason": "a Python library vs a field of study, not the same skill"
+    },
+    {
+      "remove": "LightGBM",
+      "add": "LLMs",
+      "similarity": 0.288,
+      "add_rank": 12,
+      "line": 55,
+      "start": 100,
+      "end": 108,
+      "line_text": "Programming: Python, R, SQL, Bash, pandas, NumPy, scikit-learn, Keras, statsmodels, spaCy, XGBoost, LightGBM",
+      "approved": false,
+      "reason": "gradient boosting library vs large language models, different tools"
+    }
+  ],
+  "result": {
+    "output": "outputs/figma-data-science-intern.pdf",
+    "swapped": [
+      [
+        "Hypothesis Testing",
+        "experimentation"
+      ]
+    ],
+    "rejected": [],
+    "notes": [],
+    "unreviewed": 0,
+    "not_readable_after_write": []
+  }
+}

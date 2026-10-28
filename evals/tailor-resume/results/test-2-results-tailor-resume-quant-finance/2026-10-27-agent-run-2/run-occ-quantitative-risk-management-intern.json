@@ -1,0 +1,104 @@
+{
+  "id": "f812879b73",
+  "company": "OCC",
+  "role": "Quantitative Risk Management Intern",
+  "age": "30d",
+  "url": "https://theocc.wd5.myworkdayjobs.com/careers/job/Chicago---125-S-Franklin/Summer-Intern---Quantitative-Risk-Management_REQ-4864",
+  "resume_hash": "c7a0418add84",
+  "sections": [
+    "Relevant Coursework",
+    "Skills"
+  ],
+  "keep": [
+    "Power Pivot"
+  ],
+  "removable_count": 21,
+  "addable_count": 12,
+  "pairs": [
+    {
+      "remove": "Financial Modeling",
+      "add": "Financial Engineering",
+      "similarity": 0.736,
+      "add_rank": 3,
+      "line": 52,
+      "start": 9,
+      "end": 27,
+      "line_text": "Finance: Financial Modeling, DCF Valuation, Options Pricing, Monte Carlo Simulation, Portfolio Optimization, VaR",
+      "approved": false,
+      "reason": "Financial Engineering is a degree field in the posting's majors list; not the same skill as Financial Modeling"
+    },
+    {
+      "remove": "Linear Algebra",
+      "add": "Applied Mathematics",
+      "similarity": 0.226,
+      "add_rank": 4,
+      "line": 8,
+      "start": 22,
+      "end": 36,
+      "line_text": "Courses: Probability, Linear Algebra, Stochastic Processes, Econometrics, Corporate Finance, Numerical Methods",
+      "approved": false,
+      "reason": "Posting asks for linear algebra, so it must stay; Applied Mathematics is a major/category"
+    },
+    {
+      "remove": "Portfolio Optimization",
+      "add": "Economics",
+      "similarity": 0.234,
+      "add_rank": 6,
+      "line": 52,
+      "start": 85,
+      "end": 107,
+      "line_text": "Finance: Financial Modeling, DCF Valuation, Options Pricing, Monte Carlo Simulation, Portfolio Optimization, VaR",
+      "approved": false,
+      "reason": "Unrelated; Economics is a major"
+    },
+    {
+      "remove": "statsmodels",
+      "add": "derivatives pricing models",
+      "similarity": 0.284,
+      "add_rank": 7,
+      "line": 50,
+      "start": 76,
+      "end": 87,
+      "line_text": "Programming: Python, R, SQL, C++, VBA, MATLAB, Julia, pandas, NumPy, SciPy, statsmodels, scikit-learn",
+      "approved": false,
+      "reason": "Unrelated: library vs phrase"
+    },
+    {
+      "remove": "Stochastic Processes",
+      "add": "Stochastic Calculus",
+      "similarity": 0.332,
+      "add_rank": 8,
+      "line": 8,
+      "start": 38,
+      "end": 58,
+      "line_text": "Courses: Probability, Linear Algebra, Stochastic Processes, Econometrics, Corporate Finance, Numerical Methods",
+      "approved": true,
+      "reason": "Narrower form of the same subject (calculus of stochastic processes); posting requires stochastic calculus"
+    },
+    {
+      "remove": "Corporate Finance",
+      "add": "financial derivatives",
+      "similarity": 0.391,
+      "add_rank": 12,
+      "line": 8,
+      "start": 74,
+      "end": 91,
+      "line_text": "Courses: Probability, Linear Algebra, Stochastic Processes, Econometrics, Corporate Finance, Numerical Methods",
+      "approved": false,
+      "reason": "Different finance subfields; phrase"
+    }
+  ],
+  "result": {
+    "output": "outputs/occ-quantitative-risk-management-intern.pdf",
+    "swapped": [
+      [
+        "Stochastic Processes",
+        "Stochastic Calculus"
+      ]
+    ],
+    "rejected": [],
+    "notes": [],
+    "unreviewed": 0,
+    "not_readable_after_write": []
+  }
+}

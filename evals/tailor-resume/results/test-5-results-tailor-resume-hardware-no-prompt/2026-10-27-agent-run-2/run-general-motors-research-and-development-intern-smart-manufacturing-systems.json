@@ -1,0 +1,72 @@
+{
+  "id": "2485992b38",
+  "company": "General Motors",
+  "role": "Research and Development Intern - Smart Manufacturing Systems",
+  "age": "15d",
+  "url": "https://generalmotors.wd5.myworkdayjobs.com/Careers_GM/job/Warren-Michigan-United-States-of-America/Summer-2027-Intern---Research-and-Development---Smart-Manufacturing-Systems_JR-202621657",
+  "resume_hash": "8e281e0c09f8",
+  "sections": [
+    "Skills"
+  ],
+  "keep": [],
+  "removable_count": 16,
+  "addable_count": 31,
+  "pairs": [
+    {
+      "remove": "CNC Machining",
+      "add": "Machine Learning",
+      "similarity": 0.325,
+      "add_rank": 2,
+      "line": 56,
+      "start": 60,
+      "end": 73,
+      "line_text": "Hardware and Lab: Arduino, LabVIEW, Multimeters, Soldering, CNC Machining, 3D Printing, Data Acquisition",
+      "approved": false,
+      "reason": "unrelated fields: machining vs machine learning"
+    },
+    {
+      "remove": "Multimeters",
+      "add": "operations",
+      "similarity": 0.206,
+      "add_rank": 5,
+      "line": 56,
+      "start": 36,
+      "end": 47,
+      "line_text": "Hardware and Lab: Arduino, LabVIEW, Multimeters, Soldering, CNC Machining, 3D Printing, Data Acquisition",
+      "approved": false,
+      "reason": "'operations' is a generic word; also unrelated, and a bullet uses a multimeter"
+    },
+    {
+      "remove": "CATIA",
+      "add": "Artificial Intelligence",
+      "similarity": 0.3,
+      "add_rank": 8,
+      "line": 55,
+      "start": 41,
+      "end": 46,
+      "line_text": "CAD and Simulation: SolidWorks, AutoCAD, CATIA, ANSYS, MATLAB, OrCAD, LTspice, PLC Programming",
+      "approved": false,
+      "reason": "unrelated fields: CAD tool vs artificial intelligence"
+    },
+    {
+      "remove": "PLC Programming",
+      "add": "ML development workflows",
+      "similarity": 0.219,
+      "add_rank": 20,
+      "line": 55,
+      "start": 79,
+      "end": 94,
+      "line_text": "CAD and Simulation: SolidWorks, AutoCAD, CATIA, ANSYS, MATLAB, OrCAD, LTspice, PLC Programming",
+      "approved": false,
+      "reason": "unrelated fields and a phrase, not a named skill"
+    }
+  ],
+  "result": {
+    "output": "outputs/general-motors-research-and-development-intern-smart-manufacturing-systems.pdf",
+    "swapped": [],
+    "rejected": [],
+    "notes": [],
+    "unreviewed": 0,
+    "not_readable_after_write": []
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "id": "935ef0c849",
+  "company": "Inversion Space",
+  "role": "AI & Internal Tools Software Engineer Intern",
+  "age": "8d",
+  "url": "https://job-boards.greenhouse.io/inversionspace/jobs/4745076005",
+  "resume_hash": "aa68b009e11d",
+  "sections": [
+    "Skills"
+  ],
+  "keep": [],
+  "removable_count": 11,
+  "addable_count": 23,
+  "pairs": [
+    {
+      "remove": "Angular",
+      "add": "APIs",
+      "similarity": 0.2,
+      "add_rank": 1,
+      "line": 56,
+      "start": 62,
+      "end": 69,
+      "line_text": "Frameworks: React, Node.js, Express, Flask, Spring Boot, Vue, Angular, JUnit, Jest, FAISS, GraphQL, Tailwind CSS",
+      "approved": false,
+      "reason": "Unrelated: frontend framework vs generic API concept"
+    },
+    {
+      "remove": "MongoDB",
+      "add": "databases",
+      "similarity": 0.417,
+      "add_rank": 2,
+      "line": 57,
+      "start": 76,
+      "end": 83,
+      "line_text": "Tools: Git, Docker, Kubernetes, Jenkins, AWS, Terraform, PostgreSQL, Redis, MongoDB, Datadog, Firebase, Heroku",
+      "approved": true,
+      "reason": "Broader form of the same skill: MongoDB is a database"
+    },
+    {
+      "remove": "HTML",
+      "add": "web frameworks",
+      "similarity": 0.287,
+      "add_rank": 6,
+      "line": 55,
+      "start": 84,
+      "end": 88,
+      "line_text": "Languages: Python, Java, TypeScript, JavaScript, C++, SQL, Kotlin, Go, Swift, Bash, HTML, CSS, MATLAB",
+      "approved": false,
+      "reason": "HTML is a markup language, not a web framework; would be misleading"
+    },
+    {
+      "remove": "GraphQL",
+      "add": "REST APIs",
+      "similarity": 0.213,
+      "add_rank": 12,
+      "line": 56,
+      "start": 91,
+      "end": 98,
+      "line_text": "Frameworks: React, Node.js, Express, Flask, Spring Boot, Vue, Angular, JUnit, Jest, FAISS, GraphQL, Tailwind CSS",
+      "approved": false,
+      "reason": "Dropped: line would run 7.4pt past the right margin; replaced by GraphQL -> APIs"
+    },
+    {
+      "remove": "GraphQL",
+      "add": "APIs",
+      "approved": true,
+      "reason": "Hand-added: broader form of the same skill (GraphQL is an API query language); shorter replacement for REST APIs, which overflowed",
+      "line": 56,
+      "start": 91,
+      "end": 98
+    }
+  ],
+  "result": {
+    "output": "outputs/inversion-space-ai-internal-tools-software-engineer-intern.pdf",
+    "swapped": [
+      [
+        "MongoDB",
+        "databases"
+      ],
+      [
+        "GraphQL",
+        "APIs"
+      ]
+    ],
+    "rejected": [],
+    "notes": [],
+    "unreviewed": 0,
+    "not_readable_after_write": []
+  }
+}

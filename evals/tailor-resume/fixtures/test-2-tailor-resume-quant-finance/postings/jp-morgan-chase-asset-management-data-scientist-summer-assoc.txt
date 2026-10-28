@@ -1,0 +1,25 @@
+Title: Asset Management Data Scientist – Summer Associate Intern
+Company: JP Morgan Chase
+Location: NYC
+
+2027 Asset Management Data Scientist - Summer Associate
+Company: JPMorgan Chase
+Location: 390 Madison Ave, New York, NY, 10017, US
+Job Schedule: Full time (Seasonal Employee)
+Pay: New York, NY $135,000.00-$155,000.00
+Posting Date: 10/22/2026
+
+As an Asset Management Investment Platform Data Scientist - Summer Associate in the Asset Management Data Science team, you will use your expertise in NLP and large language models to develop business-centric products that enhance investment processes, improve client experiences, and streamline operations.
+
+Job responsibilities
+- Develop technical solutions utilizing large language models for content extraction, search, question answering, reasoning, and recommendation.
+- Build comprehensive testing setups to evaluate model performance and ensure efficacy and reliability.
+- Collaborate with engineering teams to deliver high-quality, scalable solutions.
+- Study scientific articles and research papers to identify emerging techniques and discover new approaches.
+
+Required qualifications, capabilities, and skills
+- Advanced degree in Data Science, Computer Science, or Machine Learning.
+- Proven experience in natural language processing and working with large language models.
+- Proficiency in programming languages such as Python and familiarity with machine learning libraries and frameworks.
+- Excellent communication skills and ability to work collaboratively in a fast-paced, dynamic environment.
+- Strong analytical skills with an understanding of financial markets and asset management.

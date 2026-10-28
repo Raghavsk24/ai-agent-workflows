@@ -1,0 +1,47 @@
+Title: Data Science Summer Intern
+Company: WebstaurantStore
+Location: Alaska, United States
+
+Data Science Summer Intern
+Company: WebstaurantStore (Clark Associates)
+Location: Lititz, PA (remote work qualifications listed)
+Work arrangement: Remote eligible; full-time summer internship, optional part-time into the fall
+Source: https://www.webstaurantstore.com/careers/department/marketing/47622/104178/
+
+WebstaurantStore is looking for a Data Science Intern to join the Data Science team. Our Data Scientists use statistics, machine learning, experimentation, and data analysis to discover actionable insights and build solutions that improve the customer experience and business performance.
+
+Remote Work Qualifications
+- Access to a reliable and secure high-speed internet connection.
+- A dedicated home office space that is noise- and distraction-free.
+- Legal residents of one of the following states: (AK, AL, AR, AZ, CT, DE, FL, GA, IA, ID, IN, KS, KY, LA, MD, ME, MI, MN, MO, MS, MT, NC, ND, NE, NH, NM, NV, OH, OK, PA, SC, SD, TN, TX, UT, VA, VT, WI, WV, and WY).
+
+We only accept W-2 candidates, H-1B sponsorship is not available.
+
+Responsibilities
+- Work with a Data Scientist or manager to understand a well-defined business problem and translate it into an analytical or modeling approach.
+- Gather, query, clean, and explore data needed to support your project.
+- Conduct exploratory data analysis to identify patterns, relationships, and potential data quality issues.
+- Apply appropriate statistical or machine learning techniques to solve a defined problem.
+- Evaluate model or analytical results using appropriate metrics and validation techniques.
+- Create clear visualizations that help technical audiences understand your findings.
+- Write clean, logical, readable, and well-documented Python and SQL code.
+- Communicate project progress, challenges, assumptions, and results to your manager and other Data Scientists.
+- Present your approach, findings, and recommendations at the conclusion of your project.
+
+Qualifications
+Previous professional Data Science experience is not required. We are looking for candidates who have:
+- Experience using Python for data analysis, coursework, research, or personal projects.
+- Experience using SQL or a demonstrated understanding of querying structured data.
+- Familiarity with at least one class of machine learning methods, such as supervised or unsupervised learning, and a basic understanding of when those methods are appropriate.
+- Understanding of common data preparation and exploratory analysis techniques, including handling missing values, outliers, and other data quality issues.
+- Basic understanding of how to evaluate a statistical or machine learning model.
+- Experience communicating analytical results through visualizations, presentations, coursework, or projects.
+
+Education
+This role does not require a degree.
+
+Preferred Qualifications (Desired Traits & Skills)
+- Eager to learn machine learning, statistics, data manipulation, exploratory analysis, and Data Science best practices.
+- Communicate effectively: explain your approach, findings, and challenges clearly.
+- Entrepreneurial spirit.
+- High standards: accurate analysis and clean, logical, readable code.

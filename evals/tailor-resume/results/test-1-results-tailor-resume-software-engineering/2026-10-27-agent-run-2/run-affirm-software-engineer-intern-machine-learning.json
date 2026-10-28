@@ -1,0 +1,60 @@
+{
+  "id": "23e1b5678d",
+  "company": "Affirm",
+  "role": "Software Engineer Intern - Machine Learning",
+  "age": "25d",
+  "url": "https://job-boards.greenhouse.io/affirm/jobs/8008645003",
+  "resume_hash": "aa68b009e11d",
+  "sections": [
+    "Skills"
+  ],
+  "keep": [],
+  "removable_count": 12,
+  "addable_count": 4,
+  "pairs": [
+    {
+      "remove": "HTML",
+      "add": "Frontend experience in WebApps",
+      "similarity": 0.21,
+      "add_rank": 4,
+      "line": 55,
+      "start": 84,
+      "end": 88,
+      "line_text": "Languages: Python, Java, TypeScript, JavaScript, C++, SQL, Kotlin, Go, Swift, Bash, HTML, CSS, MATLAB",
+      "approved": false,
+      "reason": "Phrase, not a keyword"
+    },
+    {
+      "remove": "Angular",
+      "add": "AngularJS",
+      "similarity": 0.88,
+      "add_rank": 6,
+      "line": 56,
+      "start": 62,
+      "end": 69,
+      "line_text": "Frameworks: React, Node.js, Express, Flask, Spring Boot, Vue, Angular, JUnit, Jest, FAISS, GraphQL, Tailwind CSS",
+      "approved": false,
+      "reason": "Line overflows margin by 8.6pt; no shorter equivalent keyword"
+    },
+    {
+      "remove": "Vue",
+      "add": "object oriented programming",
+      "similarity": 0.236,
+      "add_rank": 8,
+      "line": 56,
+      "start": 57,
+      "end": 60,
+      "line_text": "Frameworks: React, Node.js, Express, Flask, Spring Boot, Vue, Angular, JUnit, Jest, FAISS, GraphQL, Tailwind CSS",
+      "approved": false,
+      "reason": "Framework vs programming paradigm: not the same skill"
+    }
+  ],
+  "result": {
+    "output": "outputs/affirm-software-engineer-intern-machine-learning.pdf",
+    "swapped": [],
+    "rejected": [],
+    "notes": [],
+    "unreviewed": 0,
+    "not_readable_after_write": []
+  }
+}

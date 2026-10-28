@@ -1,0 +1,113 @@
+{
+  "id": "b9ecb4ae57",
+  "company": "Point72",
+  "role": "Quantitative Developer Intern",
+  "age": "8d",
+  "url": "https://boards.greenhouse.io/point72/jobs/7609197002",
+  "resume_hash": "c7a0418add84",
+  "sections": [
+    "Relevant Coursework",
+    "Skills"
+  ],
+  "keep": [
+    "Power Pivot"
+  ],
+  "removable_count": 22,
+  "addable_count": 11,
+  "pairs": [
+    {
+      "remove": "Stochastic Processes",
+      "add": "machine learning",
+      "similarity": 0.251,
+      "add_rank": 1,
+      "line": 8,
+      "start": 38,
+      "end": 58,
+      "line_text": "Courses: Probability, Linear Algebra, Stochastic Processes, Econometrics, Corporate Finance, Numerical Methods",
+      "approved": false,
+      "reason": "Unrelated fields: a math course swapped for an ML field the user never took"
+    },
+    {
+      "remove": "Portfolio Optimization",
+      "add": "containerization",
+      "similarity": 0.237,
+      "add_rank": 2,
+      "line": 52,
+      "start": 85,
+      "end": 107,
+      "line_text": "Finance: Financial Modeling, DCF Valuation, Options Pricing, Monte Carlo Simulation, Portfolio Optimization, VaR",
+      "approved": false,
+      "reason": "Unrelated fields"
+    },
+    {
+      "remove": "Git",
+      "add": "particularly Docker",
+      "similarity": 0.276,
+      "add_rank": 4,
+      "line": 51,
+      "start": 56,
+      "end": 59,
+      "line_text": "Tools: Excel, Bloomberg Terminal, Tableau, Power Pivot, Git, Jupyter, FactSet, Linux, CVXPY, LaTeX, Minitab",
+      "approved": false,
+      "reason": "Phrase; and Docker (containers) is not a competing tool for Git (version control)"
+    },
+    {
+      "remove": "Linux",
+      "add": "Unix environment",
+      "similarity": 0.452,
+      "add_rank": 5,
+      "line": 51,
+      "start": 79,
+      "end": 84,
+      "line_text": "Tools: Excel, Bloomberg Terminal, Tableau, Power Pivot, Git, Jupyter, FactSet, Linux, CVXPY, LaTeX, Minitab",
+      "approved": false,
+      "reason": "Phrase in place of a keyword; replaced by hand-added Linux -> Unix"
+    },
+    {
+      "remove": "VaR",
+      "add": "VisualVM",
+      "similarity": 0.23,
+      "add_rank": 8,
+      "line": 52,
+      "start": 109,
+      "end": 112,
+      "line_text": "Finance: Financial Modeling, DCF Valuation, Options Pricing, Monte Carlo Simulation, Portfolio Optimization, VaR",
+      "approved": false,
+      "reason": "Unrelated fields: risk metric vs Java profiler"
+    },
+    {
+      "remove": "Financial Modeling",
+      "add": "the financial services industry",
+      "similarity": 0.508,
+      "add_rank": 12,
+      "line": 52,
+      "start": 9,
+      "end": 27,
+      "line_text": "Finance: Financial Modeling, DCF Valuation, Options Pricing, Monte Carlo Simulation, Portfolio Optimization, VaR",
+      "approved": false,
+      "reason": "Phrase / generic category, not a skill"
+    },
+    {
+      "remove": "Linux",
+      "add": "Unix",
+      "approved": true,
+      "reason": "Keyword inside the proposed phrase 'Unix environment'; competing OS family doing the same job, required by the posting",
+      "line": 51,
+      "start": 79,
+      "end": 84
+    }
+  ],
+  "result": {
+    "output": "outputs/point72-quantitative-developer-intern.pdf",
+    "swapped": [
+      [
+        "Linux",
+        "Unix"
+      ]
+    ],
+    "rejected": [],
+    "notes": [],
+    "unreviewed": 0,
+    "not_readable_after_write": []
+  }
+}

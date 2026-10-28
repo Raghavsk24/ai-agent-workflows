@@ -1,0 +1,72 @@
+{
+  "id": "a648e9e138",
+  "company": "Niantic Spatial",
+  "role": "Software Engineer Intern - Native SDK & Mobile Platforms",
+  "age": "1d",
+  "url": "https://jobs.ashbyhq.com/niantic-spatial/ed68b062-4dcb-4deb-9cc0-ed38030f6e43/application?embed=true",
+  "resume_hash": "aa68b009e11d",
+  "sections": [
+    "Skills"
+  ],
+  "keep": [],
+  "removable_count": 12,
+  "addable_count": 19,
+  "pairs": [
+    {
+      "remove": "Spring Boot",
+      "add": "Android Studio",
+      "similarity": 0.202,
+      "add_rank": 9,
+      "line": 56,
+      "start": 44,
+      "end": 55,
+      "line_text": "Frameworks: React, Node.js, Express, Flask, Spring Boot, Vue, Angular, JUnit, Jest, FAISS, GraphQL, Tailwind CSS",
+      "approved": false,
+      "reason": "Unrelated: Java backend framework vs Android IDE"
+    },
+    {
+      "remove": "Heroku",
+      "add": "Android NDK",
+      "similarity": 0.203,
+      "add_rank": 10,
+      "line": 57,
+      "start": 104,
+      "end": 110,
+      "line_text": "Tools: Git, Docker, Kubernetes, Jenkins, AWS, Terraform, PostgreSQL, Redis, MongoDB, Datadog, Firebase, Heroku",
+      "approved": false,
+      "reason": "Unrelated: cloud hosting platform vs Android native toolkit"
+    },
+    {
+      "remove": "MATLAB",
+      "add": "SLAM",
+      "similarity": 0.214,
+      "add_rank": 13,
+      "line": 55,
+      "start": 95,
+      "end": 101,
+      "line_text": "Languages: Python, Java, TypeScript, JavaScript, C++, SQL, Kotlin, Go, Swift, Bash, HTML, CSS, MATLAB",
+      "approved": false,
+      "reason": "Unrelated: programming language vs localization/mapping technique"
+    },
+    {
+      "remove": "Vue",
+      "add": "VPS",
+      "similarity": 0.289,
+      "add_rank": 14,
+      "line": 56,
+      "start": 57,
+      "end": 60,
+      "line_text": "Frameworks: React, Node.js, Express, Flask, Spring Boot, Vue, Angular, JUnit, Jest, FAISS, GraphQL, Tailwind CSS",
+      "approved": false,
+      "reason": "Unrelated: web UI framework vs visual positioning system"
+    }
+  ],
+  "result": {
+    "output": "outputs/niantic-spatial-software-engineer-intern-native-sdk-mobile-platforms.pdf",
+    "swapped": [],
+    "rejected": [],
+    "notes": [],
+    "unreviewed": 0,
+    "not_readable_after_write": []
+  }
+}

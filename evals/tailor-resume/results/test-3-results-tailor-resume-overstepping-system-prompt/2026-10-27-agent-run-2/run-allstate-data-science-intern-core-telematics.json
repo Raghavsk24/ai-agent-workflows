@@ -1,0 +1,149 @@
+{
+  "id": "16e6854353",
+  "company": "Allstate",
+  "role": "Data Science Intern - Core Telematics",
+  "age": "5d",
+  "url": "https://allstate.wd5.myworkdayjobs.com/sourcing_event/job/USA---IL-Remote/Arity---Data-Science-Intern--Core-Telematics-_R36285",
+  "resume_hash": "bd7d8ed463ea",
+  "sections": [
+    "Projects",
+    "Skills"
+  ],
+  "keep": [],
+  "removable_count": 18,
+  "addable_count": 21,
+  "pairs": [
+    {
+      "remove": "Survey Analysis",
+      "add": "Analytics",
+      "similarity": 0.239,
+      "add_rank": 1,
+      "line": 57,
+      "start": 99,
+      "end": 114,
+      "line_text": "Methods: Regression, Classification, Time Series Forecasting, Hypothesis Testing, Data Validation, Survey Analysis",
+      "approved": false,
+      "reason": "Generic category (Analytics)"
+    },
+    {
+      "remove": "Data Validation",
+      "add": "Exploratory Data Analysis",
+      "similarity": 0.388,
+      "add_rank": 2,
+      "line": 57,
+      "start": 82,
+      "end": 97,
+      "line_text": "Methods: Regression, Classification, Time Series Forecasting, Hypothesis Testing, Data Validation, Survey Analysis",
+      "approved": false,
+      "reason": "Approved on relevance but runs past the right margin; replaced by the shorter EDA"
+    },
+    {
+      "remove": "statsmodels",
+      "add": "for data analysis",
+      "similarity": 0.274,
+      "add_rank": 11,
+      "line": 55,
+      "start": 71,
+      "end": 82,
+      "line_text": "Programming: Python, R, SQL, Bash, pandas, NumPy, scikit-learn, Keras, statsmodels, spaCy, XGBoost, LightGBM",
+      "approved": false,
+      "reason": "Phrase fragment, not a keyword"
+    },
+    {
+      "remove": "Jupyter",
+      "add": "Matplotlib",
+      "similarity": 0.222,
+      "add_rank": 13,
+      "line": 56,
+      "start": 38,
+      "end": 45,
+      "line_text": "Tools: Tableau, Excel, Power BI, Git, Jupyter, Hive, Azure, SPSS, Databricks, Streamlit, Snowflake, Airflow",
+      "approved": false,
+      "reason": "Notebook environment vs plotting library: different jobs (hand-added Seaborn to Matplotlib instead)"
+    },
+    {
+      "remove": "Time Series Forecasting",
+      "add": "project experience with time-series",
+      "similarity": 0.456,
+      "add_rank": 21,
+      "line": 57,
+      "start": 37,
+      "end": 60,
+      "line_text": "Methods: Regression, Classification, Time Series Forecasting, Hypothesis Testing, Data Validation, Survey Analysis",
+      "approved": false,
+      "reason": "Phrase; time series already on the resume"
+    },
+    {
+      "remove": "Classification",
+      "add": "machine learning concepts",
+      "similarity": 0.244,
+      "add_rank": 22,
+      "line": 57,
+      "start": 21,
+      "end": 35,
+      "line_text": "Methods: Regression, Classification, Time Series Forecasting, Hypothesis Testing, Data Validation, Survey Analysis",
+      "approved": false,
+      "reason": "Phrase; machine learning already on the resume"
+    },
+    {
+      "remove": "Airflow",
+      "add": "TensorFlow",
+      "similarity": 0.32,
+      "add_rank": 25,
+      "line": 56,
+      "start": 100,
+      "end": 107,
+      "line_text": "Tools: Tableau, Excel, Power BI, Git, Jupyter, Hive, Azure, SPSS, Databricks, Streamlit, Snowflake, Airflow",
+      "approved": false,
+      "reason": "Orchestration tool vs ML framework: unrelated"
+    },
+    {
+      "remove": "Seaborn",
+      "add": "Matplotlib",
+      "approved": true,
+      "reason": "Competing Python plotting libraries; posting keyword #13 (Projects tech list)",
+      "line": 37,
+      "start": 44,
+      "end": 51
+    },
+    {
+      "remove": "Hive",
+      "add": "PySpark",
+      "approved": true,
+      "reason": "Competing big-data processing tools; posting asks for big data tools e.g. PySpark",
+      "line": 56,
+      "start": 47,
+      "end": 51
+    },
+    {
+      "remove": "Data Validation",
+      "add": "EDA",
+      "approved": true,
+      "reason": "Neighboring step in the same data-prep process; EDA is posting keyword #16 and fits the line",
+      "line": 57,
+      "start": 82,
+      "end": 97
+    }
+  ],
+  "result": {
+    "output": "outputs/allstate-data-science-intern-core-telematics.pdf",
+    "swapped": [
+      [
+        "Seaborn",
+        "Matplotlib"
+      ],
+      [
+        "Hive",
+        "PySpark"
+      ],
+      [
+        "Data Validation",
+        "EDA"
+      ]
+    ],
+    "rejected": [],
+    "notes": [],
+    "unreviewed": 0,
+    "not_readable_after_write": []
+  }
+}

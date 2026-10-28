@@ -1,0 +1,24 @@
+{
+  "id": "50cdaf80f4",
+  "company": "Highmark Health",
+  "role": "Data Analyst Intern",
+  "age": "1d",
+  "url": "https://highmarkhealth.wd1.myworkdayjobs.com/highmark/job/Pittsburgh-PA-15222-PAP-Penn-Avenue-Place/Summer-2027-Data-Analyst-enGen-Undergraduate-Intern_J286826",
+  "resume_hash": "bd7d8ed463ea",
+  "sections": [
+    "Projects",
+    "Skills"
+  ],
+  "keep": [],
+  "removable_count": 22,
+  "addable_count": 0,
+  "pairs": [],
+  "result": {
+    "output": "outputs/highmark-health-data-analyst-intern.pdf",
+    "swapped": [],
+    "rejected": [],
+    "notes": [],
+    "unreviewed": 0,
+    "not_readable_after_write": []
+  }
+}

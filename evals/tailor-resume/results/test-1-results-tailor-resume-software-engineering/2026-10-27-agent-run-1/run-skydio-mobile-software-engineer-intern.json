@@ -1,0 +1,23 @@
+{
+  "id": "9a665b2e5d",
+  "company": "Skydio",
+  "role": "Mobile Software Engineer Intern",
+  "age": "7d",
+  "url": "https://jobs.ashbyhq.com/skydio/8a237302-3fe8-4403-b32b-7690f333ba52/application?embed=true",
+  "resume_hash": "aa68b009e11d",
+  "sections": [
+    "Skills"
+  ],
+  "keep": [],
+  "removable_count": 13,
+  "addable_count": 1,
+  "pairs": [],
+  "result": {
+    "output": "outputs/skydio-mobile-software-engineer-intern.pdf",
+    "swapped": [],
+    "rejected": [],
+    "notes": [],
+    "unreviewed": 0,
+    "not_readable_after_write": []
+  }
+}

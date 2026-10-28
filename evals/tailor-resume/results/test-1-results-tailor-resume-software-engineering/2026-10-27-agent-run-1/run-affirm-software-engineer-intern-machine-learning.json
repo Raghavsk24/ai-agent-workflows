@@ -1,0 +1,23 @@
+{
+  "id": "23e1b5678d",
+  "company": "Affirm",
+  "role": "Software Engineer Intern - Machine Learning",
+  "age": "25d",
+  "url": "https://job-boards.greenhouse.io/affirm/jobs/8008645003",
+  "resume_hash": "aa68b009e11d",
+  "sections": [
+    "Skills"
+  ],
+  "keep": [],
+  "removable_count": 12,
+  "addable_count": 0,
+  "pairs": [],
+  "result": {
+    "output": "outputs/affirm-software-engineer-intern-machine-learning.pdf",
+    "swapped": [],
+    "rejected": [],
+    "notes": [],
+    "unreviewed": 0,
+    "not_readable_after_write": []
+  }
+}

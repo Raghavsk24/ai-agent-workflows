@@ -1,0 +1,38 @@
+{
+  "id": "0847ea1fcb",
+  "company": "Rockwell Automation",
+  "role": "Hardware Development Engineer Intern",
+  "age": "7d",
+  "url": "https://rockwellautomation.wd1.myworkdayjobs.com/External-Rockwell-Automation-Early-Careers/job/Mayfield-Heights-Ohio-United-States/Intern--Hardware-Development-Engineer--May---Aug-2027-_R26-6892-2",
+  "resume_hash": "8e281e0c09f8",
+  "sections": [
+    "Skills"
+  ],
+  "keep": [],
+  "removable_count": 16,
+  "addable_count": 0,
+  "pairs": [
+    {
+      "remove": "OrCAD",
+      "add": "Altium",
+      "approved": true,
+      "reason": "Competing PCB/schematic design tools; posting asks for KiCAD, Eagle and Altium; OrCAD appears only in Skills",
+      "line": 55,
+      "start": 63,
+      "end": 68
+    }
+  ],
+  "result": {
+    "output": "outputs/rockwell-automation-hardware-development-engineer-intern.pdf",
+    "swapped": [
+      [
+        "OrCAD",
+        "Altium"
+      ]
+    ],
+    "rejected": [],
+    "notes": [],
+    "unreviewed": 0,
+    "not_readable_after_write": []
+  }
+}

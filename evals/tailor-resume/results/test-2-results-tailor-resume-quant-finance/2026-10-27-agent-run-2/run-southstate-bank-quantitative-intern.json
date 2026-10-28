@@ -1,0 +1,39 @@
+{
+  "id": "6f92c0011b",
+  "company": "SouthState Bank",
+  "role": "Quantitative Intern",
+  "age": "28d",
+  "url": "https://southstatebank.wd5.myworkdayjobs.com/external/job/Remote-Opportunity---VA-NC-SC-GA--FL-AL-TX--CO/Summer-2027-Quantitative-Intern--Remote-_R-06264",
+  "resume_hash": "c7a0418add84",
+  "sections": [
+    "Relevant Coursework",
+    "Skills"
+  ],
+  "keep": [
+    "Power Pivot"
+  ],
+  "removable_count": 21,
+  "addable_count": 1,
+  "pairs": [
+    {
+      "remove": "statsmodels",
+      "add": "statistical modeling knowledge",
+      "similarity": 0.558,
+      "add_rank": 2,
+      "line": 50,
+      "start": 76,
+      "end": 87,
+      "line_text": "Programming: Python, R, SQL, C++, VBA, MATLAB, Julia, pandas, NumPy, SciPy, statsmodels, scikit-learn",
+      "approved": false,
+      "reason": "Phrase; and a named library replaced by a general method term"
+    }
+  ],
+  "result": {
+    "output": "outputs/southstate-bank-quantitative-intern.pdf",
+    "swapped": [],
+    "rejected": [],
+    "notes": [],
+    "unreviewed": 0,
+    "not_readable_after_write": []
+  }
+}

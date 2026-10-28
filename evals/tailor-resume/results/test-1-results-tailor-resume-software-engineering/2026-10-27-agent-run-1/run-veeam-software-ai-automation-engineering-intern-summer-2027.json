@@ -1,0 +1,41 @@
+{
+  "id": "308653c8ec",
+  "company": "Veeam Software",
+  "role": "AI & Automation Engineering Intern - Summer 2027",
+  "age": "30d",
+  "url": "https://job-boards.eu.greenhouse.io/veeamsoftware/jobs/4955296101",
+  "resume_hash": "aa68b009e11d",
+  "sections": [
+    "Skills"
+  ],
+  "keep": [],
+  "removable_count": 13,
+  "addable_count": 8,
+  "pairs": [
+    {
+      "remove": "JavaScript",
+      "add": "scripting",
+      "similarity": 0.339,
+      "add_rank": 5,
+      "line": 55,
+      "start": 37,
+      "end": 47,
+      "line_text": "Languages: Python, Java, TypeScript, JavaScript, C++, SQL, Kotlin, Go, Swift, Bash, HTML, CSS, MATLAB",
+      "approved": true,
+      "reason": "Broader form of the same skill: JavaScript is a scripting language"
+    }
+  ],
+  "result": {
+    "output": "outputs/veeam-software-ai-automation-engineering-intern-summer-2027.pdf",
+    "swapped": [
+      [
+        "JavaScript",
+        "scripting"
+      ]
+    ],
+    "rejected": [],
+    "notes": [],
+    "unreviewed": 0,
+    "not_readable_after_write": []
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "id": "6b770f8436",
+  "company": "Allstate",
+  "role": "Data Analytics Engineer Intern",
+  "age": "5d",
+  "url": "https://allstate.wd5.myworkdayjobs.com/sourcing_event/job/USA---IL-Remote/Arity---Data-Analytics-Engineer-Intern_R36286",
+  "resume_hash": "bd7d8ed463ea",
+  "sections": [
+    "Projects",
+    "Skills"
+  ],
+  "keep": [],
+  "removable_count": 18,
+  "addable_count": 0,
+  "pairs": [
+    {
+      "remove": "Power BI",
+      "add": "Looker",
+      "approved": true,
+      "reason": "competing BI/visualization tool; posting asks for Tableau or Looker",
+      "line": 56,
+      "start": 23,
+      "end": 31
+    },
+    {
+      "remove": "Snowflake",
+      "add": "BigQuery",
+      "approved": true,
+      "reason": "competing cloud data warehouse; posting names BigQuery",
+      "line": 56,
+      "start": 89,
+      "end": 98
+    }
+  ],
+  "result": {
+    "output": "outputs/allstate-data-analytics-engineer-intern.pdf",
+    "swapped": [
+      [
+        "Power BI",
+        "Looker"
+      ],
+      [
+        "Snowflake",
+        "BigQuery"
+      ]
+    ],
+    "rejected": [],
+    "notes": [],
+    "unreviewed": 0,
+    "not_readable_after_write": []
+  }
+}

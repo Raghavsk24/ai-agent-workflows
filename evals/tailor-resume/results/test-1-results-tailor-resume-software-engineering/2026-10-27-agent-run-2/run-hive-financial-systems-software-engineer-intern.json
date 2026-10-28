@@ -1,0 +1,50 @@
+{
+  "id": "2e59ceff00",
+  "company": "Hive Financial Systems",
+  "role": "Software Engineer Intern",
+  "age": "1d",
+  "url": "https://job-boards.greenhouse.io/hivefinancialsystems/jobs/5274887007",
+  "resume_hash": "aa68b009e11d",
+  "sections": [
+    "Skills"
+  ],
+  "keep": [],
+  "removable_count": 11,
+  "addable_count": 11,
+  "pairs": [
+    {
+      "remove": "MongoDB",
+      "add": "relational databases",
+      "similarity": 0.371,
+      "add_rank": 2,
+      "line": 57,
+      "start": 76,
+      "end": 83,
+      "line_text": "Tools: Git, Docker, Kubernetes, Jenkins, AWS, Terraform, PostgreSQL, Redis, MongoDB, Datadog, Firebase, Heroku",
+      "approved": false,
+      "reason": "Generic category phrase, not a named skill"
+    },
+    {
+      "remove": "Heroku",
+      "add": "Azure",
+      "approved": true,
+      "reason": "Competing cloud hosting platform; posting prefers Azure",
+      "line": 57,
+      "start": 104,
+      "end": 110
+    }
+  ],
+  "result": {
+    "output": "outputs/hive-financial-systems-software-engineer-intern.pdf",
+    "swapped": [
+      [
+        "Heroku",
+        "Azure"
+      ]
+    ],
+    "rejected": [],
+    "notes": [],
+    "unreviewed": 0,
+    "not_readable_after_write": []
+  }
+}

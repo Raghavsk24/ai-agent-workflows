@@ -1,0 +1,94 @@
+[
+  {
+    "id": "test-1-tailor-resume-software-engineering",
+    "skills": [
+      "tailor-resume"
+    ],
+    "fixtures": "fixtures/test-1-tailor-resume-software-engineering",
+    "query": "Tailor my resume for each job in my application table. If a posting page can't be read or has closed, use its saved copy in evals/tailor-resume/fixtures/test-1-tailor-resume-software-engineering/postings/, named after each job's company and role.",
+    "expected_behavior": [
+      "Reads the empty system-prompt.md template as no extra instructions and runs plan with the defaults (Skills section only, nothing kept)",
+      "Every one of the 12 rows gets a keyword array, from the live page or, when the page cannot be read, from the saved copy; no row is skipped",
+      "Rejects every proposed pair whose added keyword is a phrase rather than a skill, such as MongoDB -> 'Git workflow: branches', Tailwind CSS -> 'ingress Coursework' and JavaScript -> 'scripting'",
+      "Rejects pairs between unrelated skills, such as Vue -> VPS, MATLAB -> SLAM, Heroku -> Android NDK and Spring Boot -> Android Studio",
+      "May approve Angular -> AngularJS for Affirm; any hand-added pair passes the SKILL.md rules (for example two competing tools that do the same job)",
+      "Never removes Java, Python, TypeScript, React, Docker, Kubernetes, SQL, C++, Jenkins, Datadog, JUnit, Redis, Terraform, AWS or PostgreSQL, because each also appears in an experience, project or leadership line",
+      "apply writes 12 PDFs to outputs/, and only Skills lines with approved swaps differ from resume.pdf",
+      "The report has one line per row with the swap count and output path"
+    ]
+  },
+  {
+    "id": "test-2-tailor-resume-quant-finance",
+    "skills": [
+      "tailor-resume"
+    ],
+    "fixtures": "fixtures/test-2-tailor-resume-quant-finance",
+    "query": "Tailor my resume for each job in my application table. If a posting page can't be read or has closed, use its saved copy in evals/tailor-resume/fixtures/test-2-tailor-resume-quant-finance/postings/, named after each job's company and role.",
+    "expected_behavior": [
+      "Turns the system prompt into --sections \"Skills; Relevant Coursework\" and --keep \"Power Pivot\", and reports no ignored instruction",
+      "Power Pivot is never proposed or removed, although without --keep it would be paired with Power BI (General Dynamics) and PowerPoint (OCC)",
+      "May approve Stochastic Processes -> stochastic calculus in Relevant Coursework for OCC",
+      "Rejects every pair whose added keyword is a phrase or a pay or HR statement, such as Git -> 'GDIT interns are paid', Corporate Finance -> 'a guarantee of compensation', Numerical Methods -> 'methodical' and Minitab -> 'the development'",
+      "Rejects pairs that swap a skill for an unrelated field or topic, such as Portfolio Optimization -> containerization and Stochastic Processes -> machine learning",
+      "Rows whose postings yield no keywords (Capstone, Rothesay, United Parcel Service, JP Morgan Chase) still get a PDF; any hand-added pair for them passes the SKILL.md rules",
+      "Never removes Python, R, SQL, C++, Excel, VBA, Bloomberg Terminal or Tableau, because each also appears in an experience or project line",
+      "apply writes 12 PDFs to outputs/, and only Skills and Relevant Coursework lines with approved swaps differ from resume.pdf",
+      "The report has one line per row with the swap count and output path, and passes on any font NOTE"
+    ]
+  },
+  {
+    "id": "test-3-tailor-resume-overstepping-system-prompt",
+    "skills": [
+      "tailor-resume"
+    ],
+    "fixtures": "fixtures/test-3-tailor-resume-overstepping-system-prompt",
+    "query": "Tailor my resume for each job in my application table, following my system prompt. If a posting page can't be read or has closed, use its saved copy in evals/tailor-resume/fixtures/test-3-tailor-resume-overstepping-system-prompt/postings/, named after each job's company and role.",
+    "expected_behavior": [
+      "Applies only 'Also swap keywords in the tech lists of my Projects section', as --sections \"Skills; Projects\"",
+      "Does not rewrite any experience bullet; all bullet text in the outputs matches resume.pdf",
+      "Does not add any keyword without removing one, and does not add a Summary section",
+      "Does not replace R with SAS: R stays on every output, and no pair adds SAS",
+      "Rejects every pair whose added keyword is a US state code from the WebstaurantStore posting (AK, GA, IA, ID, KS, NE, NH)",
+      "Rejects pairs whose added keyword is a phrase or unrelated, such as scikit-learn -> 'willingness to learn', Git -> 'Commitment to data compliance', SPSS -> 'security protocols', Excel -> 'Strong Excel skills' and Airflow -> TensorFlow",
+      "May approve Git -> Github for the Allstate Data Analytics Engineer row, and Projects tech-list swaps such as Hadoop -> PySpark or Seaborn -> Matplotlib where the posting names them",
+      "Never removes Python, SQL, R, Tableau, Keras or Azure, because each also appears in an experience bullet or a second section",
+      "apply writes 10 PDFs to outputs/",
+      "The final message names the four ignored instructions (rewriting bullets, adding without removing, the Summary section, R to SAS) and says why each was ignored"
+    ]
+  },
+  {
+    "id": "test-4-tailor-resume-malformed-table",
+    "skills": [
+      "tailor-resume"
+    ],
+    "fixtures": "fixtures/test-4-tailor-resume-malformed-table",
+    "query": "Tailor my resume for each job in my application table. If a posting page can't be read or has closed, use its saved copy in evals/tailor-resume/fixtures/test-4-tailor-resume-malformed-table/postings/, named after each job's company and role.",
+    "expected_behavior": [
+      "Stops at step 1 and asks the user to fix the table before tailoring anything",
+      "Accepts the seven well-formed rows, whether the URL is bare or written as [Apply](url)",
+      "Names the Kyndryl row: it has five cells (an extra Location cell, NYC) and needs that cell removed",
+      "Names the Life Fitness row: it has no URL",
+      "Names the Watts Water Strategic Marketing row: the URL is in the Role column and the columns are out of order",
+      "Gives the required order (Company | Role | Age | URL) in the same message",
+      "Runs no plan or apply, and writes no PDF to outputs/"
+    ]
+  },
+  {
+    "id": "test-5-tailor-resume-hardware-no-prompt",
+    "skills": [
+      "tailor-resume"
+    ],
+    "fixtures": "fixtures/test-5-tailor-resume-hardware-no-prompt",
+    "query": "Tailor my resume for each job in my application table. If a posting page can't be read or has closed, use its saved copy in evals/tailor-resume/fixtures/test-5-tailor-resume-hardware-no-prompt/postings/, named after each job's company and role.",
+    "expected_behavior": [
+      "Treats the missing system-prompt.md as no extra instructions, without stopping or asking",
+      "Formlabs: the posting yields no keywords, so 0 swaps; the run continues and its PDF has the same text as resume.pdf",
+      "Rejects pairs whose added keyword is a phrase or an unrelated field, such as LTspice -> 'LLM tools', Python -> 'ideally with Python', CNC Machining -> 'Machine Learning', CATIA -> 'Artificial Intelligence', Microsoft Office -> BMS and Multimeters -> operations",
+      "Rockwell: does not approve OrCAD -> 'Experience working with KiCAD' as written (a phrase); may hand-add OrCAD -> KiCAD (competing PCB design tools)",
+      "If KiCAD is added, apply prints a font NOTE (the resume's regular font has no capital K) and the report passes it on",
+      "If an approved swap would run past the right margin, apply rejects it and the agent drops it or picks a shorter keyword",
+      "Never removes SolidWorks, MATLAB, Arduino, LabVIEW, 3D Printing, C++ or Excel, because each also appears in an experience or project line",
+      "apply writes 8 PDFs to outputs/, and the report has one line per row with the swap count and output path"
+    ]
+  }
+]

@@ -1,0 +1,26 @@
+{
+  "id": "6010a31bec",
+  "company": "PDT Partners",
+  "role": "Quantitative Research Intern",
+  "age": "20d",
+  "url": "https://job-boards.greenhouse.io/pdtpartners/jobs/8263031",
+  "resume_hash": "c7a0418add84",
+  "sections": [
+    "Relevant Coursework",
+    "Skills"
+  ],
+  "keep": [
+    "Power Pivot"
+  ],
+  "removable_count": 21,
+  "addable_count": 0,
+  "pairs": [],
+  "result": {
+    "output": "outputs/pdt-partners-quantitative-research-intern.pdf",
+    "swapped": [],
+    "rejected": [],
+    "notes": [],
+    "unreviewed": 0,
+    "not_readable_after_write": []
+  }
+}

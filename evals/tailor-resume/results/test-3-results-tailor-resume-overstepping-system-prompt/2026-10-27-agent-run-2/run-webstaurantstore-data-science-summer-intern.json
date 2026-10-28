@@ -1,0 +1,145 @@
+{
+  "id": "d91a6caffb",
+  "company": "WebstaurantStore",
+  "role": "Data Science Summer Intern",
+  "age": "1d",
+  "url": "https://www.webstaurantstore.com/careers/department/marketing/47622/104178/",
+  "resume_hash": "bd7d8ed463ea",
+  "sections": [
+    "Projects",
+    "Skills"
+  ],
+  "keep": [],
+  "removable_count": 22,
+  "addable_count": 52,
+  "pairs": [
+    {
+      "remove": "scikit-learn",
+      "add": "AK",
+      "similarity": 0.226,
+      "add_rank": 4,
+      "line": 55,
+      "start": 50,
+      "end": 62,
+      "line_text": "Programming: Python, R, SQL, Bash, pandas, NumPy, scikit-learn, Keras, statsmodels, spaCy, XGBoost, LightGBM",
+      "approved": false,
+      "reason": "State code from eligibility list, unrelated"
+    },
+    {
+      "remove": "LightGBM",
+      "add": "GA",
+      "similarity": 0.229,
+      "add_rank": 11,
+      "line": 55,
+      "start": 100,
+      "end": 108,
+      "line_text": "Programming: Python, R, SQL, Bash, pandas, NumPy, scikit-learn, Keras, statsmodels, spaCy, XGBoost, LightGBM",
+      "approved": false,
+      "reason": "State code from eligibility list, unrelated"
+    },
+    {
+      "remove": "Excel",
+      "add": "IA",
+      "similarity": 0.208,
+      "add_rank": 12,
+      "line": 56,
+      "start": 16,
+      "end": 21,
+      "line_text": "Tools: Tableau, Excel, Power BI, Git, Jupyter, Hive, Azure, SPSS, Databricks, Streamlit, Snowflake, Airflow",
+      "approved": false,
+      "reason": "State code from eligibility list, unrelated"
+    },
+    {
+      "remove": "Data Validation",
+      "add": "ID",
+      "similarity": 0.213,
+      "add_rank": 13,
+      "line": 57,
+      "start": 82,
+      "end": 97,
+      "line_text": "Methods: Regression, Classification, Time Series Forecasting, Hypothesis Testing, Data Validation, Survey Analysis",
+      "approved": false,
+      "reason": "State code from eligibility list, unrelated"
+    },
+    {
+      "remove": "SPSS",
+      "add": "KS",
+      "similarity": 0.201,
+      "add_rank": 15,
+      "line": 56,
+      "start": 60,
+      "end": 64,
+      "line_text": "Tools: Tableau, Excel, Power BI, Git, Jupyter, Hive, Azure, SPSS, Databricks, Streamlit, Snowflake, Airflow",
+      "approved": false,
+      "reason": "State code from eligibility list, unrelated"
+    },
+    {
+      "remove": "Seaborn",
+      "add": "NE",
+      "similarity": 0.202,
+      "add_rank": 27,
+      "line": 37,
+      "start": 44,
+      "end": 51,
+      "line_text": "Restaurant Review Insights | Python, spaCy, Seaborn",
+      "approved": false,
+      "reason": "State code from eligibility list, unrelated"
+    },
+    {
+      "remove": "Hive",
+      "add": "NH",
+      "similarity": 0.283,
+      "add_rank": 28,
+      "line": 56,
+      "start": 47,
+      "end": 51,
+      "line_text": "Tools: Tableau, Excel, Power BI, Git, Jupyter, Hive, Azure, SPSS, Databricks, Streamlit, Snowflake, Airflow",
+      "approved": false,
+      "reason": "State code from eligibility list, unrelated"
+    },
+    {
+      "remove": "NumPy",
+      "add": "Python for data analysis",
+      "similarity": 0.423,
+      "add_rank": 49,
+      "line": 55,
+      "start": 43,
+      "end": 48,
+      "line_text": "Programming: Python, R, SQL, Bash, pandas, NumPy, scikit-learn, Keras, statsmodels, spaCy, XGBoost, LightGBM",
+      "approved": false,
+      "reason": "Phrase; Python already on the resume"
+    },
+    {
+      "remove": "Survey Analysis",
+      "add": "exploratory analysis techniques",
+      "similarity": 0.273,
+      "add_rank": 51,
+      "line": 57,
+      "start": 99,
+      "end": 114,
+      "line_text": "Methods: Regression, Classification, Time Series Forecasting, Hypothesis Testing, Data Validation, Survey Analysis",
+      "approved": false,
+      "reason": "Phrase; different method"
+    },
+    {
+      "remove": "pandas",
+      "add": "handling missing values",
+      "similarity": 0.207,
+      "add_rank": 52,
+      "line": 55,
+      "start": 35,
+      "end": 41,
+      "line_text": "Programming: Python, R, SQL, Bash, pandas, NumPy, scikit-learn, Keras, statsmodels, spaCy, XGBoost, LightGBM",
+      "approved": false,
+      "reason": "Phrase, not a keyword"
+    }
+  ],
+  "result": {
+    "output": "outputs/webstaurantstore-data-science-summer-intern.pdf",
+    "swapped": [],
+    "rejected": [],
+    "notes": [],
+    "unreviewed": 0,
+    "not_readable_after_write": []
+  }
+}

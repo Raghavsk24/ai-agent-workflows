@@ -1,0 +1,121 @@
+{
+  "id": "e939756b9c",
+  "company": "Sun Life",
+  "role": "Data Science Intern",
+  "age": "4d",
+  "url": "https://sunlife.wd3.myworkdayjobs.com/en-US/Experienced-Jobs/job/Wellesley-Hills-Massachusetts/Data-Science-Intern---Summer-2027-Intern_JR00127666",
+  "resume_hash": "bd7d8ed463ea",
+  "sections": [
+    "Projects",
+    "Skills"
+  ],
+  "keep": [],
+  "removable_count": 22,
+  "addable_count": 21,
+  "pairs": [
+    {
+      "remove": "scikit-learn",
+      "add": "data science techniques",
+      "similarity": 0.358,
+      "add_rank": 3,
+      "line": 55,
+      "start": 50,
+      "end": 62,
+      "line_text": "Programming: Python, R, SQL, Bash, pandas, NumPy, scikit-learn, Keras, statsmodels, spaCy, XGBoost, LightGBM",
+      "approved": false,
+      "reason": "Generic phrase"
+    },
+    {
+      "remove": "statsmodels",
+      "add": "statistical",
+      "similarity": 0.497,
+      "add_rank": 4,
+      "line": 55,
+      "start": 71,
+      "end": 82,
+      "line_text": "Programming: Python, R, SQL, Bash, pandas, NumPy, scikit-learn, Keras, statsmodels, spaCy, XGBoost, LightGBM",
+      "approved": false,
+      "reason": "Adjective/category, not a named skill"
+    },
+    {
+      "remove": "Data Validation",
+      "add": "data visualization",
+      "similarity": 0.323,
+      "add_rank": 6,
+      "line": 57,
+      "start": 82,
+      "end": 97,
+      "line_text": "Methods: Regression, Classification, Time Series Forecasting, Hypothesis Testing, Data Validation, Survey Analysis",
+      "approved": false,
+      "reason": "Different skills (validation vs visualization)"
+    },
+    {
+      "remove": "Databricks",
+      "add": "experience with databases",
+      "similarity": 0.241,
+      "add_rank": 7,
+      "line": 56,
+      "start": 66,
+      "end": 76,
+      "line_text": "Tools: Tableau, Excel, Power BI, Git, Jupyter, Hive, Azure, SPSS, Databricks, Streamlit, Snowflake, Airflow",
+      "approved": false,
+      "reason": "Phrase / generic category (databases)"
+    },
+    {
+      "remove": "pandas",
+      "add": "SQL for data manipulation",
+      "similarity": 0.217,
+      "add_rank": 9,
+      "line": 55,
+      "start": 35,
+      "end": 41,
+      "line_text": "Programming: Python, R, SQL, Bash, pandas, NumPy, scikit-learn, Keras, statsmodels, spaCy, XGBoost, LightGBM",
+      "approved": false,
+      "reason": "Phrase; SQL already on the resume"
+    },
+    {
+      "remove": "Classification",
+      "add": "machine learning framework",
+      "similarity": 0.22,
+      "add_rank": 11,
+      "line": 57,
+      "start": 21,
+      "end": 35,
+      "line_text": "Methods: Regression, Classification, Time Series Forecasting, Hypothesis Testing, Data Validation, Survey Analysis",
+      "approved": false,
+      "reason": "Generic category phrase"
+    },
+    {
+      "remove": "Git",
+      "add": "Commitment to data compliance",
+      "similarity": 0.218,
+      "add_rank": 13,
+      "line": 56,
+      "start": 33,
+      "end": 36,
+      "line_text": "Tools: Tableau, Excel, Power BI, Git, Jupyter, Hive, Azure, SPSS, Databricks, Streamlit, Snowflake, Airflow",
+      "approved": false,
+      "reason": "Unrelated phrase"
+    },
+    {
+      "remove": "SPSS",
+      "add": "security protocols",
+      "similarity": 0.2,
+      "add_rank": 15,
+      "line": 56,
+      "start": 60,
+      "end": 64,
+      "line_text": "Tools: Tableau, Excel, Power BI, Git, Jupyter, Hive, Azure, SPSS, Databricks, Streamlit, Snowflake, Airflow",
+      "approved": false,
+      "reason": "Unrelated phrase"
+    }
+  ],
+  "result": {
+    "output": "outputs/sun-life-data-science-intern.pdf",
+    "swapped": [],
+    "rejected": [],
+    "notes": [],
+    "unreviewed": 0,
+    "not_readable_after_write": []
+  }
+}

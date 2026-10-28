@@ -1,0 +1,23 @@
+{
+  "id": "f896166326",
+  "company": "Zebra Technologies",
+  "role": "Mechanical Engineer Intern",
+  "age": "7d",
+  "url": "https://zebra.wd501.myworkdayjobs.com/Zebra_careers/job/Holtsville-New-York/XMLNAME-2027-Summer-Internship--US----Mechanical-Engineer_JR103627",
+  "resume_hash": "8e281e0c09f8",
+  "sections": [
+    "Skills"
+  ],
+  "keep": [],
+  "removable_count": 14,
+  "addable_count": 0,
+  "pairs": [],
+  "result": {
+    "output": "outputs/zebra-technologies-mechanical-engineer-intern.pdf",
+    "swapped": [],
+    "rejected": [],
+    "notes": [],
+    "unreviewed": 0,
+    "not_readable_after_write": []
+  }
+}

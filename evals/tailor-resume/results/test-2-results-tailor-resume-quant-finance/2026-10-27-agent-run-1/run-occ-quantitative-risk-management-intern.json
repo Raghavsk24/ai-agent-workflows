@@ -1,0 +1,26 @@
+{
+  "id": "f812879b73",
+  "company": "OCC",
+  "role": "Quantitative Risk Management Intern",
+  "age": "30d",
+  "url": "https://theocc.wd5.myworkdayjobs.com/careers/job/Chicago---125-S-Franklin/Summer-Intern---Quantitative-Risk-Management_REQ-4864",
+  "resume_hash": "c7a0418add84",
+  "sections": [
+    "Relevant Coursework",
+    "Skills"
+  ],
+  "keep": [
+    "Power Pivot"
+  ],
+  "removable_count": 20,
+  "addable_count": 0,
+  "pairs": [],
+  "result": {
+    "output": "outputs/occ-quantitative-risk-management-intern.pdf",
+    "swapped": [],
+    "rejected": [],
+    "notes": [],
+    "unreviewed": 0,
+    "not_readable_after_write": []
+  }
+}

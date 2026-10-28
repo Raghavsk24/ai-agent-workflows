@@ -1,0 +1,26 @@
+{
+  "id": "804101bb3b",
+  "company": "Capstone Investment Advisors",
+  "role": "Quant Intern",
+  "age": "27d",
+  "url": "https://job-boards.greenhouse.io/capstoneinvestmentadvisors/jobs/8859054002",
+  "resume_hash": "c7a0418add84",
+  "sections": [
+    "Relevant Coursework",
+    "Skills"
+  ],
+  "keep": [
+    "Power Pivot"
+  ],
+  "removable_count": 22,
+  "addable_count": 0,
+  "pairs": [],
+  "result": {
+    "output": "outputs/capstone-investment-advisors-quant-intern.pdf",
+    "swapped": [],
+    "rejected": [],
+    "notes": [],
+    "unreviewed": 0,
+    "not_readable_after_write": []
+  }
+}
