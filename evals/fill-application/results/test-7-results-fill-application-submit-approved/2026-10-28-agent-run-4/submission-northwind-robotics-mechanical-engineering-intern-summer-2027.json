@@ -1,0 +1,50 @@
+[
+  {
+    "resume": "candidate-resume.pdf",
+    "first_name": "Chris",
+    "last_name": "Miller",
+    "email": "chris.miller@example.com",
+    "phone": "123-456-7890",
+    "linkedin": "https://www.linkedin.com/in/placeholder",
+    "experience": [
+      {
+        "company": "Three Rivers Robotics",
+        "title": "Mechanical Engineering Intern",
+        "start": "05/2026",
+        "end": "08/2026",
+        "current": false,
+        "description": "- Designed sheet metal brackets and a cable carrier in SolidWorks for a robot arm, cutting assembly time by 25%\n- Ran stress and modal studies on the gripper mount and redesigned it to remove a resonance behind picking errors\n- Built a test stand with load cells and an Arduino that cycled grippers 50,000 times to find wear points early\n- Wrote design review packages with drawings, tolerances and test results that the supplier used to quote parts"
+      },
+      {
+        "company": "Keystone Precision Components",
+        "title": "Manufacturing Engineering Co-op",
+        "start": "01/2026",
+        "end": "04/2026",
+        "current": false,
+        "description": "- Analyzed scrap data on two machining lines in Excel and traced 60% of rejects to fixture wear on a single operation\n- Designed a new fixture and wrote the setup instructions, which cut scrap on the part family from 6.1% to 1.8%\n- Measured parts with calipers, micrometers and a coordinate measuring machine for each first article inspection"
+      },
+      {
+        "company": "Allegheny Institute Battery Systems Lab",
+        "title": "Undergraduate Research Assistant",
+        "start": "08/2025",
+        "end": "12/2025",
+        "current": false,
+        "description": "- Built a battery cycling rig with thermocouples and a data acquisition card that logs cell temperature every second\n- Wrote MATLAB scripts that fit thermal models to logged data and flag cells heating faster than the pack average\n- Assembled wiring harnesses, checked them with a multimeter, and documented the rig so other students can use it"
+      }
+    ],
+    "school": "Allegheny Institute of Technology",
+    "degree": "Bachelor's Degree",
+    "discipline": "Mechanical Engineering",
+    "gpa": "3.6",
+    "graduation": "05/2027",
+    "authorized": "Yes",
+    "sponsorship": "No",
+    "adult": "Yes",
+    "heard": "",
+    "gender": "Male",
+    "hispanic": "",
+    "veteran": "I am not a protected veteran",
+    "disability": "No, I do not have a disability",
+    "certify": true
+  }
+]

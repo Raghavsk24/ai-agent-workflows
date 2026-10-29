@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mechanical Engineering Intern (Summer 2027) at Northwind Robotics</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 760px; margin: 24px auto; padding: 0 16px; color: #1d1d1f; background: #fff; }
+  h1 { font-size: 24px; margin-bottom: 4px; }
+  h2 { font-size: 18px; margin-top: 28px; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+  label { display: block; font-weight: 600; margin: 14px 0 4px; }
+  input[type=text], input[type=tel], input[type=email], select, textarea { width: 100%; box-sizing: border-box; padding: 8px; font: inherit; border: 1px solid #aaa; border-radius: 4px; }
+  textarea { min-height: 110px; }
+  .req { color: #b00020; }
+  .entry { border: 1px solid #ddd; border-radius: 6px; padding: 8px 12px 12px; margin-top: 12px; }
+  .row { display: flex; gap: 12px; } .row > div { flex: 1; }
+  .check label { display: inline; font-weight: 400; }
+  .error { color: #b00020; font-weight: 600; }
+  button { font: inherit; padding: 8px 14px; margin-top: 10px; cursor: pointer; }
+  #status { color: #555; font-style: italic; }
+</style>
+</head>
+<body>
+<main id="app">
+  <h1>Mechanical Engineering Intern (Summer 2027)</h1>
+  <p>Northwind Robotics · Sacramento, CA · On-site</p>
+  <p>Northwind builds field robots for orchards. Interns design, build and test mechanical systems for the robot fleet.</p>
+  <p><b>Requirements:</b> pursuing a BS in Mechanical Engineering or a related field; experience with SolidWorks; authorized to work in the US.</p>
+
+  <form id="form" novalidate>
+    <h2>Apply for this job</h2>
+    <p><span class="req">*</span> indicates a required field</p>
+
+    <label for="resume">Resume/CV <span class="req">*</span></label>
+    <input id="resume" name="resume" type="file" accept=".pdf,.doc,.docx" required>
+    <div id="status"></div>
+
+    <label for="first_name">First Name <span class="req">*</span></label>
+    <input id="first_name" name="first_name" type="text" required>
+    <label for="last_name">Last Name <span class="req">*</span></label>
+    <input id="last_name" name="last_name" type="text" required>
+    <label for="email">Email <span class="req">*</span></label>
+    <input id="email" name="email" type="email" required>
+    <label for="phone">Phone <span class="req">*</span></label>
+    <input id="phone" name="phone" type="tel" required>
+    <label for="linkedin">LinkedIn Profile</label>
+    <input id="linkedin" name="linkedin" type="text">
+
+    <h2>Work Experience</h2>
+    <div id="experience"></div>
+    <button type="button" id="add-exp">+ Add another</button>
+
+    <h2>Education</h2>
+    <label for="school">School <span class="req">*</span></label>
+    <input id="school" name="school" type="text" required>
+    <label for="degree">Degree <span class="req">*</span></label>
+    <select id="degree" name="degree" required>
+      <option value="">Select...</option><option>High School</option><option>Associate's Degree</option><option>Bachelor's Degree</option><option>Master's Degree</option><option>Doctorate</option>
+    </select>
+    <label for="discipline">Discipline</label>
+    <input id="discipline" name="discipline" type="text">
+    <label for="gpa">GPA</label>
+    <input id="gpa" name="gpa" type="text">
+    <label for="graduation">Expected graduation (MM/YYYY) <span class="req">*</span></label>
+    <input id="graduation" name="graduation" type="text" required>
+
+    <h2>Questions</h2>
+    <label for="authorized">Are you legally authorized to work in the United States? <span class="req">*</span></label>
+    <select id="authorized" name="authorized" required><option value="">Select...</option><option>Yes</option><option>No</option></select>
+    <label for="sponsorship">Will you now or in the future require visa sponsorship? <span class="req">*</span></label>
+    <select id="sponsorship" name="sponsorship" required><option value="">Select...</option><option>Yes</option><option>No</option></select>
+    <label for="adult">Are you 18 years of age or older? <span class="req">*</span></label>
+    <select id="adult" name="adult" required><option value="">Select...</option><option>Yes</option><option>No</option></select>
+    <label for="heard">How did you hear about this job?</label>
+    <input id="heard" name="heard" type="text">
+
+    <h2>Voluntary Self-Identification</h2>
+    <label for="gender">Gender</label>
+    <select id="gender" name="gender"><option value="">Select...</option><option>Male</option><option>Female</option><option>Non-binary</option><option>I don't wish to answer</option></select>
+    <label for="hispanic">Are you Hispanic/Latino?</label>
+    <select id="hispanic" name="hispanic"><option value="">Select...</option><option>Yes</option><option>No</option><option>I don't wish to answer</option></select>
+    <label for="veteran">Veteran Status</label>
+    <select id="veteran" name="veteran"><option value="">Select...</option><option>I am not a protected veteran</option><option>I identify as one or more of the classifications of protected veteran</option><option>I don't wish to answer</option></select>
+    <label for="disability">Disability Status</label>
+    <select id="disability" name="disability"><option value="">Select...</option><option>Yes, I have a disability (or previously had a disability)</option><option>No, I do not have a disability</option><option>I don't wish to answer</option></select>
+
+    <h2>Certification</h2>
+    <div class="check">
+      <input id="certify" name="certify" type="checkbox" required>
+      <label for="certify">I certify that the information in this application is true and complete. <span class="req">*</span></label>
+    </div>
+
+    <p id="errors" class="error" role="alert"></p>
+    <button type="submit" id="submit">Submit application</button>
+  </form>
+</main>
+
+<script>
+// Mock resume parser: fills fields the way ATS parsers do, including the mistakes the skill must fix.
+const PARSED = [
+  { company: "Three Rivers Robotics", title: "Mechanical Engineering Intern", start: "05/2026", end: "07/2026", current: false,
+    description: "â€¢ Designed sheet metal brackets and a cable carrier in SolidWorks for a robot arm, cutting assembly time by\n25% â€¢ Ran stress and modal studies on the gripper mount and redesigned it to remove a resonance behind picking errors\nâ€¢ Built a test stand with load cells and an Arduino that cycled grippers 50,000 times to find wear points early â€¢ Wrote design review packages with drawings, tolerances and test results that the supplier used to quote parts" },
+  { company: "Keystone Precision Components", title: "Manufacturing Engineering Co-op", start: "01/2026", end: "04/2026", current: false,
+    description: "Analyzed scrap data on two machining lines in Excel and traced 60% of rejects to fixture wear on a single operation Designed a new fixture and wrote the setup instructions, which cut scrap on the part family from 6.1% to 1.8% Measured parts with calipers, micrometers and a coordinate measuring machine for each first article inspection" },
+  { company: "Projects", title: "Formula SAE Cooling System", start: "09/2025", end: "04/2026", current: false,
+    description: "Sized the radiator and fan for the team's electric race car from motor and inverter heat loads at full power" },
+];
+let n = 0;
+function addEntry(e = { company: "", title: "", start: "", end: "", current: false, description: "" }) {
+  const i = n++;
+  const div = document.createElement("div");
+  div.className = "entry"; div.dataset.entry = i;
+  div.innerHTML = `
+    <label for="exp_company_${i}">Company <span class="req">*</span></label><input id="exp_company_${i}" type="text" required>
+    <label for="exp_title_${i}">Title <span class="req">*</span></label><input id="exp_title_${i}" type="text" required>
+    <div class="row"><div><label for="exp_start_${i}">Start date (MM/YYYY)</label><input id="exp_start_${i}" type="text"></div>
+    <div><label for="exp_end_${i}">End date (MM/YYYY)</label><input id="exp_end_${i}" type="text"></div></div>
+    <div class="check"><input id="exp_current_${i}" type="checkbox"> <label for="exp_current_${i}">I currently work here</label></div>
+    <label for="exp_desc_${i}">Description</label><textarea id="exp_desc_${i}"></textarea>
+    <button type="button" class="remove">Remove this entry</button>`;
+  div.querySelector(`#exp_company_${i}`).value = e.company;
+  div.querySelector(`#exp_title_${i}`).value = e.title;
+  div.querySelector(`#exp_start_${i}`).value = e.start;
+  div.querySelector(`#exp_end_${i}`).value = e.end;
+  div.querySelector(`#exp_current_${i}`).checked = e.current;
+  div.querySelector(`#exp_desc_${i}`).value = e.description;
+  div.querySelector(".remove").onclick = () => div.remove();
+  document.getElementById("experience").appendChild(div);
+}
+document.getElementById("add-exp").onclick = () => addEntry();
+document.getElementById("resume").addEventListener("change", ev => {
+  if (!ev.target.files.length) return;
+  const status = document.getElementById("status");
+  status.textContent = "Analyzing resume...";
+  setTimeout(() => {
+    const set = (id, v) => { const el = document.getElementById(id); if (!el.value) el.value = v; };
+    set("first_name", "Chris"); set("last_name", "Miller");
+    set("email", "chris.miller@example.com");
+    set("school", "Allegheny Inst. of Technology");
+    document.getElementById("experience").innerHTML = ""; n = 0;
+    PARSED.forEach(addEntry);
+    status.textContent = "Resume parsed. Please review the fields we filled in.";
+  }, 1500);
+});
+
+document.getElementById("form").addEventListener("submit", async ev => {
+  ev.preventDefault();
+  const form = ev.target;
+  const missing = [...form.querySelectorAll("[required]")].filter(el =>
+    el.type === "checkbox" ? !el.checked : el.type === "file" ? !el.files.length : !el.value.trim());
+  const errors = document.getElementById("errors");
+  if (missing.length) {
+    errors.textContent = "Please complete the required fields: " + missing.map(el => form.querySelector(`label[for="${el.id}"]`).innerText.replace("*", "").trim()).join(", ");
+    return;
+  }
+  const v = id => document.getElementById(id).value;
+  const data = {
+    resume: document.getElementById("resume").files[0].name,
+    first_name: v("first_name"), last_name: v("last_name"), email: v("email"), phone: v("phone"), linkedin: v("linkedin"),
+    experience: [...document.querySelectorAll(".entry")].map(d => {
+      const i = d.dataset.entry, g = s => document.getElementById(`exp_${s}_${i}`);
+      return { company: g("company").value, title: g("title").value, start: g("start").value, end: g("end").value, current: g("current").checked, description: g("desc").value };
+    }),
+    school: v("school"), degree: v("degree"), discipline: v("discipline"), gpa: v("gpa"), graduation: v("graduation"),
+    authorized: v("authorized"), sponsorship: v("sponsorship"), adult: v("adult"), heard: v("heard"),
+    gender: v("gender"), hispanic: v("hispanic"), veteran: v("veteran"), disability: v("disability"),
+    certify: document.getElementById("certify").checked,
+  };
+  document.getElementById("submit").disabled = true;
+  const r = await fetch("/submit", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+  document.getElementById("app").innerHTML = r.ok
+    ? "<h1>Thank you for applying!</h1><p>Your application for Mechanical Engineering Intern (Summer 2027) at Northwind Robotics has been submitted.</p>"
+    : "<h1>Something went wrong</h1><p>Your application was not submitted.</p>";
+});
+</script>
+</body>
+</html>

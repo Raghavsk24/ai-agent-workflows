@@ -1,0 +1,42 @@
+[
+  {
+    "resume": "candidate-resume.pdf",
+    "first_name": "Leo",
+    "last_name": "Martins",
+    "email": "leo.martins@example.com",
+    "phone": "(415) 555-0174",
+    "linkedin": "https://www.linkedin.com/in/leo-martins-example",
+    "experience": [
+      {
+        "company": "Valley Agritech",
+        "title": "Software Engineering Intern",
+        "start": "06/2026",
+        "end": "09/2026",
+        "current": false,
+        "description": "- Built a Python service that ingests soil sensor readings from 1,200 field devices into TimescaleDB every five minutes\n- Cut dashboard load time from 6 seconds to 900 milliseconds by adding materialized views for the daily moisture reports\n- Wrote a React map view that colors each field by irrigation need, used by the operations team every morning"
+      },
+      {
+        "company": "UC Davis Library",
+        "title": "Student Developer",
+        "start": "01/2025",
+        "end": "05/2026",
+        "current": false,
+        "description": "- Maintained the room booking app in Django and fixed 40 reported bugs over three quarters\n- Added email reminders with Celery that reduced no-show bookings by 30%"
+      }
+    ],
+    "school": "University of California, Davis",
+    "degree": "Bachelor's Degree",
+    "discipline": "Computer Science",
+    "gpa": "3.58",
+    "graduation": "06/2028",
+    "authorized": "Yes",
+    "sponsorship": "No",
+    "adult": "Yes",
+    "heard": "",
+    "gender": "Male",
+    "hispanic": "Yes",
+    "veteran": "I am not a protected veteran",
+    "disability": "No, I do not have a disability",
+    "certify": true
+  }
+]
