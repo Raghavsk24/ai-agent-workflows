@@ -16,3 +16,7 @@ skills/resume/find-jobs/**/*.pyc
 skills/resume/tailor-resume/outputs/
 skills/resume/tailor-resume/.work/
 skills/resume/tailor-resume/**/__pycache__/
+
+# fill-application
+skills/resume/fill-application/**/__pycache__/
+skills/resume/fill-application/**/*.pyc
