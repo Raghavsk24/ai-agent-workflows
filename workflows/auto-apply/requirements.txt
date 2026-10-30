@@ -1,0 +1,6 @@
+beautifulsoup4>=4.11
+pdfplumber>=0.10
+pymupdf>=1.24
+pypdf>=3.17
+requests>=2.28
+wordllama>=0.4

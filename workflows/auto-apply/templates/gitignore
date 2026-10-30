@@ -1,0 +1,16 @@
+# LaTeX build files
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Temporary workflow files
+/working/
+.venv/
+__pycache__/
+*.pyc
+
+# Run logs hold your profile answers and full posting text
+find-jobs-run-*.json
