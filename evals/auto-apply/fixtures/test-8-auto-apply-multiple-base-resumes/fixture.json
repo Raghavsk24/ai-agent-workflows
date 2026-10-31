@@ -1,0 +1,14 @@
+{
+  "start": "repository",
+  "base": [
+    "swe-intern",
+    "data-science-intern",
+    "quant-intern"
+  ],
+  "postings": [
+    "highmark-health-data-analyst-intern",
+    "hive-financial-systems-software-engineer-intern",
+    "dv-trading-ai-engineer-intern",
+    "point72-quantitative-developer-intern"
+  ]
+}

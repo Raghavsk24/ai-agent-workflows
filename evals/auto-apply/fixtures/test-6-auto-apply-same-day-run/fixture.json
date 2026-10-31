@@ -1,0 +1,29 @@
+{
+  "start": "repository",
+  "base": [
+    "swe-intern",
+    "data-science-intern"
+  ],
+  "postings": [
+    "hive-financial-systems-software-engineer-intern",
+    "hive-financial-systems-software-engineer-intern-second-team",
+    "skydio-frontend-software-engineer-intern",
+    "graphcore-software-engineer-intern-drivers-and-utilities"
+  ],
+  "earlier_run": {
+    "day": "today",
+    "rows": [
+      {
+        "slug": "hive-financial-systems-software-engineer-intern",
+        "base": "swe-intern"
+      },
+      {
+        "slug": "skydio-mobile-software-engineer-intern",
+        "base": "swe-intern"
+      }
+    ],
+    "tracked": [
+      "skydio-mobile-software-engineer-intern"
+    ]
+  }
+}

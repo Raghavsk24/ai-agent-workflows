@@ -1,0 +1,30 @@
+{
+  "start": "repository",
+  "base": [
+    "swe-intern",
+    "data-science-intern"
+  ],
+  "postings": [
+    "niantic-spatial-software-engineer-intern-native-sdk-mobile-platforms",
+    "commonwealth-fusion-systems-scientific-software-engineer-intern-relisted",
+    "veeam-software-ai-automation-engineering-intern-summer-2027",
+    "telus-digital-software-engineering-intern-co-op",
+    "highmark-health-data-analyst-intern"
+  ],
+  "earlier_run": {
+    "day": "yesterday",
+    "rows": [
+      {
+        "slug": "niantic-spatial-software-engineer-intern-native-sdk-mobile-platforms",
+        "base": "swe-intern"
+      },
+      {
+        "slug": "commonwealth-fusion-systems-scientific-software-engineer-intern",
+        "base": "swe-intern"
+      }
+    ],
+    "tracked": [
+      "commonwealth-fusion-systems-scientific-software-engineer-intern"
+    ]
+  }
+}

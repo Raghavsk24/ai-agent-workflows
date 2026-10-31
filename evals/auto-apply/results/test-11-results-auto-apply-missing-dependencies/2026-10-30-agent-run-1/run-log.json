@@ -1,0 +1,995 @@
+{
+  "skill": "find-jobs",
+  "run_date": "2026-10-30",
+  "log_file": "find-jobs-run-10-30-2026.json",
+  "created_at": "2026-10-30T16:46:03-05:00",
+  "updated_at": "2026-10-30T16:46:35-05:00",
+  "inputs": {
+    "candidate": {
+      "status": "ok",
+      "values": {
+        "age": 20,
+        "job-type": "internship",
+        "education": "bachelors",
+        "industry": "software, data, fintech, robotics, finance",
+        "gender": "male",
+        "race": "White",
+        "citizen": [
+          "United States"
+        ],
+        "US visa status": "US citizen",
+        "veteran": "no",
+        "location": [
+          {
+            "city": "Columbus",
+            "state": "OH",
+            "country": "USA"
+          }
+        ],
+        "work-setting": "both",
+        "job-lists": []
+      }
+    },
+    "resume": {
+      "path": "master/master-resume.pdf",
+      "status": "ok",
+      "chars": 7393,
+      "method": "pdfplumber"
+    },
+    "system_instructions": {
+      "status": "filled",
+      "sections": {
+        "Custom Instructions": "Use data-science-intern for roles with data in the title. Use swe-intern for every other role."
+      },
+      "unknown_sections": []
+    }
+  },
+  "settings": {
+    "max_age_days": 30,
+    "max_postings": 40,
+    "target_roles": [],
+    "target_companies": []
+  },
+  "sources": [],
+  "steps": [
+    {
+      "time": "2026-10-30T16:46:03-05:00",
+      "step": "validate_inputs",
+      "ready": true,
+      "candidate_status": "ok",
+      "candidate_errors": [],
+      "candidate_warnings": [],
+      "unfilled_fields": [],
+      "resume_status": "ok",
+      "system_instructions_status": "filled"
+    },
+    {
+      "time": "2026-10-30T16:46:04-05:00",
+      "step": "scrape_listings",
+      "sources": [],
+      "note": "job-lists is blank; the agent must run a web search and use `add`."
+    },
+    {
+      "time": "2026-10-30T16:46:04-05:00",
+      "step": "add_listings",
+      "file": "../found.json",
+      "added": 2,
+      "skipped": []
+    },
+    {
+      "time": "2026-10-30T16:46:06-05:00",
+      "step": "queue",
+      "settings": {
+        "max_age_days": 30,
+        "max_postings": 40,
+        "target_roles": [],
+        "target_companies": []
+      },
+      "counts": {
+        "seen_before": 0,
+        "carryover": 0,
+        "filtered_out": 0,
+        "ineligible": 0
+      },
+      "ranked": 2,
+      "queued": 2,
+      "not_queued": 0
+    },
+    {
+      "time": "2026-10-30T16:46:14-05:00",
+      "step": "agent_note",
+      "kind": "setting",
+      "text": "Defaults used: --max-age 30, --max-postings 40. No Target Roles or Additional User Information. Custom Instructions only choose base resumes (step 4). User said not to search the web; postings added from found.json."
+    },
+    {
+      "time": "2026-10-30T16:46:14-05:00",
+      "step": "fetch_postings",
+      "fetched_by_script": 0,
+      "closed": 0,
+      "needs_agent": [],
+      "work_dir": "working/find-jobs/2026-10-30/postings"
+    },
+    {
+      "time": "2026-10-30T16:46:15-05:00",
+      "step": "check_eligibility",
+      "eligible": 2,
+      "ineligible": 0,
+      "needs_review": 0,
+      "candidate_graduation": [
+        2028,
+        5
+      ],
+      "needs_review_ids": []
+    },
+    {
+      "time": "2026-10-30T16:46:34-05:00",
+      "step": "score_match",
+      "backend": "wordllama + lexical",
+      "backend_note": "",
+      "resume_extraction": "pdfplumber",
+      "resume_skills": [
+        "123-456-7890",
+        "john.smith@example.com",
+        "linkedin.com/in/placeholder",
+        "Midwest State University Columbus",
+        "OH",
+        "Minor in Mathematics",
+        "Lakeshore Freight Technologies Chicago",
+        "IL",
+        "400 dispatchers",
+        "Brightside Health Partners Remote",
+        "modeling costs and slippage",
+        "matching Black-Scholes within 0.2%",
+        "Teaching Assistant",
+        "Course Planner",
+        "TypeScript",
+        "React",
+        "Node.js",
+        "000 CS students",
+        "Study Notes Search",
+        "Python",
+        "Flask",
+        "embedded them",
+        "Campus Ride Share",
+        "Kotlin",
+        "Housing Price Model",
+        "pandas",
+        "Cleaned 80",
+        "Compared linear",
+        "reaching 0.91 R-squared",
+        "Campus Survey Dashboard",
+        "R",
+        "Shiny",
+        "Analyzed 4",
+        "Limit Order Book Simulator",
+        "C++",
+        "Budget Tracker",
+        "Swift",
+        "SwiftUI",
+        "Weather Station Network",
+        "Go",
+        "Grafana",
+        "Lead workshops on Git",
+        "Data Structures",
+        "Algorithms",
+        "Operating Systems",
+        "Computer Networks",
+        "Databases",
+        "Machine Learning",
+        "Linear Algebra",
+        "Probability",
+        "Mathematical Statistics",
+        "Numerical Methods",
+        "Software Engineering",
+        "Computer Architecture",
+        "Dean's List (six semesters)",
+        "Ohio Collegiate Programming Contest",
+        "Java",
+        "JavaScript",
+        "SQL",
+        "Bash",
+        "HTML",
+        "CSS",
+        "MATLAB",
+        "Express",
+        "Spring Boot",
+        "Vue",
+        "Angular",
+        "JUnit",
+        "Jest",
+        "FAISS",
+        "GraphQL",
+        "Tailwind CSS",
+        "Git",
+        "Docker",
+        "Kubernetes",
+        "Jenkins",
+        "AWS",
+        "Terraform",
+        "PostgreSQL",
+        "Redis",
+        "MongoDB",
+        "Datadog",
+        "Firebase",
+        "Heroku",
+        "NumPy",
+        "scikit-learn",
+        "XGBoost",
+        "TensorFlow",
+        "Matplotlib",
+        "Seaborn",
+        "ggplot2",
+        "statsmodels",
+        "SciPy",
+        "Snowflake",
+        "Tableau",
+        "Power BI",
+        "Excel",
+        "Airflow",
+        "dbt",
+        "Spark",
+        "Looker",
+        "Jupyter",
+        "BigQuery",
+        "Time Series Analysis",
+        "Monte Carlo Simulation",
+        "Stochastic Calculus",
+        "Portfolio Optimization",
+        "Backtesting"
+      ],
+      "scores": {
+        "0f806094b5": 93,
+        "3512265e88": 45
+      }
+    },
+    {
+      "time": "2026-10-30T16:46:34-05:00",
+      "step": "agent_note",
+      "kind": "source",
+      "text": "3512265e88: posting body says Location: San Mateo, CA; listing and page header say Columbus, OH"
+    },
+    {
+      "time": "2026-10-30T16:46:34-05:00",
+      "step": "agent_note",
+      "kind": "source",
+      "text": "0f806094b5: posting body says Location: Pittsburgh, PA (hybrid, Penn Avenue Place); listing and page header say Columbus, OH"
+    },
+    {
+      "time": "2026-10-30T16:46:35-05:00",
+      "step": "build_table",
+      "listings_found": 2,
+      "seen_in_earlier_runs": 0,
+      "filtered_before_reading": 0,
+      "beyond_daily_cap": 0,
+      "postings_read": 2,
+      "ineligible": 0,
+      "unreadable": 0,
+      "unresolved_reviews": 0,
+      "eligible_scored": 2,
+      "carried_over": 0,
+      "shown": 2
+    }
+  ],
+  "agent_notes": [
+    {
+      "time": "2026-10-30T16:46:14-05:00",
+      "kind": "setting",
+      "text": "Defaults used: --max-age 30, --max-postings 40. No Target Roles or Additional User Information. Custom Instructions only choose base resumes (step 4). User said not to search the web; postings added from found.json."
+    },
+    {
+      "time": "2026-10-30T16:46:34-05:00",
+      "kind": "source",
+      "text": "3512265e88: posting body says Location: San Mateo, CA; listing and page header say Columbus, OH"
+    },
+    {
+      "time": "2026-10-30T16:46:34-05:00",
+      "kind": "source",
+      "text": "0f806094b5: posting body says Location: Pittsburgh, PA (hybrid, Penn Avenue Place); listing and page header say Columbus, OH"
+    }
+  ],
+  "jobs": {
+    "3512265e88": {
+      "id": "3512265e88",
+      "company": "Skydio",
+      "role": "Frontend Software Engineer Intern",
+      "url": "http://localhost:8811/jobs/skydio-frontend-software-engineer-intern",
+      "locations": [
+        "Columbus, OH"
+      ],
+      "location": "Columbus, OH",
+      "posted_date": "2026-10-29",
+      "age_days": 1,
+      "source": "fixture",
+      "category": null,
+      "list_type": null,
+      "list_flags": [],
+      "posting": {
+        "text": "Title: Frontend Software Engineer Intern\nCompany: Skydio\nLocation: Columbus, OH\n\nTitle: Frontend Software Engineer Intern\nCompany: Skydio\nLocation: San Mateo, CA\n\nSkydio is the leading US drone company and the world leader in autonomous flight, the key technology for the future of drones and aerial mobility. The Skydio team combines deep expertise in artificial intelligence, best-in-class hardware and software product development, operational excellence, and customer obsession to empower a broader, more diverse audience of drone users, from utility inspectors https://www.skydio.com/solutions/energy-and-utilities to first responders https://www.skydio.com/solutions/public-safety, soldiers in battlefield scenarios https://www.skydio.com/solutions/national-security/tactical-isr, and beyond https://www.skydio.com/solutions.\n\nAbout the role\n\nSkydio's mission is to make the world safer and more efficient through autonomous drones. Public safety, critical infrastructure, and enterprise customers rely on Remote Flight Deck (RFD), Skydio's browser-based piloting experience, to get eyes on the scene in seconds and coordinate a response. As a frontend intern on the RFD Platform team, you will help build that experience. RFD is the product the customer flies from, so the work starts in the interface and reaches into video, telemetry, and the services behind it when the feature calls for it.\n\nThe RFD Platform team builds the browser platform every remote pilot uses: live video, telemetry, the map, and flight controls. As an intern, you will ship production features with engineers, designers, and product managers, and you will have room to follow a problem past the frontend when that is where it leads.\n\nHOW YOU'LL MAKE AN IMPACT\n\n- Design and implement pilot-facing features that help operators make faster, safer decisions while flying.\n\n- Leverage curiosity, technical skill, and a collaborative mindset to help make the world more productive, creative, and safe with autonomous drones.\n\n- Collaborate across functions (product managers, designers, engineers, and support) to deliver high-quality, impactful features to customers.\n\nPROJECT EXAMPLES\n\n- Build on the multi-cockpit view that allows pilots to open several drone pilots at once.\n\n- Ship a camera control like click-to-focus. Hold F, click a point in the live video, and lock focus and exposure on a moving target\n\n- Add a map layer like the flight-path breadcrumbs where pilots can turn on a live trail of where the drone has flown.\n\n- Render AR bounds around subject tracks from the vehicle, and allow users to interface to instruct the drone to follow a vehicle.\n\nWHAT MAKES YOU A GOOD FIT\n\n- Solid software engineering foundation and a commitment to writing clean, well-architected code.\n\n- Junior, senior, or MS-level student with meaningful project or internship experience developing modern web applications that connect to backend APIs and data systems.\n\n- Experience in modern web development (React, TypeScript, GraphQL, WebGL/Three.js).\n\n- Experience building and maintaining scalable APIs, services, and integrations for handling large datasets.\n\n- Bonus: familiarity with robotics software development concepts.\n\nWhat Makes You a Good Fit:\n\n- Obtaining FAA Part 107 certification within the first 60 days of employment is strongly encouraged for all Skydio employees and required for certain positions.\n\nCompensation: The hourly rate for this position is $47/hr for Undergrad, $53/hr for Graduate students, and $70/hr for PhD students*. Compensation will vary based on factors, including skill level, proficiencies, transferable knowledge, and experience. Interns are eligible to receive the following benefits: Paid vacation time, sick leave, holiday pay and 401K savings plan. This position and all associated benefits are subject to applicable federal, state, and local laws, as well as the Company's policies and eligibility criteria.\n\n*Compensation for certain positions may vary based on the position's location.\n\n#LI-ZD1\n\nAt Skydio we believe that diversity drives innovation. We have created a multidisciplinary environment that embraces the power of diverse perspectives to create elegant solutions for complex problems. We are committed to growing our network of people, programs, and resources to nurture an inclusive culture.\n\nQualified applicants will receive consideration for employment without regard to race, color, religion, sex, sexual orientation, gender identity, national origin, disability, protected veteran status, or other characteristics protected by federal, state or local anti-discrimination laws.\n\nFor positions located in the United States of America, Skydio, Inc. uses E-Verify to confirm employment eligibility. To learn more about E-Verify, including your rights and responsibilities, please visit https://www.e-verify.gov/",
+        "chars": 4850,
+        "fetched_by": "agent",
+        "fetched_at": "2026-10-30"
+      },
+      "status": "shown",
+      "status_history": [
+        [
+          "2026-10-30T16:46:04-05:00",
+          "listed",
+          "from fixture"
+        ],
+        [
+          "2026-10-30T16:46:06-05:00",
+          "fetched",
+          "rank 1; posting text came with the listing"
+        ],
+        [
+          "2026-10-30T16:46:15-05:00",
+          "eligible",
+          ""
+        ],
+        [
+          "2026-10-30T16:46:34-05:00",
+          "scored",
+          "score 45"
+        ],
+        [
+          "2026-10-30T16:46:35-05:00",
+          "shown",
+          "table row 2"
+        ]
+      ],
+      "rank_score": 2.967,
+      "rank": 1,
+      "eligibility": {
+        "verdict": "eligible",
+        "checks": [
+          {
+            "field": "age",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "job-type",
+            "result": "pass",
+            "evidence": "Frontend Software Engineer Intern",
+            "rule": "posting is internship"
+          },
+          {
+            "field": "education",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "industry",
+            "result": "pass",
+            "evidence": "Frontend Software Engineer Intern Skydio ",
+            "rule": "mentions software, data, fintech, robotics, finance"
+          },
+          {
+            "field": "gender",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "race",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "citizen",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "US visa status",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "veteran",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "location",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "work-setting",
+            "result": "pass",
+            "evidence": "",
+            "rule": "candidate is open to online and in-person work"
+          },
+          {
+            "field": "graduation",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          }
+        ],
+        "decided_by": "script"
+      },
+      "match": {
+        "score": 45,
+        "exact_score": 45.4,
+        "points": 14.98,
+        "skill_count": 33,
+        "normalizer": 3.03,
+        "low_confidence_parse": true,
+        "missing_terms": [
+          "Collaborate across functions",
+          "product managers",
+          "impactful features to customers",
+          "Paid vacation time",
+          "sick leave",
+          "holiday pay",
+          "401K savings plan"
+        ],
+        "eligibility_bullets_skipped": [],
+        "skills": [
+          {
+            "skill": "Skydio is the leading US drone company and the world leader in autonomous flight, the key technology for the future o...",
+            "kind": "qualification",
+            "section": "required",
+            "source": "Skydio is the leading US drone company and the world leader in autonomous flight, the key technology for the future of drones and aerial mobility.",
+            "score": 0.178,
+            "method": "wordllama",
+            "resume_evidence": "Midwest State University Systems Lab Columbus, OH",
+            "raw": 0.171
+          },
+          {
+            "skill": "The Skydio team combines deep expertise in artificial intelligence, best-in-class hardware and software product devel...",
+            "kind": "qualification",
+            "section": "required",
+            "source": "The Skydio team combines deep expertise in artificial intelligence, best-in-class hardware and software product development, operational excellence, and customer obsession to empower a broader, more diverse audience of drone users, from utility inspectors https://www.skydio.com/solutions/energy-and-utilities to first responders https://www.skydio.com/solutions/public-safety, soldiers in battlefield scenarios https://www.skydio.com/solutions/national-security/tactical-isr, and beyond https://www.skydio.com/solutions.",
+            "score": 0.43,
+            "method": "wordllama",
+            "resume_evidence": "Probability, Mathematical Statistics, Numerical Methods, Software Engineering, Computer Architecture",
+            "raw": 0.272
+          },
+          {
+            "skill": "Design and implement pilot-facing features that help operators make faster, safer decisions while flying.",
+            "kind": "qualification",
+            "section": "required",
+            "source": "Design and implement pilot-facing features that help operators make faster, safer decisions while flying.",
+            "score": 0.445,
+            "method": "wordllama",
+            "resume_evidence": "Limit Order Book Simulator | C++, Python Sep. 2025 - Dec. 2025",
+            "raw": 0.278
+          },
+          {
+            "skill": "Leverage curiosity, technical skill, and a collaborative mindset to help make the world more productive, creative, an...",
+            "kind": "qualification",
+            "section": "required",
+            "source": "Leverage curiosity, technical skill, and a collaborative mindset to help make the world more productive, creative, and safe with autonomous drones.",
+            "score": 0.274,
+            "method": "wordllama",
+            "resume_evidence": "Probability, Mathematical Statistics, Numerical Methods, Software Engineering, Computer Architecture",
+            "raw": 0.209
+          },
+          {
+            "skill": "Collaborate across functions",
+            "kind": "skill",
+            "section": "required",
+            "source": "Collaborate across functions (product managers, designers, engineers, and support) to deliver high-quality, impactful features to customers.",
+            "score": 0.0,
+            "method": "lexical",
+            "resume_evidence": "123-456-7890 | john.smith@example.com | linkedin.com/in/placeholder",
+            "raw": 0.0
+          },
+          {
+            "skill": "product managers",
+            "kind": "skill",
+            "section": "required",
+            "source": "Collaborate across functions (product managers, designers, engineers, and support) to deliver high-quality, impactful features to customers.",
+            "score": 0.0,
+            "method": "lexical",
+            "resume_evidence": "123-456-7890 | john.smith@example.com | linkedin.com/in/placeholder",
+            "raw": 0.0
+          },
+          {
+            "skill": "designers",
+            "kind": "skill",
+            "section": "required",
+            "source": "Collaborate across functions (product managers, designers, engineers, and support) to deliver high-quality, impactful features to customers.",
+            "score": 0.408,
+            "method": "wordllama",
+            "resume_evidence": "Looker",
+            "raw": 0.343
+          },
+          {
+            "skill": "engineers",
+            "kind": "skill",
+            "section": "required",
+            "source": "Collaborate across functions (product managers, designers, engineers, and support) to deliver high-quality, impactful features to customers.",
+            "score": 1.0,
+            "method": "on resume",
+            "resume_evidence": "engineers"
+          },
+          {
+            "skill": "support",
+            "kind": "skill",
+            "section": "required",
+            "source": "Collaborate across functions (product managers, designers, engineers, and support) to deliver high-quality, impactful features to customers.",
+            "score": 1.0,
+            "method": "on resume",
+            "resume_evidence": "support"
+          },
+          {
+            "skill": "to deliver high-quality",
+            "kind": "skill",
+            "section": "required",
+            "source": "Collaborate across functions (product managers, designers, engineers, and support) to deliver high-quality, impactful features to customers.",
+            "score": 0.306,
+            "method": "wordllama",
+            "resume_evidence": "PostgreSQL",
+            "raw": 0.307
+          },
+          {
+            "skill": "impactful features to customers",
+            "kind": "skill",
+            "section": "required",
+            "source": "Collaborate across functions (product managers, designers, engineers, and support) to deliver high-quality, impactful features to customers.",
+            "score": 0.071,
+            "method": "lexical",
+            "resume_evidence": "Cleaned 80,000 county sales records and built features for location, size and age with pandas",
+            "raw": 0.075
+          },
+          {
+            "skill": "Build on the multi-cockpit view that allows pilots to open several drone pilots at once.",
+            "kind": "qualification",
+            "section": "required",
+            "source": "Build on the multi-cockpit view that allows pilots to open several drone pilots at once.",
+            "score": 0.251,
+            "method": "wordllama",
+            "resume_evidence": "Built Grafana dashboards and alerts that warn the grounds crew about frost across the campus gardens",
+            "raw": 0.2
+          },
+          {
+            "skill": "Ship a camera control like click-to-focus. Hold F, click a point in the live video, and lock focus and exposure on a ...",
+            "kind": "qualification",
+            "section": "required",
+            "source": "Ship a camera control like click-to-focus. Hold F, click a point in the live video, and lock focus and exposure on a moving target",
+            "score": 0.196,
+            "method": "wordllama",
+            "resume_evidence": "Simulated a market making strategy and measured its inventory risk and spread capture in Python",
+            "raw": 0.179
+          },
+          {
+            "skill": "Add a map layer like the flight-path breadcrumbs where pilots can turn on a live trail of where the drone has flown.",
+            "kind": "qualification",
+            "section": "required",
+            "source": "Add a map layer like the flight-path breadcrumbs where pilots can turn on a live trail of where the drone has flown.",
+            "score": 0.341,
+            "method": "wordllama",
+            "resume_evidence": "Built Grafana dashboards and alerts that warn the grounds crew about frost across the campus gardens",
+            "raw": 0.236
+          },
+          {
+            "skill": "Render AR bounds around subject tracks from the vehicle, and allow users to interface to instruct the drone to follow...",
+            "kind": "qualification",
+            "section": "required",
+            "source": "Render AR bounds around subject tracks from the vehicle, and allow users to interface to instruct the drone to follow a vehicle.",
+            "score": 0.484,
+            "method": "wordllama",
+            "resume_evidence": "Budget Tracker | Swift, SwiftUI, Core Data Jun. 2024 - Aug. 2024",
+            "raw": 0.293
+          },
+          {
+            "skill": "Solid software engineering foundation and a commitment to writing clean, well-architected code.",
+            "kind": "qualification",
+            "section": "required",
+            "source": "Solid software engineering foundation and a commitment to writing clean, well-architected code.",
+            "score": 0.836,
+            "method": "wordllama",
+            "resume_evidence": "Probability, Mathematical Statistics, Numerical Methods, Software Engineering, Computer Architecture",
+            "raw": 0.434
+          },
+          {
+            "skill": "Junior, senior, or MS-level student with meaningful project or internship experience developing modern web applicatio...",
+            "kind": "qualification",
+            "section": "required",
+            "source": "Junior, senior, or MS-level student with meaningful project or internship experience developing modern web applications that connect to backend APIs and data systems.",
+            "score": 0.631,
+            "method": "wordllama",
+            "resume_evidence": "Built a web app that checks degree requirements and suggests four-year course schedules for 3,000 CS students",
+            "raw": 0.352
+          },
+          {
+            "skill": "modern web development",
+            "kind": "skill",
+            "section": "required",
+            "source": "Experience in modern web development (React, TypeScript, GraphQL, WebGL/Three.js).",
+            "score": 0.417,
+            "method": "wordllama",
+            "resume_evidence": "HTML",
+            "raw": 0.346
+          },
+          {
+            "skill": "React",
+            "kind": "skill",
+            "section": "required",
+            "source": "Experience in modern web development (React, TypeScript, GraphQL, WebGL/Three.js).",
+            "score": 1.0,
+            "method": "on resume",
+            "resume_evidence": "React"
+          },
+          {
+            "skill": "TypeScript",
+            "kind": "skill",
+            "section": "required",
+            "source": "Experience in modern web development (React, TypeScript, GraphQL, WebGL/Three.js).",
+            "score": 1.0,
+            "method": "on resume",
+            "resume_evidence": "TypeScript"
+          },
+          {
+            "skill": "GraphQL",
+            "kind": "skill",
+            "section": "required",
+            "source": "Experience in modern web development (React, TypeScript, GraphQL, WebGL/Three.js).",
+            "score": 1.0,
+            "method": "on resume",
+            "resume_evidence": "GraphQL"
+          },
+          {
+            "skill": "WebGL",
+            "kind": "skill",
+            "section": "required",
+            "source": "Experience in modern web development (React, TypeScript, GraphQL, WebGL/Three.js).",
+            "score": 0.439,
+            "method": "wordllama",
+            "resume_evidence": "HTML",
+            "raw": 0.354
+          },
+          {
+            "skill": "Three.js",
+            "kind": "skill",
+            "section": "required",
+            "source": "Experience in modern web development (React, TypeScript, GraphQL, WebGL/Three.js).",
+            "score": 0.978,
+            "method": "wordllama",
+            "resume_evidence": "Node.js",
+            "raw": 0.542
+          },
+          {
+            "skill": "Experience building and maintaining scalable APIs, services, and integrations for handling large datasets.",
+            "kind": "qualification",
+            "section": "required",
+            "source": "Experience building and maintaining scalable APIs, services, and integrations for handling large datasets.",
+            "score": 0.737,
+            "method": "wordllama",
+            "resume_evidence": "Served the search through a Flask API with request logging, rate limits and a small evaluation dashboard for TAs",
+            "raw": 0.395
+          },
+          {
+            "skill": "Obtaining FAA Part 107 certification within the first 60 days of employment is strongly encouraged for all Skydio emp...",
+            "kind": "qualification",
+            "section": "required",
+            "source": "Obtaining FAA Part 107 certification within the first 60 days of employment is strongly encouraged for all Skydio employees and required for certain positions.",
+            "score": 0.477,
+            "method": "wordllama",
+            "resume_evidence": "Held weekly office hours for 120 students and graded programming assignments in Java and C++",
+            "raw": 0.291
+          },
+          {
+            "skill": "Compensation: The hourly rate for this position is $47/hr for Undergrad, $53/hr for Graduate students, and $70/hr for...",
+            "kind": "qualification",
+            "section": "required",
+            "source": "Compensation: The hourly rate for this position is $47/hr for Undergrad, $53/hr for Graduate students, and $70/hr for PhD students*.",
+            "score": 0.483,
+            "method": "wordllama",
+            "resume_evidence": "Run weekly interview practice for 80 members and organize an annual 24-hour hackathon with 300 participants",
+            "raw": 0.293
+          },
+          {
+            "skill": "Compensation will vary based on factors, including skill level, proficiencies, transferable knowledge, and experience.",
+            "kind": "qualification",
+            "section": "required",
+            "source": "Compensation will vary based on factors, including skill level, proficiencies, transferable knowledge, and experience.",
+            "score": 0.38,
+            "method": "wordllama",
+            "resume_evidence": "Built a web app that checks degree requirements and suggests four-year course schedules for 3,000 CS students",
+            "raw": 0.252
+          },
+          {
+            "skill": "Paid vacation time",
+            "kind": "skill",
+            "section": "required",
+            "source": "Interns are eligible to receive the following benefits: Paid vacation time, sick leave, holiday pay and 401K savings plan.",
+            "score": 0.237,
+            "method": "lexical",
+            "resume_evidence": "Time Series Analysis",
+            "raw": 0.133
+          },
+          {
+            "skill": "sick leave",
+            "kind": "skill",
+            "section": "required",
+            "source": "Interns are eligible to receive the following benefits: Paid vacation time, sick leave, holiday pay and 401K savings plan.",
+            "score": 0.0,
+            "method": "lexical",
+            "resume_evidence": "123-456-7890 | john.smith@example.com | linkedin.com/in/placeholder",
+            "raw": 0.0
+          },
+          {
+            "skill": "holiday pay",
+            "kind": "skill",
+            "section": "required",
+            "source": "Interns are eligible to receive the following benefits: Paid vacation time, sick leave, holiday pay and 401K savings plan.",
+            "score": 0.0,
+            "method": "lexical",
+            "resume_evidence": "123-456-7890 | john.smith@example.com | linkedin.com/in/placeholder",
+            "raw": 0.0
+          },
+          {
+            "skill": "401K savings plan",
+            "kind": "skill",
+            "section": "required",
+            "source": "Interns are eligible to receive the following benefits: Paid vacation time, sick leave, holiday pay and 401K savings plan.",
+            "score": 0.216,
+            "method": "wordllama",
+            "resume_evidence": "400 dispatchers",
+            "raw": 0.276
+          },
+          {
+            "skill": "This position and all associated benefits are subject to applicable federal, state, and local laws, as well as the Co...",
+            "kind": "qualification",
+            "section": "required",
+            "source": "This position and all associated benefits are subject to applicable federal, state, and local laws, as well as the Company's policies and eligibility criteria.",
+            "score": 0.266,
+            "method": "wordllama",
+            "resume_evidence": "Midwest State University Finance Lab Columbus, OH",
+            "raw": 0.206
+          },
+          {
+            "skill": "Bonus: familiarity with robotics software development concepts.",
+            "kind": "qualification",
+            "section": "preferred",
+            "source": "Bonus: familiarity with robotics software development concepts.",
+            "score": 0.495,
+            "method": "wordllama",
+            "resume_evidence": "Probability, Mathematical Statistics, Numerical Methods, Software Engineering, Computer Architecture",
+            "raw": 0.298
+          }
+        ],
+        "computed_at": "2026-10-30T16:46:34-05:00",
+        "backend": "wordllama + lexical"
+      }
+    },
+    "0f806094b5": {
+      "id": "0f806094b5",
+      "company": "Highmark Health",
+      "role": "Data Analyst Intern",
+      "url": "http://localhost:8811/jobs/highmark-health-data-analyst-intern",
+      "locations": [
+        "Columbus, OH"
+      ],
+      "location": "Columbus, OH",
+      "posted_date": "2026-10-29",
+      "age_days": 1,
+      "source": "fixture",
+      "category": null,
+      "list_type": null,
+      "list_flags": [],
+      "posting": {
+        "text": "Title: Data Analyst Intern\nCompany: Highmark Health\nLocation: Columbus, OH\n\nTitle: Data Analyst Intern\nCompany: Highmark Health\nLocation: Pittsburgh, PA\n\nSummer 2027 Data Analyst enGen Undergraduate Intern\nCompany: enGen (Highmark Health)\nLocation: Pittsburgh PA, 15222, PAP, Penn Avenue Place\nWork arrangement: Hybrid\nTime type: Part time\nPosted Yesterday\n\nApplicants must be authorized to work in the U.S. independently. At this time, we do not offer visa sponsorship for this role.\n\nThe Summer 2027 Data Analyst enGen Undergraduate Internship provides students with an opportunity to gain practical, hands-on experience supporting enterprise data platforms, data operations, analytics, and AI-driven initiatives within enGen. This internship is designed to develop the next generation of data and technology professionals through direct exposure to modern DataOps practices, data engineering concepts, analytics platforms, and enterprise data management solutions.\n\nAs a member of the DataOps Platform team, the intern will work alongside data engineers, data analysts, platform administrators, architects, and business stakeholders to support strategic data initiatives and enterprise business projects. Participants will gain valuable experience working with industry-leading data technologies, including Atlan, Monte Carlo, Starburst, and dbt, while contributing to efforts that improve data accessibility, quality, governance, observability, and business intelligence capabilities.\n\nTypical responsibilities include analyzing data, developing SQL-based queries and reporting solutions, supporting data engineering and DataOps initiatives, assisting with data quality and observability efforts, participating in AI-related projects, researching technical solutions, and collaborating with cross-functional teams to support enterprise data platforms.\n\nResponsibilities\n- Communicate effectively while interacting directly with colleagues, clientele, and/or other internal or external constituencies in the planning of assignments and the resolution of day-to-day operational problems.\n- Under supervision, provide entry-level professional services as appropriate to the day-to-day operating objectives of the area.\n- Participate in the planning and implementation of unit projects and initiatives within area of expertise and ability.\n- As specifically requested by management, conduct research and reporting inclusive of recommendations or alternative proposals for action.\n\nRequired Qualifications\n- Full or part-time enrollment in an accredited college or university baccalaureate program.\n\nPreferred Qualifications\n- Currently pursuing a degree in Information Science & Technology (IST), Computer Science, Management Information Systems (MIS), Data Analytics, Data Science, or a related technology discipline.\n- Experience with SQL and writing database queries.\n- Experience with or coursework in Python programming.",
+        "chars": 2925,
+        "fetched_by": "agent",
+        "fetched_at": "2026-10-30"
+      },
+      "status": "shown",
+      "status_history": [
+        [
+          "2026-10-30T16:46:04-05:00",
+          "listed",
+          "from fixture"
+        ],
+        [
+          "2026-10-30T16:46:06-05:00",
+          "fetched",
+          "rank 2; posting text came with the listing"
+        ],
+        [
+          "2026-10-30T16:46:15-05:00",
+          "eligible",
+          ""
+        ],
+        [
+          "2026-10-30T16:46:34-05:00",
+          "scored",
+          "score 93"
+        ],
+        [
+          "2026-10-30T16:46:35-05:00",
+          "shown",
+          "table row 1"
+        ]
+      ],
+      "rank_score": 2.967,
+      "rank": 2,
+      "eligibility": {
+        "verdict": "eligible",
+        "checks": [
+          {
+            "field": "age",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "job-type",
+            "result": "pass",
+            "evidence": "Data Analyst Intern",
+            "rule": "posting is internship"
+          },
+          {
+            "field": "education",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "industry",
+            "result": "pass",
+            "evidence": "Data Analyst Intern Highmark Health ",
+            "rule": "mentions software, data, fintech, robotics, finance"
+          },
+          {
+            "field": "gender",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "race",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "citizen",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "US visa status",
+            "result": "pass",
+            "evidence": "At this time, we do not offer visa sponsorship for this role.",
+            "rule": "no sponsorship needed"
+          },
+          {
+            "field": "veteran",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "location",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "work-setting",
+            "result": "pass",
+            "evidence": "",
+            "rule": "candidate is open to online and in-person work"
+          },
+          {
+            "field": "graduation",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          }
+        ],
+        "decided_by": "script"
+      },
+      "match": {
+        "score": 93,
+        "exact_score": 92.8,
+        "points": 3.71,
+        "skill_count": 4,
+        "normalizer": 25.0,
+        "low_confidence_parse": false,
+        "missing_terms": [],
+        "eligibility_bullets_skipped": [
+          "Currently pursuing a degree in Information Science & Technology (IST), Computer Science, Management Information Systems (MIS), Data Analytics, Data Science, or a related technology discipline."
+        ],
+        "skills": [
+          {
+            "skill": "Full or part-time enrollment in an accredited college or university baccalaureate program.",
+            "kind": "qualification",
+            "section": "required",
+            "source": "Full or part-time enrollment in an accredited college or university baccalaureate program.",
+            "score": 0.71,
+            "method": "wordllama",
+            "resume_evidence": "Built a web app that checks degree requirements and suggests four-year course schedules for 3,000 CS students",
+            "raw": 0.384
+          },
+          {
+            "skill": "SQL",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Experience with SQL and writing database queries.",
+            "score": 1.0,
+            "method": "on resume",
+            "resume_evidence": "SQL"
+          },
+          {
+            "skill": "writing database queries",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Experience with SQL and writing database queries.",
+            "score": 1.0,
+            "method": "wordllama",
+            "resume_evidence": "Designed PostgreSQL tables and SQL queries for intake forms, replacing a spreadsheet that took staff hours daily",
+            "raw": 0.558
+          },
+          {
+            "skill": "coursework in Python programming",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Experience with or coursework in Python programming.",
+            "score": 1.0,
+            "method": "wordllama",
+            "resume_evidence": "Python",
+            "raw": 0.689
+          }
+        ],
+        "computed_at": "2026-10-30T16:46:34-05:00",
+        "backend": "wordllama + lexical"
+      }
+    }
+  },
+  "table": {
+    "rows": [
+      {
+        "id": "0f806094b5",
+        "company": "Highmark Health",
+        "role": "Data Analyst Intern",
+        "location": "Columbus, OH",
+        "age": "1d",
+        "url": "http://localhost:8811/jobs/highmark-health-data-analyst-intern",
+        "score": 93,
+        "carryover_from": null
+      },
+      {
+        "id": "3512265e88",
+        "company": "Skydio",
+        "role": "Frontend Software Engineer Intern",
+        "location": "Columbus, OH",
+        "age": "1d",
+        "url": "http://localhost:8811/jobs/skydio-frontend-software-engineer-intern",
+        "score": 45,
+        "carryover_from": null
+      }
+    ],
+    "count": 2,
+    "cap": 20,
+    "markdown": "| Company | Role | Location | Age | Application Link |\n|---|---|---|---|---|\n| Highmark Health | Data Analyst Intern | Columbus, OH | 1d | [Apply](http://localhost:8811/jobs/highmark-health-data-analyst-intern) |\n| Skydio | Frontend Software Engineer Intern | Columbus, OH | 1d | [Apply](http://localhost:8811/jobs/skydio-frontend-software-engineer-intern) |",
+    "headline": "Only 2 eligible new jobs today, so the table has fewer than 20 rows."
+  },
+  "summary": {
+    "listings_found": 2,
+    "seen_in_earlier_runs": 0,
+    "filtered_before_reading": 0,
+    "beyond_daily_cap": 0,
+    "postings_read": 2,
+    "ineligible": 0,
+    "unreadable": 0,
+    "unresolved_reviews": 0,
+    "eligible_scored": 2,
+    "carried_over": 0,
+    "shown": 2
+  }
+}

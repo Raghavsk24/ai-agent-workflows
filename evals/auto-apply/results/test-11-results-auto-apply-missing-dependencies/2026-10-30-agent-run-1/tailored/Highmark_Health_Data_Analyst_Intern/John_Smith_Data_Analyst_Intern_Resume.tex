@@ -1,0 +1,69 @@
+\input{preamble}
+
+\begin{document}
+
+\begin{center}
+  \textbf{\Huge \scshape John Smith} \\ \vspace{1pt}
+  \small 123-456-7890 $|$ \href{mailto:john.smith@example.com}{\underline{john.smith@example.com}} $|$
+  \href{https://linkedin.com/in/placeholder}{\underline{linkedin.com/in/placeholder}}
+\end{center}
+
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading{Midwest State University}{Columbus, OH}{Bachelor of Science in Computer Science, Minor in Mathematics, GPA: 3.8/4.0}{Aug. 2024 -- May 2028}
+  \resumeSubHeadingListEnd
+
+\section{Experience}
+  \resumeSubHeadingListStart
+    \resumeSubheading{Data Analytics Intern}{May 2026 -- Aug. 2026}{Lakeshore Freight Technologies}{Chicago, IL}
+      \resumeItemListStart
+        \resumeItem{Built SQL models in Snowflake that track on-time delivery across 2,400 dispatchers, used in the weekly operations review}
+        \resumeItem{Trained a gradient boosting model in scikit-learn that flags late shipments two days early with 0.84 AUC}
+        \resumeItem{Designed an A/B test for a new routing rule, then reported a 6\% drop in late deliveries with confidence intervals}
+        \resumeItem{Published Tableau dashboards that replaced four manual Excel reports and saved analysts six hours a week}
+      \resumeItemListEnd
+    \resumeSubheading{Software Developer Intern}{Jan. 2026 -- Apr. 2026}{Brightside Health Partners}{Remote}
+      \resumeItemListStart
+        \resumeItem{Built TypeScript and React screens for a patient intake portal that now handles 1,800 appointment requests a week}
+        \resumeItem{Designed PostgreSQL tables and SQL queries for intake forms, replacing a spreadsheet that took staff hours daily}
+        \resumeItem{Set up a Jenkins pipeline that runs linting, unit tests and a Docker build on every pull request in three repos}
+      \resumeItemListEnd
+    \resumeSubheading{Undergraduate Research Assistant}{Aug. 2025 -- Dec. 2025}{Midwest State University Systems Lab}{Columbus, OH}
+      \resumeItemListStart
+        \resumeItem{Profiled a C++ graph analytics library with perf and flame graphs, then rewrote two hot loops to run 3.2x faster}
+        \resumeItem{Wrote Python scripts that run 400 benchmark configurations overnight on the lab cluster and chart the results}
+        \resumeItem{Packaged the benchmark suite as a Docker image so new lab members can reproduce every published result}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+\section{Projects}
+  \resumeSubHeadingListStart
+    \resumeProjectHeading{\textbf{Housing Price Model} $|$ \emph{Python, pandas, scikit-learn}}{Jan. 2026 -- Apr. 2026}
+      \resumeItemListStart
+        \resumeItem{Cleaned 80,000 county sales records and built features for location, size and age with pandas}
+        \resumeItem{Compared linear, random forest and gradient boosting models with cross validation, reaching 0.91 R-squared}
+        \resumeItem{Explained each prediction with SHAP values and wrote a report that the county assessor's office reviewed}
+      \resumeItemListEnd
+    \resumeProjectHeading{\textbf{Campus Survey Dashboard} $|$ \emph{R, Shiny, ggplot2}}{Sep. 2025 -- Dec. 2025}
+      \resumeItemListStart
+        \resumeItem{Analyzed 4,200 student survey responses in R and tested group differences with regression models}
+        \resumeItem{Built a Shiny dashboard with ggplot2 charts that advisors use to compare satisfaction by department}
+      \resumeItemListEnd
+    \resumeProjectHeading{\textbf{Study Notes Search} $|$ \emph{Python, Flask, FAISS}}{Jan. 2026 -- Apr. 2026}
+      \resumeItemListStart
+        \resumeItem{Built a retrieval tool that answers questions over 600 pages of lecture notes and links each answer to its source slide}
+        \resumeItem{Split notes into overlapping chunks, embedded them, and tuned chunk size until answer accuracy reached 87\%}
+        \resumeItem{Served the search through a Flask API with request logging, rate limits and a small evaluation dashboard for TAs}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+\section{Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Languages}{: Python, R, SQL, Java, C++, Bash, MATLAB, SAS, Julia, Scala} \\
+     \textbf{Libraries}{: pandas, NumPy, scikit-learn, XGBoost, TensorFlow, Matplotlib, Seaborn, ggplot2, statsmodels, SciPy} \\
+     \textbf{Tools}{: Git, Docker, Snowflake, Tableau, Power BI, Excel, Airflow, dbt, Spark, Looker, Jupyter, Starburst}
+    }}
+ \end{itemize}
+
+\end{document}

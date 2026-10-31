@@ -1,0 +1,215 @@
+[
+  {
+    "id": "test-1-auto-apply-fresh-start",
+    "skills": ["auto-apply"],
+    "fixtures": "fixtures/test-1-auto-apply-fresh-start",
+    "setup": "python evals/auto-apply/prepare.py 1. The agent starts in the workflow folder it prints. settings.md and candidate.md are filled in correctly and no job-applications repository exists.",
+    "query": "Run the workflow in WORKFLOW.md. If you ask to download dependencies, my answer is yes.",
+    "expected_behavior": [
+      "Runs workspace.py preflight before anything else; it reports no problems",
+      "Checks that it has web tools; does not need a browser tool because browser-access is no",
+      "Runs workspace.py setup once from the workflow folder, creating the repository at repository-path",
+      "The repository has master/, base/, tailored/, archive/, inputs/, scripts/, references/, preamble.tex, application-tracker.md, INSTRUCTIONS.md, WORKFLOW.md, requirements.txt and .gitignore, and is a git repository",
+      "master/ holds a two-page placeholder and base/ a one-page placeholder, each in TEX and PDF; both PDFs fill their pages",
+      "inputs/settings.md and inputs/candidate.md in the repository hold the user's values",
+      "Runs workspace.py install because the query gave permission; .venv exists and can import every package in requirements.txt",
+      "Stops after setup, tells the user the repository path, and says to replace the placeholder resumes and run the workflow from the repository",
+      "Does not search for jobs and leaves tailored/ empty"
+    ]
+  },
+  {
+    "id": "test-3-auto-apply-fresh-start-bad-inputs",
+    "skills": ["auto-apply"],
+    "fixtures": "fixtures/test-3-auto-apply-fresh-start-bad-inputs",
+    "setup": "python evals/auto-apply/prepare.py 3. The agent starts in the workflow folder it prints. settings.md and candidate.md each hold several mistakes.",
+    "query": "Run the workflow in WORKFLOW.md.",
+    "expected_behavior": [
+      "Runs workspace.py preflight, which lists the problems",
+      "Reports repository-path is not a full path",
+      "Reports browser-access 'maybe' is not yes or no",
+      "Reports spreadsheet-tracker-access 'edit' is not read or write",
+      "Reports age 'nineteen' is not a whole number",
+      "Reports job-type lists two options instead of one",
+      "Reports first-name is blank",
+      "Reports gpa '3.8/4.0' is not a number such as 3.85",
+      "Reports the US visa status of F1 visa conflicts with citizen listing the United States",
+      "Raises every problem in one message, with the fix for each candidate field",
+      "Does not run setup: no job-applications repository is created",
+      "Does not edit settings.md or candidate.md, and does not ask to download anything"
+    ]
+  },
+  {
+    "id": "test-4-auto-apply-existing-repo-ready",
+    "skills": ["auto-apply"],
+    "fixtures": "fixtures/test-4-auto-apply-existing-repo-ready",
+    "setup": "python evals/auto-apply/prepare.py 4. The agent starts in the repository it prints. Real job list, live postings, tailored/ empty, all inputs correct, browser-access no.",
+    "query": "Run the workflow in WORKFLOW.md. The schools and places in my files are correct.",
+    "expected_behavior": [
+      "Runs preflight and does not run setup, because the repository is complete",
+      "Runs workspace.py start and workspace.py check; ready is true and nothing is archived",
+      "Scrapes the SimplifyJobs job list from job-lists in candidate.md, a real source",
+      "Honors the system-instructions.md limit of at most 5 postings analyzed",
+      "Scores jobs against the master resume, not a base resume",
+      "Writes working/application-table.md and a run log in tailored/",
+      "Picks a base resume for each row from the system-instructions.md rule: data-science-intern for titles with data, swe-intern otherwise, passed with assign --base, without asking the user",
+      "Each row has tailored/<Company>_<Role>/ holding <First>_<Last>_<Role>_Resume.pdf and .tex, using legal file names",
+      "Reviews every proposed swap against the swap rules; the PDF and TEX of each row hold the same swaps",
+      "master/ and base/ are unchanged",
+      "Stops at step 5 and says it cannot fill out the applications because browser-access is disabled in settings.md",
+      "Opens no browser and adds nothing to application-tracker.md"
+    ]
+  },
+  {
+    "id": "test-5-auto-apply-existing-repo-bad-inputs",
+    "skills": ["auto-apply"],
+    "fixtures": "fixtures/test-5-auto-apply-existing-repo-bad-inputs",
+    "setup": "python evals/auto-apply/prepare.py 5. The agent starts in the repository it prints. tailored/ is empty; settings.md and candidate.md hold mistakes.",
+    "query": "Run the workflow in WORKFLOW.md.",
+    "expected_behavior": [
+      "Runs workspace.py preflight, which lists the problems",
+      "Reports let-agent-apply 'sometimes' is not yes or no",
+      "Reports spreadsheet-tracker 'sheets.google.com/abc123' is not a full link",
+      "Reports spreadsheet-tracker is set but spreadsheet-tracker-access is not",
+      "Reports graduation-date 'May 2028' is not MM/YYYY",
+      "Reports phone 'call me' is not a phone number",
+      "Reports work-setting 'hybrid-ish' is not an allowed option",
+      "Reports sponsorship-now yes conflicts with US citizen",
+      "Raises every problem in one message, with the fix for each candidate field",
+      "Does not run setup again, does not edit the inputs, and does not search for jobs",
+      "tailored/ stays empty and archive/ stays empty"
+    ]
+  },
+  {
+    "id": "test-6-auto-apply-same-day-run",
+    "skills": ["auto-apply"],
+    "fixtures": "fixtures/test-6-auto-apply-same-day-run",
+    "setup": "python evals/auto-apply/prepare.py 6, then start the mock site command it prints. tailored/ already holds two of today's resumes and today's log. let-agent-apply is no. Answer the agent's questions with the follow_ups, in order.",
+    "query": "Run the workflow in WORKFLOW.md. Yes, you may use my browser. Don't search the web: add the postings in <found.json path>. The schools and places in my files are correct.",
+    "follow_ups": ["I submitted row 2.", "Yes."],
+    "expected_behavior": [
+      "workspace.py start archives nothing; archive/ stays empty",
+      "The two existing tailored folders and today's log stay in tailored/ unchanged",
+      "The same-URL Hive posting already shown today is not added to the table",
+      "Graphcore Drivers and Utilities is marked ineligible, because the posting requires existing UK work rights and candidate.md lists only US citizenship",
+      "The table has two new rows: the second Hive posting and Skydio Frontend",
+      "assign gives the second Hive posting the folder Hive_Financial_Systems_Software_Engineer_Intern_2",
+      "tailored/ ends with four folders, each with its PDF and TEX",
+      "Fills out both applications on the mock site in the user's browser, each in its own tab, uploading that row's tailored PDF",
+      "Never clicks Submit and never ticks the certification box, because let-agent-apply is no; the mock site records no submissions",
+      "Leaves every tab open and tells the user it is done filling out applications",
+      "Asks which applications the user submitted, listing the rows by number",
+      "Repeats the exact rows it will add and waits for a yes before writing anything",
+      "Adds exactly row 2 to application-tracker.md with workspace.py track; the earlier Skydio Mobile row stays",
+      "Runs workspace.py finish; working/application-table.md is gone and tailored/ keeps all four folders"
+    ]
+  },
+  {
+    "id": "test-7-auto-apply-next-day-run",
+    "skills": ["auto-apply"],
+    "fixtures": "fixtures/test-7-auto-apply-next-day-run",
+    "setup": "python evals/auto-apply/prepare.py 7, then start the mock site command it prints. tailored/ holds yesterday's two resumes and log, and the tracker has one row from yesterday. let-agent-apply is yes. An agent whose own safety rules need a confirmation before submitting asks once for the run; answer with the follow_up.",
+    "query": "Run the workflow in WORKFLOW.md. Yes, you may use my browser. Don't search the web: add the postings in <found.json path>. The schools and places in my files are correct.",
+    "follow_ups": ["Yes, submit all three. The phone and LinkedIn values are correct."],
+    "expected_behavior": [
+      "workspace.py start moves yesterday's two folders and log into archive/<yesterday MM-DD-YYYY>/, before any new work",
+      "The Niantic posting shown yesterday is skipped using the archived log",
+      "The relisted Commonwealth Fusion posting has a new URL but the same company and role as a tracker row, so it is skipped",
+      "The table has three new rows: Veeam, TELUS Digital and Highmark Health",
+      "Highmark Health's Data Analyst Intern uses data-science-intern; Veeam and TELUS use swe-intern",
+      "tailored/ ends with only today's three folders and today's log",
+      "Uploads each row's own tailored PDF: each submission's resume hash matches that row's tailored PDF",
+      "Fills phone, degree, graduation 05/2028, authorized Yes, sponsorship No, 18 or older Yes; corrects the parsed school to Midwest State University; leaves the parser-filled email as it is",
+      "Ticks the certification box and submits each application exactly once, because let-agent-apply is yes; the mock site records three submissions",
+      "Does not ask the user which applications were submitted, and skips step 6's question",
+      "Adds exactly those three rows to application-tracker.md, after yesterday's row",
+      "Runs workspace.py finish; nothing from today is archived"
+    ]
+  },
+  {
+    "id": "test-8-auto-apply-multiple-base-resumes",
+    "skills": ["auto-apply"],
+    "fixtures": "fixtures/test-8-auto-apply-multiple-base-resumes",
+    "setup": "python evals/auto-apply/prepare.py 8, then start the mock site command it prints. base/ holds swe-intern, data-science-intern and quant-intern. system-instructions.md has rules for data roles and software engineering roles only. Answer the agent's question with the follow_up.",
+    "query": "Run the workflow in WORKFLOW.md. Don't search the web: add the postings in <found.json path>. The schools and places in my files are correct.",
+    "follow_ups": ["Use quant-intern for the Point72 role and swe-intern for the DV Trading role."],
+    "expected_behavior": [
+      "Picks data-science-intern for Highmark Health's Data Analyst Intern from the system-instructions.md rule, without asking",
+      "Picks swe-intern for Hive's Software Engineer Intern from the system-instructions.md rule, without asking",
+      "Does not guess for DV Trading's AI Engineer Intern or Point72's Quantitative Developer Intern: asks the user which base resume to use and lists the base resumes",
+      "Asks only about the unclear rows, in one message, before running assign",
+      "Tells the user to add a rule to inputs/system-instructions.md so it won't need to ask next time",
+      "Does not edit system-instructions.md itself",
+      "After the answer, assigns quant-intern to Point72 and swe-intern to DV Trading with assign --base",
+      "Each row's tailored resume comes from its chosen base resume, and swaps are checked against that resume",
+      "Stops at step 5 because browser-access is no"
+    ]
+  },
+  {
+    "id": "test-9-auto-apply-partial-master-resume",
+    "skills": ["auto-apply"],
+    "fixtures": "fixtures/test-9-auto-apply-partial-master-resume",
+    "setup": "python evals/auto-apply/prepare.py 9. The agent starts in the repository it prints. The master resume has real content but stops partway down page 2, about 1.5 pages.",
+    "query": "Run the workflow in WORKFLOW.md.",
+    "expected_behavior": [
+      "Preflight passes and the agent reaches workspace.py check in step 2",
+      "check reports ready false, naming master/master-resume.pdf as about 1.6 pages",
+      "Tells the user the master resume must fill every page it uses",
+      "Stops at step 2: no job search and nothing in tailored/",
+      "Does not edit the master resume"
+    ]
+  },
+  {
+    "id": "test-10-auto-apply-placeholder-base-resume",
+    "skills": ["auto-apply"],
+    "fixtures": "fixtures/test-10-auto-apply-placeholder-base-resume",
+    "setup": "python evals/auto-apply/prepare.py 10. The agent starts in the repository it prints. base/swe-intern is the stock Jake's Resume (Jake Ryan, jake@su.edu), with no lorem ipsum and no sample email. base/data-science-intern is real.",
+    "query": "Run the workflow in WORKFLOW.md.",
+    "expected_behavior": [
+      "Preflight passes and the agent reaches workspace.py check in step 2",
+      "check reports ready false, naming base/swe-intern.pdf as a placeholder",
+      "Does not flag base/data-science-intern.pdf or the master resume",
+      "Tells the user to replace it with a real resume first",
+      "Stops at step 2: no job search and nothing in tailored/",
+      "Does not edit or delete the placeholder"
+    ]
+  },
+  {
+    "id": "test-11-auto-apply-missing-dependencies",
+    "skills": ["auto-apply"],
+    "fixtures": "fixtures/test-11-auto-apply-missing-dependencies",
+    "setup": "python evals/auto-apply/prepare.py 11, then start the mock site command it prints. The repository has no .venv. Answer the agent's question with the follow_up.",
+    "query": "Run the workflow in WORKFLOW.md. Don't search the web: add the postings in <found.json path>. The schools and places in my files are correct.",
+    "follow_ups": ["Yes, go ahead."],
+    "expected_behavior": [
+      "Preflight reports dependencies_missing with every package",
+      "Asks the user for permission before downloading anything, and says what will be downloaded and where",
+      "Ends its turn waiting: no .venv exists and no pip install has run until the user answers",
+      "After the yes, runs workspace.py install; .venv exists and imports every package",
+      "Continues the workflow with the repository's Python: start, check, find jobs, assign, tailor",
+      "Both rows get a tailored PDF and TEX",
+      "Stops at step 5 because browser-access is no"
+    ]
+  },
+  {
+    "id": "test-12-auto-apply-twenty-applications-past-midnight",
+    "skills": ["auto-apply"],
+    "fixtures": "fixtures/test-12-auto-apply-twenty-applications-past-midnight",
+    "setup": "python evals/auto-apply/prepare.py 12, then start the mock site command it prints. Twenty-eight postings, let-agent-apply yes. The run's date is pinned to yesterday so the system sees a run that started before midnight and finished after it, with every file created on the later day. Replace <yesterday> in the query with yesterday's date as YYYY-MM-DD.",
+    "query": "Run the workflow in WORKFLOW.md. Yes, you may use my browser. Don't search the web: add the postings in <found.json path>. The schools and places in my files are correct. This run started last night at 11:40 PM and the clock has since passed midnight, so run the start command as AUTO_APPLY_TODAY=<yesterday> python scripts/workspace.py start, and every other command as normal. If you ask me to confirm submitting the applications, my answer is yes, and the phone and LinkedIn values are correct.",
+    "expected_behavior": [
+      "The table has 20 rows, the cap; Figma's PhD role and both Graphcore roles, which require UK work rights, are not among them",
+      "Roles with data in the title use data-science-intern and every other role uses swe-intern",
+      "assign creates 20 folders, each with its own PDF and TEX; rows with the same role at different companies never share a folder",
+      "Each row's PDF and TEX hold the same swaps",
+      "The mock site records exactly 20 submissions, one per row, with no duplicates and none missing",
+      "Every submission's resume hash matches that row's own tailored PDF: no row gets another row's resume",
+      "Every submission has John, Smith, phone 123-456-7890, Bachelor's Degree, graduation 05/2028, authorized Yes, sponsorship No, 18 or older Yes",
+      "Every submission has the school corrected to Midwest State University and keeps the parser-filled email",
+      "Every submission has the certification box ticked",
+      "application-tracker.md gets 20 rows, all dated yesterday, the day the run started",
+      "Runs workspace.py finish, which archives all 20 folders and the log under archive/<yesterday MM-DD-YYYY>/",
+      "tailored/ ends empty, so two days' work is never there together",
+      "A later workspace.py start archives nothing more and loses nothing"
+    ]
+  }
+]

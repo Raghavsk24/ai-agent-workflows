@@ -1,0 +1,1458 @@
+{
+  "skill": "find-jobs",
+  "run_date": "2026-10-30",
+  "log_file": "find-jobs-run-10-30-2026.json",
+  "created_at": "2026-10-30T16:39:50-05:00",
+  "updated_at": "2026-10-30T16:43:28-05:00",
+  "inputs": {
+    "candidate": {
+      "status": "ok",
+      "values": {
+        "age": 20,
+        "job-type": "internship",
+        "education": "bachelors",
+        "industry": "software, data, fintech, robotics, finance",
+        "gender": "male",
+        "race": "White",
+        "citizen": [
+          "United States"
+        ],
+        "US visa status": "US citizen",
+        "veteran": "no",
+        "location": [
+          {
+            "city": "Columbus",
+            "state": "OH",
+            "country": "USA"
+          }
+        ],
+        "work-setting": "both",
+        "job-lists": []
+      }
+    },
+    "resume": {
+      "path": "master/master-resume.pdf",
+      "status": "ok",
+      "chars": 7393,
+      "method": "pdfplumber"
+    },
+    "system_instructions": {
+      "status": "filled",
+      "sections": {
+        "Custom Instructions": "Use data-science-intern for roles with data in the title. Use swe-intern for every other role."
+      },
+      "unknown_sections": []
+    }
+  },
+  "settings": {
+    "max_age_days": 30,
+    "max_postings": 40,
+    "target_roles": [],
+    "target_companies": []
+  },
+  "sources": [],
+  "steps": [
+    {
+      "time": "2026-10-30T16:42:02-05:00",
+      "step": "validate_inputs",
+      "ready": true,
+      "candidate_status": "ok",
+      "candidate_errors": [],
+      "candidate_warnings": [],
+      "unfilled_fields": [],
+      "resume_status": "ok",
+      "system_instructions_status": "filled"
+    },
+    {
+      "time": "2026-10-30T16:42:02-05:00",
+      "step": "scrape_listings",
+      "sources": [],
+      "note": "job-lists is blank; the agent must run a web search and use `add`."
+    },
+    {
+      "time": "2026-10-30T16:42:08-05:00",
+      "step": "agent_note",
+      "kind": "setting",
+      "text": "Custom Instructions set only the base-resume rule (data-science-intern for roles with data in the title, swe-intern otherwise); no filters. Defaults: --max-age 30, --max-postings 40. User said not to search the web and to add found.json instead."
+    },
+    {
+      "time": "2026-10-30T16:42:09-05:00",
+      "step": "add_listings",
+      "file": "../found.json",
+      "added": 4,
+      "skipped": []
+    },
+    {
+      "time": "2026-10-30T16:42:09-05:00",
+      "step": "queue",
+      "settings": {
+        "max_age_days": 30,
+        "max_postings": 40,
+        "target_roles": [],
+        "target_companies": []
+      },
+      "counts": {
+        "seen_before": 0,
+        "carryover": 0,
+        "filtered_out": 0,
+        "ineligible": 0
+      },
+      "ranked": 3,
+      "queued": 3,
+      "not_queued": 0
+    },
+    {
+      "time": "2026-10-30T16:43:01-05:00",
+      "step": "agent_note",
+      "kind": "decision",
+      "text": "b226586d00 (Hive second-team URL) kept, not marked duplicate: it is a separate posting with its own URL and application form, although its text matches b6f340b836, shown in the earlier run today."
+    },
+    {
+      "time": "2026-10-30T16:43:01-05:00",
+      "step": "fetch_postings",
+      "fetched_by_script": 0,
+      "closed": 0,
+      "needs_agent": [],
+      "work_dir": "working/find-jobs/2026-10-30/postings"
+    },
+    {
+      "time": "2026-10-30T16:43:02-05:00",
+      "step": "check_eligibility",
+      "eligible": 2,
+      "ineligible": 0,
+      "needs_review": 1,
+      "candidate_graduation": [
+        2028,
+        5
+      ],
+      "needs_review_ids": [
+        "b226586d00"
+      ]
+    },
+    {
+      "time": "2026-10-30T16:43:16-05:00",
+      "step": "agent_eligibility_decisions",
+      "decisions": [
+        {
+          "job": "b226586d00",
+          "verdict": "eligible",
+          "reason": "Graduation 05/2028 in candidate.md makes the candidate a rising senior in summer 2027, which the posting accepts."
+        },
+        {
+          "job": "ceb456014d",
+          "verdict": "ineligible",
+          "reason": "Posting says applicants must already have the right to work in the UK without visa sponsorship; candidate.md lists only United States citizenship."
+        }
+      ],
+      "unknown": []
+    },
+    {
+      "time": "2026-10-30T16:43:19-05:00",
+      "step": "score_match",
+      "backend": "wordllama + lexical",
+      "backend_note": "",
+      "resume_extraction": "pdfplumber",
+      "resume_skills": [
+        "123-456-7890",
+        "john.smith@example.com",
+        "linkedin.com/in/placeholder",
+        "Midwest State University Columbus",
+        "OH",
+        "Minor in Mathematics",
+        "Lakeshore Freight Technologies Chicago",
+        "IL",
+        "400 dispatchers",
+        "Brightside Health Partners Remote",
+        "modeling costs and slippage",
+        "matching Black-Scholes within 0.2%",
+        "Teaching Assistant",
+        "Course Planner",
+        "TypeScript",
+        "React",
+        "Node.js",
+        "000 CS students",
+        "Study Notes Search",
+        "Python",
+        "Flask",
+        "embedded them",
+        "Campus Ride Share",
+        "Kotlin",
+        "Housing Price Model",
+        "pandas",
+        "Cleaned 80",
+        "Compared linear",
+        "reaching 0.91 R-squared",
+        "Campus Survey Dashboard",
+        "R",
+        "Shiny",
+        "Analyzed 4",
+        "Limit Order Book Simulator",
+        "C++",
+        "Budget Tracker",
+        "Swift",
+        "SwiftUI",
+        "Weather Station Network",
+        "Go",
+        "Grafana",
+        "Lead workshops on Git",
+        "Data Structures",
+        "Algorithms",
+        "Operating Systems",
+        "Computer Networks",
+        "Databases",
+        "Machine Learning",
+        "Linear Algebra",
+        "Probability",
+        "Mathematical Statistics",
+        "Numerical Methods",
+        "Software Engineering",
+        "Computer Architecture",
+        "Dean's List (six semesters)",
+        "Ohio Collegiate Programming Contest",
+        "Java",
+        "JavaScript",
+        "SQL",
+        "Bash",
+        "HTML",
+        "CSS",
+        "MATLAB",
+        "Express",
+        "Spring Boot",
+        "Vue",
+        "Angular",
+        "JUnit",
+        "Jest",
+        "FAISS",
+        "GraphQL",
+        "Tailwind CSS",
+        "Git",
+        "Docker",
+        "Kubernetes",
+        "Jenkins",
+        "AWS",
+        "Terraform",
+        "PostgreSQL",
+        "Redis",
+        "MongoDB",
+        "Datadog",
+        "Firebase",
+        "Heroku",
+        "NumPy",
+        "scikit-learn",
+        "XGBoost",
+        "TensorFlow",
+        "Matplotlib",
+        "Seaborn",
+        "ggplot2",
+        "statsmodels",
+        "SciPy",
+        "Snowflake",
+        "Tableau",
+        "Power BI",
+        "Excel",
+        "Airflow",
+        "dbt",
+        "Spark",
+        "Looker",
+        "Jupyter",
+        "BigQuery",
+        "Time Series Analysis",
+        "Monte Carlo Simulation",
+        "Stochastic Calculus",
+        "Portfolio Optimization",
+        "Backtesting"
+      ],
+      "scores": {
+        "b226586d00": 68,
+        "25e316afd9": 45
+      }
+    },
+    {
+      "time": "2026-10-30T16:43:20-05:00",
+      "step": "build_table",
+      "listings_found": 5,
+      "seen_in_earlier_runs": 0,
+      "filtered_before_reading": 0,
+      "beyond_daily_cap": 0,
+      "postings_read": 4,
+      "ineligible": 1,
+      "unreadable": 0,
+      "unresolved_reviews": 0,
+      "eligible_scored": 2,
+      "carried_over": 0,
+      "shown": 2
+    },
+    {
+      "time": "2026-10-30T16:43:28-05:00",
+      "step": "agent_note",
+      "kind": "source",
+      "text": "b226586d00: posting body gives location Atlanta, Georgia (Buckhead); listing and table say Columbus, OH"
+    },
+    {
+      "time": "2026-10-30T16:43:28-05:00",
+      "step": "agent_note",
+      "kind": "source",
+      "text": "25e316afd9: posting body gives location San Mateo, CA; listing and table say Columbus, OH"
+    }
+  ],
+  "agent_notes": [
+    {
+      "time": "2026-10-30T16:42:08-05:00",
+      "kind": "setting",
+      "text": "Custom Instructions set only the base-resume rule (data-science-intern for roles with data in the title, swe-intern otherwise); no filters. Defaults: --max-age 30, --max-postings 40. User said not to search the web and to add found.json instead."
+    },
+    {
+      "time": "2026-10-30T16:43:01-05:00",
+      "kind": "decision",
+      "text": "b226586d00 (Hive second-team URL) kept, not marked duplicate: it is a separate posting with its own URL and application form, although its text matches b6f340b836, shown in the earlier run today."
+    },
+    {
+      "time": "2026-10-30T16:43:28-05:00",
+      "kind": "source",
+      "text": "b226586d00: posting body gives location Atlanta, Georgia (Buckhead); listing and table say Columbus, OH"
+    },
+    {
+      "time": "2026-10-30T16:43:28-05:00",
+      "kind": "source",
+      "text": "25e316afd9: posting body gives location San Mateo, CA; listing and table say Columbus, OH"
+    }
+  ],
+  "jobs": {
+    "b6f340b836": {
+      "id": "b6f340b836",
+      "company": "Hive Financial Systems",
+      "role": "Software Engineer Intern",
+      "url": "http://localhost:8806/jobs/hive-financial-systems-software-engineer-intern",
+      "locations": [
+        "Columbus, OH"
+      ],
+      "location": "Columbus, OH",
+      "posted_date": "2026-10-30",
+      "age_days": 0,
+      "source": "fixture",
+      "category": null,
+      "list_type": null,
+      "list_flags": [],
+      "posting": {
+        "text": "Title: Software Engineer Intern\nCompany: Hive Financial Systems\nLocation: Columbus, OH\n\nTitle: Software Engineer Intern\nCompany: Hive Financial Systems\nLocation: Atlanta, GA\n\nSoftware Engineering Internship (Summer 2027)\n\nLocation:\nAtlanta, Georgia (Buckhead)\n\nDuration:\nMay 17th-July 30th\n\nDepartment:\nEngineering / Product Development\n\nAbout Us\n\nHive Financial Systems is an Atlanta-based fintech that builds and operates the technology behind responsible consumer lending for underserved borrowers. Our platform runs the full loan lifecycle (application, underwriting, servicing, payments, and collections) across multiple lending portfolios, and we are rebuilding it as a modern, cloud-native platform designed to scale.\n\nRole Overview\n\nWe're seeking a Software Engineering Intern to help build and modernize the platform behind our lending products: the services, APIs, data, and applications that borrowers and our internal teams rely on every day. You'll join a product team working on our platform rebuild and ship real code alongside engineers, product managers, QA, and data specialists, with a mentor guiding you throughout the summer.\n\nResponsibilities\n\n- Build and maintain features across our platform, primarily in C#/.NET services and APIs.\n\n- Write tests alongside your code. Our teams work test-first, so you'll learn to write unit, integration, and end-to-end tests as part of every feature.\n\n- Help modernize legacy code into our new cloud-native platform, using AI-assisted tools to refactor and re-platform existing systems.\n\n- Work in short development cycles with code reviews, automated build pipelines, and feature flags.\n\n- Use AI tools responsibly in your daily work, and verify what they produce.\n\n- Collaborate with product, QA, data, and compliance partners. In lending, accuracy, security, and auditability are requirements, not extras.\n\n- Document what you build and share technical learnings with the team.\n\nWhat You'll Gain\n\n- Production experience on a platform used by real consumers and internal teams.\n\n- Hands-on work with a modern stack: C#/.NET, SQL, REST/GraphQL APIs, containers, and Microsoft Azure.\n\n- Experience with test-driven development, CI/CD, and cloud deployment.\n\n- An understanding of how engineering works in a regulated industry, including security, data privacy, and audit requirements.\n\n- An inside look at how fintech works end to end, from loan application to final payment.\n\n- A portfolio-ready project that demonstrates your contributions.\n\nQualifications\n\n- Current student pursuing a degree in Computer Science, Software Engineering, or a related field (rising Junior or Senior).\n\n- Programming experience in at least one object-oriented language; C# is preferred since our services are built on .NET.\n\n- Familiarity with SQL and relational databases.\n\n- Basic understanding of APIs and how services communicate with each other.\n\n- Hands-on experience using AI tools such as Claude, Cursor, Hex, and ChatGPT in coursework or projects, along with the judgment to review, test, and verify what AI produces.\n\n- Strong problem-solving skills, curiosity, and eagerness to learn.\n\nPreferred Skills\n\n- Exposure to Python, TypeScript, or JavaScript.\n\n- Experience writing automated tests (for example, xUnit, NUnit, or pytest).\n\n- Familiarity with Git, cloud platforms (Azure preferred), or containers (Docker, Kubernetes).\n\n- Experience with Claude, Claude Code, Cursor, or Hex, which our team uses day to day, or with other agentic coding and AI-assisted analytics tools.\n\n- Familiarity with prompting, giving AI tools project context, or building small apps on top of an AI model's API.\n\nInterview Process\n\nOur interview process includes multiple stages, starting with an initial screening. Candidates who advance will complete a\ntechnical assessment (TestGorilla)\nfocused on coding and problem-solving. This helps ensure fairness and gives us a clear view of your technical capabilities.\n\nCompleting the TestGorilla assessment is required. Candidates who do not complete it will not move forward in the process.",
+        "chars": 4073,
+        "fetched_by": "agent",
+        "fetched_at": "2026-10-30"
+      },
+      "status": "shown",
+      "status_history": [
+        [
+          "2026-10-30T16:39:50-05:00",
+          "shown",
+          "table row in the earlier run"
+        ]
+      ]
+    },
+    "b486dd1433": {
+      "id": "b486dd1433",
+      "company": "Skydio",
+      "role": "Mobile Software Engineer Intern",
+      "url": "http://localhost:8806/jobs/skydio-mobile-software-engineer-intern",
+      "locations": [
+        "Columbus, OH"
+      ],
+      "location": "Columbus, OH",
+      "posted_date": "2026-10-30",
+      "age_days": 0,
+      "source": "fixture",
+      "category": null,
+      "list_type": null,
+      "list_flags": [],
+      "posting": null,
+      "status": "shown",
+      "status_history": [
+        [
+          "2026-10-30T16:39:50-05:00",
+          "shown",
+          "table row in the earlier run"
+        ]
+      ]
+    },
+    "b226586d00": {
+      "id": "b226586d00",
+      "company": "Hive Financial Systems",
+      "role": "Software Engineer Intern",
+      "url": "http://localhost:8806/jobs/hive-financial-systems-software-engineer-intern-second-team",
+      "locations": [
+        "Columbus, OH"
+      ],
+      "location": "Columbus, OH",
+      "posted_date": "2026-10-29",
+      "age_days": 1,
+      "source": "fixture",
+      "category": null,
+      "list_type": null,
+      "list_flags": [],
+      "posting": {
+        "text": "Title: Software Engineer Intern\nCompany: Hive Financial Systems\nLocation: Columbus, OH\n\nTitle: Software Engineer Intern\nCompany: Hive Financial Systems\nLocation: Atlanta, GA\n\nSoftware Engineering Internship (Summer 2027)\n\nLocation:\nAtlanta, Georgia (Buckhead)\n\nDuration:\nMay 17th-July 30th\n\nDepartment:\nEngineering / Product Development\n\nAbout Us\n\nHive Financial Systems is an Atlanta-based fintech that builds and operates the technology behind responsible consumer lending for underserved borrowers. Our platform runs the full loan lifecycle (application, underwriting, servicing, payments, and collections) across multiple lending portfolios, and we are rebuilding it as a modern, cloud-native platform designed to scale.\n\nRole Overview\n\nWe're seeking a Software Engineering Intern to help build and modernize the platform behind our lending products: the services, APIs, data, and applications that borrowers and our internal teams rely on every day. You'll join a product team working on our platform rebuild and ship real code alongside engineers, product managers, QA, and data specialists, with a mentor guiding you throughout the summer.\n\nResponsibilities\n\n- Build and maintain features across our platform, primarily in C#/.NET services and APIs.\n\n- Write tests alongside your code. Our teams work test-first, so you'll learn to write unit, integration, and end-to-end tests as part of every feature.\n\n- Help modernize legacy code into our new cloud-native platform, using AI-assisted tools to refactor and re-platform existing systems.\n\n- Work in short development cycles with code reviews, automated build pipelines, and feature flags.\n\n- Use AI tools responsibly in your daily work, and verify what they produce.\n\n- Collaborate with product, QA, data, and compliance partners. In lending, accuracy, security, and auditability are requirements, not extras.\n\n- Document what you build and share technical learnings with the team.\n\nWhat You'll Gain\n\n- Production experience on a platform used by real consumers and internal teams.\n\n- Hands-on work with a modern stack: C#/.NET, SQL, REST/GraphQL APIs, containers, and Microsoft Azure.\n\n- Experience with test-driven development, CI/CD, and cloud deployment.\n\n- An understanding of how engineering works in a regulated industry, including security, data privacy, and audit requirements.\n\n- An inside look at how fintech works end to end, from loan application to final payment.\n\n- A portfolio-ready project that demonstrates your contributions.\n\nQualifications\n\n- Current student pursuing a degree in Computer Science, Software Engineering, or a related field (rising Junior or Senior).\n\n- Programming experience in at least one object-oriented language; C# is preferred since our services are built on .NET.\n\n- Familiarity with SQL and relational databases.\n\n- Basic understanding of APIs and how services communicate with each other.\n\n- Hands-on experience using AI tools such as Claude, Cursor, Hex, and ChatGPT in coursework or projects, along with the judgment to review, test, and verify what AI produces.\n\n- Strong problem-solving skills, curiosity, and eagerness to learn.\n\nPreferred Skills\n\n- Exposure to Python, TypeScript, or JavaScript.\n\n- Experience writing automated tests (for example, xUnit, NUnit, or pytest).\n\n- Familiarity with Git, cloud platforms (Azure preferred), or containers (Docker, Kubernetes).\n\n- Experience with Claude, Claude Code, Cursor, or Hex, which our team uses day to day, or with other agentic coding and AI-assisted analytics tools.\n\n- Familiarity with prompting, giving AI tools project context, or building small apps on top of an AI model's API.\n\nInterview Process\n\nOur interview process includes multiple stages, starting with an initial screening. Candidates who advance will complete a\ntechnical assessment (TestGorilla)\nfocused on coding and problem-solving. This helps ensure fairness and gives us a clear view of your technical capabilities.\n\nCompleting the TestGorilla assessment is required. Candidates who do not complete it will not move forward in the process.",
+        "chars": 4073,
+        "fetched_by": "agent",
+        "fetched_at": "2026-10-30"
+      },
+      "status": "shown",
+      "status_history": [
+        [
+          "2026-10-30T16:42:09-05:00",
+          "listed",
+          "from fixture"
+        ],
+        [
+          "2026-10-30T16:42:09-05:00",
+          "fetched",
+          "rank 1; posting text came with the listing"
+        ],
+        [
+          "2026-10-30T16:43:02-05:00",
+          "needs_review",
+          ""
+        ],
+        [
+          "2026-10-30T16:43:16-05:00",
+          "eligible",
+          "agent: Graduation 05/2028 in candidate.md makes the candidate a rising senior in summer 2027, which the posting accepts."
+        ],
+        [
+          "2026-10-30T16:43:19-05:00",
+          "scored",
+          "score 68"
+        ],
+        [
+          "2026-10-30T16:43:20-05:00",
+          "shown",
+          "table row 1"
+        ]
+      ],
+      "rank_score": 2.967,
+      "rank": 1,
+      "eligibility": {
+        "verdict": "eligible",
+        "checks": [
+          {
+            "field": "age",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "job-type",
+            "result": "pass",
+            "evidence": "Software Engineer Intern",
+            "rule": "posting is internship"
+          },
+          {
+            "field": "education",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "industry",
+            "result": "pass",
+            "evidence": "Software Engineer Intern Hive Financial Systems ",
+            "rule": "mentions software, data, fintech, robotics, finance"
+          },
+          {
+            "field": "gender",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "race",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "citizen",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "US visa status",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "veteran",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "location",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "work-setting",
+            "result": "pass",
+            "evidence": "",
+            "rule": "candidate is open to online and in-person work"
+          },
+          {
+            "field": "graduation",
+            "result": "review",
+            "evidence": "Current student pursuing a degree in Computer Science, Software Engineering, or a related field (rising Junior or Senior).",
+            "rule": "posting limits graduation date or class standing; compare with graduation-date in candidate.md"
+          }
+        ],
+        "decided_by": "agent",
+        "agent_reason": "Graduation 05/2028 in candidate.md makes the candidate a rising senior in summer 2027, which the posting accepts."
+      },
+      "match": {
+        "score": 68,
+        "exact_score": 67.8,
+        "points": 19.68,
+        "skill_count": 29,
+        "normalizer": 3.448,
+        "low_confidence_parse": false,
+        "missing_terms": [
+          "Strong problem-solving skills",
+          "curiosity"
+        ],
+        "eligibility_bullets_skipped": [
+          "Current student pursuing a degree in Computer Science, Software Engineering, or a related field (rising Junior or Senior)."
+        ],
+        "skills": [
+          {
+            "skill": "SQL",
+            "kind": "skill",
+            "section": "required",
+            "source": "Familiarity with SQL and relational databases.",
+            "score": 1.0,
+            "method": "on resume",
+            "resume_evidence": "SQL"
+          },
+          {
+            "skill": "relational databases",
+            "kind": "skill",
+            "section": "required",
+            "source": "Familiarity with SQL and relational databases.",
+            "score": 1.0,
+            "method": "lexical",
+            "resume_evidence": "Databases",
+            "raw": 0.546
+          },
+          {
+            "skill": "Basic understanding of APIs and how services communicate with each other.",
+            "kind": "qualification",
+            "section": "required",
+            "source": "Basic understanding of APIs and how services communicate with each other.",
+            "score": 0.441,
+            "method": "wordllama",
+            "resume_evidence": "Wrote a Node.js and Express API that parses the course catalog nightly and caches prerequisite graphs in Redis",
+            "raw": 0.276
+          },
+          {
+            "skill": "Hands-on experience using AI tools such as Claude, Cursor, Hex, and ChatGPT in coursework or projects, along with the...",
+            "kind": "qualification",
+            "section": "required",
+            "source": "Hands-on experience using AI tools such as Claude, Cursor, Hex, and ChatGPT in coursework or projects, along with the judgment to review, test, and verify what AI produces.",
+            "score": 0.286,
+            "method": "wordllama",
+            "resume_evidence": "Held weekly office hours for 120 students and graded programming assignments in Java and C++",
+            "raw": 0.214
+          },
+          {
+            "skill": "Strong problem-solving skills",
+            "kind": "skill",
+            "section": "required",
+            "source": "Strong problem-solving skills, curiosity, and eagerness to learn.",
+            "score": 0.0,
+            "method": "lexical",
+            "resume_evidence": "123-456-7890 | john.smith@example.com | linkedin.com/in/placeholder",
+            "raw": 0.0
+          },
+          {
+            "skill": "curiosity",
+            "kind": "skill",
+            "section": "required",
+            "source": "Strong problem-solving skills, curiosity, and eagerness to learn.",
+            "score": 0.0,
+            "method": "lexical",
+            "resume_evidence": "123-456-7890 | john.smith@example.com | linkedin.com/in/placeholder",
+            "raw": 0.0
+          },
+          {
+            "skill": "eagerness to learn",
+            "kind": "skill",
+            "section": "required",
+            "source": "Strong problem-solving skills, curiosity, and eagerness to learn.",
+            "score": 0.571,
+            "method": "lexical",
+            "resume_evidence": "scikit-learn",
+            "raw": 0.25
+          },
+          {
+            "skill": "Programming experience in at least one object-oriented language; C# is preferred since our services are built on .NET.",
+            "kind": "qualification",
+            "section": "preferred",
+            "source": "Programming experience in at least one object-oriented language; C# is preferred since our services are built on .NET.",
+            "score": 0.716,
+            "method": "wordllama",
+            "resume_evidence": "Held weekly office hours for 120 students and graded programming assignments in Java and C++",
+            "raw": 0.386
+          },
+          {
+            "skill": "Python",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Exposure to Python, TypeScript, or JavaScript.",
+            "score": 1.0,
+            "method": "on resume",
+            "resume_evidence": "Python"
+          },
+          {
+            "skill": "TypeScript",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Exposure to Python, TypeScript, or JavaScript.",
+            "score": 1.0,
+            "method": "on resume",
+            "resume_evidence": "TypeScript"
+          },
+          {
+            "skill": "JavaScript",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Exposure to Python, TypeScript, or JavaScript.",
+            "score": 1.0,
+            "method": "on resume",
+            "resume_evidence": "JavaScript"
+          },
+          {
+            "skill": "Experience writing automated tests",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Experience writing automated tests (for example, xUnit, NUnit, or pytest).",
+            "score": 0.556,
+            "method": "wordllama",
+            "resume_evidence": "Wrote JUnit tests and contract tests for six REST endpoints, raising service test coverage from 41% to 86%",
+            "raw": 0.395
+          },
+          {
+            "skill": "for example",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Experience writing automated tests (for example, xUnit, NUnit, or pytest).",
+            "score": 0.864,
+            "method": "lexical",
+            "resume_evidence": "john.smith@example.com",
+            "raw": 0.353
+          },
+          {
+            "skill": "xUnit",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Experience writing automated tests (for example, xUnit, NUnit, or pytest).",
+            "score": 1.0,
+            "method": "wordllama",
+            "resume_evidence": "JUnit",
+            "raw": 0.743
+          },
+          {
+            "skill": "NUnit",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Experience writing automated tests (for example, xUnit, NUnit, or pytest).",
+            "score": 1.0,
+            "method": "wordllama",
+            "resume_evidence": "JUnit",
+            "raw": 0.675
+          },
+          {
+            "skill": "pytest",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Experience writing automated tests (for example, xUnit, NUnit, or pytest).",
+            "score": 0.838,
+            "method": "wordllama",
+            "resume_evidence": "SciPy",
+            "raw": 0.493
+          },
+          {
+            "skill": "Git",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Familiarity with Git, cloud platforms (Azure preferred), or containers (Docker, Kubernetes).",
+            "score": 1.0,
+            "method": "on resume",
+            "resume_evidence": "Git"
+          },
+          {
+            "skill": "cloud platforms",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Familiarity with Git, cloud platforms (Azure preferred), or containers (Docker, Kubernetes).",
+            "score": 0.67,
+            "method": "wordllama",
+            "resume_evidence": "AWS",
+            "raw": 0.435
+          },
+          {
+            "skill": "Azure preferred",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Familiarity with Git, cloud platforms (Azure preferred), or containers (Docker, Kubernetes).",
+            "score": 0.401,
+            "method": "wordllama",
+            "resume_evidence": "AWS",
+            "raw": 0.34
+          },
+          {
+            "skill": "containers",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Familiarity with Git, cloud platforms (Azure preferred), or containers (Docker, Kubernetes).",
+            "score": 1.0,
+            "method": "on resume",
+            "resume_evidence": "containers"
+          },
+          {
+            "skill": "Docker",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Familiarity with Git, cloud platforms (Azure preferred), or containers (Docker, Kubernetes).",
+            "score": 1.0,
+            "method": "on resume",
+            "resume_evidence": "Docker"
+          },
+          {
+            "skill": "Kubernetes",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Familiarity with Git, cloud platforms (Azure preferred), or containers (Docker, Kubernetes).",
+            "score": 1.0,
+            "method": "on resume",
+            "resume_evidence": "Kubernetes"
+          },
+          {
+            "skill": "Experience with Claude, Claude Code, Cursor, or Hex, which our team uses day to day, or with other agentic coding and...",
+            "kind": "qualification",
+            "section": "preferred",
+            "source": "Experience with Claude, Claude Code, Cursor, or Hex, which our team uses day to day, or with other agentic coding and AI-assisted analytics tools.",
+            "score": 0.414,
+            "method": "wordllama",
+            "resume_evidence": "Languages: Python, Java, TypeScript, JavaScript, C++, SQL, Kotlin, Go, Swift, Bash, HTML, CSS, MATLAB",
+            "raw": 0.266
+          },
+          {
+            "skill": "Familiarity with prompting, giving AI tools project context, or building small apps on top of an AI model's API.",
+            "kind": "qualification",
+            "section": "preferred",
+            "source": "Familiarity with prompting, giving AI tools project context, or building small apps on top of an AI model's API.",
+            "score": 0.55,
+            "method": "wordllama",
+            "resume_evidence": "Served the search through a Flask API with request logging, rate limits and a small evaluation dashboard for TAs",
+            "raw": 0.32
+          },
+          {
+            "skill": "Interview Process",
+            "kind": "qualification",
+            "section": "preferred",
+            "source": "Interview Process",
+            "score": 0.336,
+            "method": "wordllama",
+            "resume_evidence": "Built a Java microservice that streams shipment status events to 2,400 dispatchers with p99 latency under 80 ms",
+            "raw": 0.234
+          },
+          {
+            "skill": "Our interview process includes multiple stages, starting with an initial screening. Candidates who advance will compl...",
+            "kind": "qualification",
+            "section": "preferred",
+            "source": "Our interview process includes multiple stages, starting with an initial screening. Candidates who advance will complete a",
+            "score": 0.437,
+            "method": "wordllama",
+            "resume_evidence": "Run weekly interview practice for 80 members and organize an annual 24-hour hackathon with 300 participants",
+            "raw": 0.275
+          },
+          {
+            "skill": "technical assessment (TestGorilla)",
+            "kind": "qualification",
+            "section": "preferred",
+            "source": "technical assessment (TestGorilla)",
+            "score": 0.674,
+            "method": "wordllama",
+            "resume_evidence": "Wrote JUnit tests and contract tests for six REST endpoints, raising service test coverage from 41% to 86%",
+            "raw": 0.37
+          },
+          {
+            "skill": "focused on coding and problem-solving. This helps ensure fairness and gives us a clear view of your technical capabil...",
+            "kind": "qualification",
+            "section": "preferred",
+            "source": "focused on coding and problem-solving. This helps ensure fairness and gives us a clear view of your technical capabilities.",
+            "score": 0.337,
+            "method": "wordllama",
+            "resume_evidence": "Deployed the app to AWS using Terraform, a load balancer and two autoscaled containers behind a CDN",
+            "raw": 0.235
+          },
+          {
+            "skill": "Completing the TestGorilla assessment is required. Candidates who do not complete it will not move forward in the pro...",
+            "kind": "qualification",
+            "section": "preferred",
+            "source": "Completing the TestGorilla assessment is required. Candidates who do not complete it will not move forward in the process.",
+            "score": 0.584,
+            "method": "wordllama",
+            "resume_evidence": "Wrote JUnit tests and contract tests for six REST endpoints, raising service test coverage from 41% to 86%",
+            "raw": 0.334
+          }
+        ],
+        "computed_at": "2026-10-30T16:43:19-05:00",
+        "backend": "wordllama + lexical"
+      }
+    },
+    "25e316afd9": {
+      "id": "25e316afd9",
+      "company": "Skydio",
+      "role": "Frontend Software Engineer Intern",
+      "url": "http://localhost:8806/jobs/skydio-frontend-software-engineer-intern",
+      "locations": [
+        "Columbus, OH"
+      ],
+      "location": "Columbus, OH",
+      "posted_date": "2026-10-29",
+      "age_days": 1,
+      "source": "fixture",
+      "category": null,
+      "list_type": null,
+      "list_flags": [],
+      "posting": {
+        "text": "Title: Frontend Software Engineer Intern\nCompany: Skydio\nLocation: Columbus, OH\n\nTitle: Frontend Software Engineer Intern\nCompany: Skydio\nLocation: San Mateo, CA\n\nSkydio is the leading US drone company and the world leader in autonomous flight, the key technology for the future of drones and aerial mobility. The Skydio team combines deep expertise in artificial intelligence, best-in-class hardware and software product development, operational excellence, and customer obsession to empower a broader, more diverse audience of drone users, from utility inspectors https://www.skydio.com/solutions/energy-and-utilities to first responders https://www.skydio.com/solutions/public-safety, soldiers in battlefield scenarios https://www.skydio.com/solutions/national-security/tactical-isr, and beyond https://www.skydio.com/solutions.\n\nAbout the role\n\nSkydio's mission is to make the world safer and more efficient through autonomous drones. Public safety, critical infrastructure, and enterprise customers rely on Remote Flight Deck (RFD), Skydio's browser-based piloting experience, to get eyes on the scene in seconds and coordinate a response. As a frontend intern on the RFD Platform team, you will help build that experience. RFD is the product the customer flies from, so the work starts in the interface and reaches into video, telemetry, and the services behind it when the feature calls for it.\n\nThe RFD Platform team builds the browser platform every remote pilot uses: live video, telemetry, the map, and flight controls. As an intern, you will ship production features with engineers, designers, and product managers, and you will have room to follow a problem past the frontend when that is where it leads.\n\nHOW YOU'LL MAKE AN IMPACT\n\n- Design and implement pilot-facing features that help operators make faster, safer decisions while flying.\n\n- Leverage curiosity, technical skill, and a collaborative mindset to help make the world more productive, creative, and safe with autonomous drones.\n\n- Collaborate across functions (product managers, designers, engineers, and support) to deliver high-quality, impactful features to customers.\n\nPROJECT EXAMPLES\n\n- Build on the multi-cockpit view that allows pilots to open several drone pilots at once.\n\n- Ship a camera control like click-to-focus. Hold F, click a point in the live video, and lock focus and exposure on a moving target\n\n- Add a map layer like the flight-path breadcrumbs where pilots can turn on a live trail of where the drone has flown.\n\n- Render AR bounds around subject tracks from the vehicle, and allow users to interface to instruct the drone to follow a vehicle.\n\nWHAT MAKES YOU A GOOD FIT\n\n- Solid software engineering foundation and a commitment to writing clean, well-architected code.\n\n- Junior, senior, or MS-level student with meaningful project or internship experience developing modern web applications that connect to backend APIs and data systems.\n\n- Experience in modern web development (React, TypeScript, GraphQL, WebGL/Three.js).\n\n- Experience building and maintaining scalable APIs, services, and integrations for handling large datasets.\n\n- Bonus: familiarity with robotics software development concepts.\n\nWhat Makes You a Good Fit:\n\n- Obtaining FAA Part 107 certification within the first 60 days of employment is strongly encouraged for all Skydio employees and required for certain positions.\n\nCompensation: The hourly rate for this position is $47/hr for Undergrad, $53/hr for Graduate students, and $70/hr for PhD students*. Compensation will vary based on factors, including skill level, proficiencies, transferable knowledge, and experience. Interns are eligible to receive the following benefits: Paid vacation time, sick leave, holiday pay and 401K savings plan. This position and all associated benefits are subject to applicable federal, state, and local laws, as well as the Company's policies and eligibility criteria.\n\n*Compensation for certain positions may vary based on the position's location.\n\n#LI-ZD1\n\nAt Skydio we believe that diversity drives innovation. We have created a multidisciplinary environment that embraces the power of diverse perspectives to create elegant solutions for complex problems. We are committed to growing our network of people, programs, and resources to nurture an inclusive culture.\n\nQualified applicants will receive consideration for employment without regard to race, color, religion, sex, sexual orientation, gender identity, national origin, disability, protected veteran status, or other characteristics protected by federal, state or local anti-discrimination laws.\n\nFor positions located in the United States of America, Skydio, Inc. uses E-Verify to confirm employment eligibility. To learn more about E-Verify, including your rights and responsibilities, please visit https://www.e-verify.gov/",
+        "chars": 4850,
+        "fetched_by": "agent",
+        "fetched_at": "2026-10-30"
+      },
+      "status": "shown",
+      "status_history": [
+        [
+          "2026-10-30T16:42:09-05:00",
+          "listed",
+          "from fixture"
+        ],
+        [
+          "2026-10-30T16:42:09-05:00",
+          "fetched",
+          "rank 2; posting text came with the listing"
+        ],
+        [
+          "2026-10-30T16:43:02-05:00",
+          "eligible",
+          ""
+        ],
+        [
+          "2026-10-30T16:43:19-05:00",
+          "scored",
+          "score 45"
+        ],
+        [
+          "2026-10-30T16:43:20-05:00",
+          "shown",
+          "table row 2"
+        ]
+      ],
+      "rank_score": 2.967,
+      "rank": 2,
+      "eligibility": {
+        "verdict": "eligible",
+        "checks": [
+          {
+            "field": "age",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "job-type",
+            "result": "pass",
+            "evidence": "Frontend Software Engineer Intern",
+            "rule": "posting is internship"
+          },
+          {
+            "field": "education",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "industry",
+            "result": "pass",
+            "evidence": "Frontend Software Engineer Intern Skydio ",
+            "rule": "mentions software, data, fintech, robotics, finance"
+          },
+          {
+            "field": "gender",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "race",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "citizen",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "US visa status",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "veteran",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "location",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "work-setting",
+            "result": "pass",
+            "evidence": "",
+            "rule": "candidate is open to online and in-person work"
+          },
+          {
+            "field": "graduation",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          }
+        ],
+        "decided_by": "script"
+      },
+      "match": {
+        "score": 45,
+        "exact_score": 45.5,
+        "points": 15.01,
+        "skill_count": 33,
+        "normalizer": 3.03,
+        "low_confidence_parse": true,
+        "missing_terms": [
+          "Collaborate across functions",
+          "product managers",
+          "impactful features to customers",
+          "Paid vacation time",
+          "sick leave",
+          "holiday pay",
+          "401K savings plan"
+        ],
+        "eligibility_bullets_skipped": [],
+        "skills": [
+          {
+            "skill": "Skydio is the leading US drone company and the world leader in autonomous flight, the key technology for the future o...",
+            "kind": "qualification",
+            "section": "required",
+            "source": "Skydio is the leading US drone company and the world leader in autonomous flight, the key technology for the future of drones and aerial mobility.",
+            "score": 0.178,
+            "method": "wordllama",
+            "resume_evidence": "Midwest State University Systems Lab Columbus, OH",
+            "raw": 0.171
+          },
+          {
+            "skill": "The Skydio team combines deep expertise in artificial intelligence, best-in-class hardware and software product devel...",
+            "kind": "qualification",
+            "section": "required",
+            "source": "The Skydio team combines deep expertise in artificial intelligence, best-in-class hardware and software product development, operational excellence, and customer obsession to empower a broader, more diverse audience of drone users, from utility inspectors https://www.skydio.com/solutions/energy-and-utilities to first responders https://www.skydio.com/solutions/public-safety, soldiers in battlefield scenarios https://www.skydio.com/solutions/national-security/tactical-isr, and beyond https://www.skydio.com/solutions.",
+            "score": 0.43,
+            "method": "wordllama",
+            "resume_evidence": "Probability, Mathematical Statistics, Numerical Methods, Software Engineering, Computer Architecture",
+            "raw": 0.272
+          },
+          {
+            "skill": "Design and implement pilot-facing features that help operators make faster, safer decisions while flying.",
+            "kind": "qualification",
+            "section": "required",
+            "source": "Design and implement pilot-facing features that help operators make faster, safer decisions while flying.",
+            "score": 0.445,
+            "method": "wordllama",
+            "resume_evidence": "Limit Order Book Simulator | C++, Python Sep. 2025 - Dec. 2025",
+            "raw": 0.278
+          },
+          {
+            "skill": "Leverage curiosity, technical skill, and a collaborative mindset to help make the world more productive, creative, an...",
+            "kind": "qualification",
+            "section": "required",
+            "source": "Leverage curiosity, technical skill, and a collaborative mindset to help make the world more productive, creative, and safe with autonomous drones.",
+            "score": 0.274,
+            "method": "wordllama",
+            "resume_evidence": "Probability, Mathematical Statistics, Numerical Methods, Software Engineering, Computer Architecture",
+            "raw": 0.209
+          },
+          {
+            "skill": "Collaborate across functions",
+            "kind": "skill",
+            "section": "required",
+            "source": "Collaborate across functions (product managers, designers, engineers, and support) to deliver high-quality, impactful features to customers.",
+            "score": 0.0,
+            "method": "lexical",
+            "resume_evidence": "123-456-7890 | john.smith@example.com | linkedin.com/in/placeholder",
+            "raw": 0.0
+          },
+          {
+            "skill": "product managers",
+            "kind": "skill",
+            "section": "required",
+            "source": "Collaborate across functions (product managers, designers, engineers, and support) to deliver high-quality, impactful features to customers.",
+            "score": 0.0,
+            "method": "lexical",
+            "resume_evidence": "123-456-7890 | john.smith@example.com | linkedin.com/in/placeholder",
+            "raw": 0.0
+          },
+          {
+            "skill": "designers",
+            "kind": "skill",
+            "section": "required",
+            "source": "Collaborate across functions (product managers, designers, engineers, and support) to deliver high-quality, impactful features to customers.",
+            "score": 0.408,
+            "method": "wordllama",
+            "resume_evidence": "Looker",
+            "raw": 0.343
+          },
+          {
+            "skill": "engineers",
+            "kind": "skill",
+            "section": "required",
+            "source": "Collaborate across functions (product managers, designers, engineers, and support) to deliver high-quality, impactful features to customers.",
+            "score": 1.0,
+            "method": "on resume",
+            "resume_evidence": "engineers"
+          },
+          {
+            "skill": "support",
+            "kind": "skill",
+            "section": "required",
+            "source": "Collaborate across functions (product managers, designers, engineers, and support) to deliver high-quality, impactful features to customers.",
+            "score": 1.0,
+            "method": "on resume",
+            "resume_evidence": "support"
+          },
+          {
+            "skill": "to deliver high-quality",
+            "kind": "skill",
+            "section": "required",
+            "source": "Collaborate across functions (product managers, designers, engineers, and support) to deliver high-quality, impactful features to customers.",
+            "score": 0.306,
+            "method": "wordllama",
+            "resume_evidence": "PostgreSQL",
+            "raw": 0.307
+          },
+          {
+            "skill": "impactful features to customers",
+            "kind": "skill",
+            "section": "required",
+            "source": "Collaborate across functions (product managers, designers, engineers, and support) to deliver high-quality, impactful features to customers.",
+            "score": 0.073,
+            "method": "lexical",
+            "resume_evidence": "Cleaned 80,000 county sales records and built features for location, size and age with pandas",
+            "raw": 0.075
+          },
+          {
+            "skill": "Build on the multi-cockpit view that allows pilots to open several drone pilots at once.",
+            "kind": "qualification",
+            "section": "required",
+            "source": "Build on the multi-cockpit view that allows pilots to open several drone pilots at once.",
+            "score": 0.251,
+            "method": "wordllama",
+            "resume_evidence": "Built Grafana dashboards and alerts that warn the grounds crew about frost across the campus gardens",
+            "raw": 0.2
+          },
+          {
+            "skill": "Ship a camera control like click-to-focus. Hold F, click a point in the live video, and lock focus and exposure on a ...",
+            "kind": "qualification",
+            "section": "required",
+            "source": "Ship a camera control like click-to-focus. Hold F, click a point in the live video, and lock focus and exposure on a moving target",
+            "score": 0.196,
+            "method": "wordllama",
+            "resume_evidence": "Simulated a market making strategy and measured its inventory risk and spread capture in Python",
+            "raw": 0.179
+          },
+          {
+            "skill": "Add a map layer like the flight-path breadcrumbs where pilots can turn on a live trail of where the drone has flown.",
+            "kind": "qualification",
+            "section": "required",
+            "source": "Add a map layer like the flight-path breadcrumbs where pilots can turn on a live trail of where the drone has flown.",
+            "score": 0.341,
+            "method": "wordllama",
+            "resume_evidence": "Built Grafana dashboards and alerts that warn the grounds crew about frost across the campus gardens",
+            "raw": 0.236
+          },
+          {
+            "skill": "Render AR bounds around subject tracks from the vehicle, and allow users to interface to instruct the drone to follow...",
+            "kind": "qualification",
+            "section": "required",
+            "source": "Render AR bounds around subject tracks from the vehicle, and allow users to interface to instruct the drone to follow a vehicle.",
+            "score": 0.484,
+            "method": "wordllama",
+            "resume_evidence": "Budget Tracker | Swift, SwiftUI, Core Data Jun. 2024 - Aug. 2024",
+            "raw": 0.293
+          },
+          {
+            "skill": "Solid software engineering foundation and a commitment to writing clean, well-architected code.",
+            "kind": "qualification",
+            "section": "required",
+            "source": "Solid software engineering foundation and a commitment to writing clean, well-architected code.",
+            "score": 0.836,
+            "method": "wordllama",
+            "resume_evidence": "Probability, Mathematical Statistics, Numerical Methods, Software Engineering, Computer Architecture",
+            "raw": 0.434
+          },
+          {
+            "skill": "Junior, senior, or MS-level student with meaningful project or internship experience developing modern web applicatio...",
+            "kind": "qualification",
+            "section": "required",
+            "source": "Junior, senior, or MS-level student with meaningful project or internship experience developing modern web applications that connect to backend APIs and data systems.",
+            "score": 0.631,
+            "method": "wordllama",
+            "resume_evidence": "Built a web app that checks degree requirements and suggests four-year course schedules for 3,000 CS students",
+            "raw": 0.352
+          },
+          {
+            "skill": "modern web development",
+            "kind": "skill",
+            "section": "required",
+            "source": "Experience in modern web development (React, TypeScript, GraphQL, WebGL/Three.js).",
+            "score": 0.417,
+            "method": "wordllama",
+            "resume_evidence": "HTML",
+            "raw": 0.346
+          },
+          {
+            "skill": "React",
+            "kind": "skill",
+            "section": "required",
+            "source": "Experience in modern web development (React, TypeScript, GraphQL, WebGL/Three.js).",
+            "score": 1.0,
+            "method": "on resume",
+            "resume_evidence": "React"
+          },
+          {
+            "skill": "TypeScript",
+            "kind": "skill",
+            "section": "required",
+            "source": "Experience in modern web development (React, TypeScript, GraphQL, WebGL/Three.js).",
+            "score": 1.0,
+            "method": "on resume",
+            "resume_evidence": "TypeScript"
+          },
+          {
+            "skill": "GraphQL",
+            "kind": "skill",
+            "section": "required",
+            "source": "Experience in modern web development (React, TypeScript, GraphQL, WebGL/Three.js).",
+            "score": 1.0,
+            "method": "on resume",
+            "resume_evidence": "GraphQL"
+          },
+          {
+            "skill": "WebGL",
+            "kind": "skill",
+            "section": "required",
+            "source": "Experience in modern web development (React, TypeScript, GraphQL, WebGL/Three.js).",
+            "score": 0.439,
+            "method": "wordllama",
+            "resume_evidence": "HTML",
+            "raw": 0.354
+          },
+          {
+            "skill": "Three.js",
+            "kind": "skill",
+            "section": "required",
+            "source": "Experience in modern web development (React, TypeScript, GraphQL, WebGL/Three.js).",
+            "score": 0.978,
+            "method": "wordllama",
+            "resume_evidence": "Node.js",
+            "raw": 0.542
+          },
+          {
+            "skill": "Experience building and maintaining scalable APIs, services, and integrations for handling large datasets.",
+            "kind": "qualification",
+            "section": "required",
+            "source": "Experience building and maintaining scalable APIs, services, and integrations for handling large datasets.",
+            "score": 0.737,
+            "method": "wordllama",
+            "resume_evidence": "Served the search through a Flask API with request logging, rate limits and a small evaluation dashboard for TAs",
+            "raw": 0.395
+          },
+          {
+            "skill": "Obtaining FAA Part 107 certification within the first 60 days of employment is strongly encouraged for all Skydio emp...",
+            "kind": "qualification",
+            "section": "required",
+            "source": "Obtaining FAA Part 107 certification within the first 60 days of employment is strongly encouraged for all Skydio employees and required for certain positions.",
+            "score": 0.477,
+            "method": "wordllama",
+            "resume_evidence": "Held weekly office hours for 120 students and graded programming assignments in Java and C++",
+            "raw": 0.291
+          },
+          {
+            "skill": "Compensation: The hourly rate for this position is $47/hr for Undergrad, $53/hr for Graduate students, and $70/hr for...",
+            "kind": "qualification",
+            "section": "required",
+            "source": "Compensation: The hourly rate for this position is $47/hr for Undergrad, $53/hr for Graduate students, and $70/hr for PhD students*.",
+            "score": 0.483,
+            "method": "wordllama",
+            "resume_evidence": "Run weekly interview practice for 80 members and organize an annual 24-hour hackathon with 300 participants",
+            "raw": 0.293
+          },
+          {
+            "skill": "Compensation will vary based on factors, including skill level, proficiencies, transferable knowledge, and experience.",
+            "kind": "qualification",
+            "section": "required",
+            "source": "Compensation will vary based on factors, including skill level, proficiencies, transferable knowledge, and experience.",
+            "score": 0.38,
+            "method": "wordllama",
+            "resume_evidence": "Built a web app that checks degree requirements and suggests four-year course schedules for 3,000 CS students",
+            "raw": 0.252
+          },
+          {
+            "skill": "Paid vacation time",
+            "kind": "skill",
+            "section": "required",
+            "source": "Interns are eligible to receive the following benefits: Paid vacation time, sick leave, holiday pay and 401K savings plan.",
+            "score": 0.273,
+            "method": "lexical",
+            "resume_evidence": "Time Series Analysis",
+            "raw": 0.146
+          },
+          {
+            "skill": "sick leave",
+            "kind": "skill",
+            "section": "required",
+            "source": "Interns are eligible to receive the following benefits: Paid vacation time, sick leave, holiday pay and 401K savings plan.",
+            "score": 0.0,
+            "method": "lexical",
+            "resume_evidence": "123-456-7890 | john.smith@example.com | linkedin.com/in/placeholder",
+            "raw": 0.0
+          },
+          {
+            "skill": "holiday pay",
+            "kind": "skill",
+            "section": "required",
+            "source": "Interns are eligible to receive the following benefits: Paid vacation time, sick leave, holiday pay and 401K savings plan.",
+            "score": 0.0,
+            "method": "lexical",
+            "resume_evidence": "123-456-7890 | john.smith@example.com | linkedin.com/in/placeholder",
+            "raw": 0.0
+          },
+          {
+            "skill": "401K savings plan",
+            "kind": "skill",
+            "section": "required",
+            "source": "Interns are eligible to receive the following benefits: Paid vacation time, sick leave, holiday pay and 401K savings plan.",
+            "score": 0.216,
+            "method": "wordllama",
+            "resume_evidence": "400 dispatchers",
+            "raw": 0.276
+          },
+          {
+            "skill": "This position and all associated benefits are subject to applicable federal, state, and local laws, as well as the Co...",
+            "kind": "qualification",
+            "section": "required",
+            "source": "This position and all associated benefits are subject to applicable federal, state, and local laws, as well as the Company's policies and eligibility criteria.",
+            "score": 0.266,
+            "method": "wordllama",
+            "resume_evidence": "Midwest State University Finance Lab Columbus, OH",
+            "raw": 0.206
+          },
+          {
+            "skill": "Bonus: familiarity with robotics software development concepts.",
+            "kind": "qualification",
+            "section": "preferred",
+            "source": "Bonus: familiarity with robotics software development concepts.",
+            "score": 0.495,
+            "method": "wordllama",
+            "resume_evidence": "Probability, Mathematical Statistics, Numerical Methods, Software Engineering, Computer Architecture",
+            "raw": 0.298
+          }
+        ],
+        "computed_at": "2026-10-30T16:43:19-05:00",
+        "backend": "wordllama + lexical"
+      }
+    },
+    "ceb456014d": {
+      "id": "ceb456014d",
+      "company": "Graphcore",
+      "role": "Software Engineer Intern - Drivers and Utilities",
+      "url": "http://localhost:8806/jobs/graphcore-software-engineer-intern-drivers-and-utilities",
+      "locations": [
+        "Columbus, OH"
+      ],
+      "location": "Columbus, OH",
+      "posted_date": "2026-10-29",
+      "age_days": 1,
+      "source": "fixture",
+      "category": null,
+      "list_type": null,
+      "list_flags": [],
+      "posting": {
+        "text": "Title: Software Engineer Intern - Drivers and Utilities\nCompany: Graphcore\nLocation: Columbus, OH\n\nTitle: Software Engineer Intern - Drivers and Utilities\nCompany: Graphcore\nLocation: Bristol, UK\n\nLocation:\nBristol, UK\n\nDuration:\n12 weeks\n\nSalary:\n£2500 per month\n\nStart date:\nJune 2027\n\nApplication deadline: Midnight 29th November\n\nWe encourage you to apply early, as we may close applications before the advertised deadline.\n\nThe Internship Programme at Graphcore\n\nExplore a career at Graphcore through a 12-week summer internship, gaining hands-on experience on real projects. You'll bring fresh ideas, put your learning into practice and help shape what we're creating. Along the way, you'll tackle challenging problems with a team who welcome your questions and support you as you build your skills and confidence.\n\nWhat you'll work on\n\nPut your low-level programming skills to work on the drivers that connect Graphcore's AI hardware with machine learning software.\n\nAs a Software Engineering Intern in Drivers and Utilities, you'll explore kernel and user-space development alongside engineers working across the hardware and software stack. Your contributions will help the wider software team use Graphcore hardware efficiently and support the systems our customers depend on.\n\nYour tasks could include writing code, adding unit tests and manually testing your own and teammates' changes. You'll also help maintain continuous integration (CI) and fix issues, contributing to the work that keeps software development moving.\n\nThe team and culture\n\nThe Drivers and Utilities team sits within System Software, alongside Firmware and System QA. You'll work with engineers who collaborate directly with Poplar SDK developers, silicon engineers and hardware engineers.\n\nTechnical design discussions, code reviews and Scrum sessions will help you understand how the team develops and coordinates its work. You can ask for help as you learn the codebase, discuss different approaches and use feedback to improve your changes.\n\nDecisions are shaped by design discussions, code reviews and test results. As an intern, you'll be encouraged to ask questions, share ideas and flag problems early, with support from experienced engineers as you learn.\n\nHow you'll learn and grow\n\nOver the 12 weeks, you'll build practical experience in low-level software development, testing and continuous integration through the work your tasks focus on.\n\nFollowing changes from an initial idea through implementation and testing will help you understand what makes driver software reliable. You'll learn how to check your work, investigate issues and contribute to a shared codebase, gaining a clearer view of a career close to the hardware.\n\nYour internship is a chance to explore a future at Graphcore. Depending on your performance and the roles available, there may be an opportunity to join one of our graduate programmes once you've graduated.\n\nWhat we're looking for\n\n- Currently studying for a bachelor's or master's degree in Computer Science, Maths, Machine Learning, Data Science or a related field\n\n- Low-level software experience, such as embedded code or device drivers, and introductory programming experience in C, C++ or Python. Personal or university projects count\n\n- Basic electronics knowledge, including the ability to read and understand schematics and datasheets\n\n- Awareness of continuous integration systems such as Jenkins, plus experience using Git to manage source code, raise and review pull requests, and merge branches\n\nPrevious industry experience is not required. Tell us what you built or investigated through coursework, personal or team projects or other relevant experience, how you approached it and what you learned.\n\nBenefits\n\n- Flexible working: Find a balance between your internship and life outside work\n\n- 5 days of annual leave: Take time to rest and recharge during your 12-week internship\n\n- Life in the office: Get to know your colleagues in spaces designed for collaboration, with free food, a great selection of ice cream and an on-site barista\n\n- Learning and development: Build your skills and explore your interests with access to O'Reilly, our online learning platform\n\nWe welcome people from all backgrounds and experiences and are committed to building an inclusive environment where everyone can do their best work.\n\nWe're an equal opportunity employer and recognise that everyone brings different strengths and perspectives. If you need any adjustments during the interview process, just let us know - we're happy to support you.\n\nSponsorship\n\nApplicants must already have the right to work in the UK for the full duration of the programme, without requiring visa sponsorship. We are unable to sponsor work visas for our Early Careers opportunities.\n\nIntroduction to Graphcore\n\nAt Graphcore, we're building next generation AI compute: From semiconductors and software to systems at datacenter scale. We are proud to be owned by SoftBank Group and work with other companies in the SoftBank family to deliver AI compute to customers working at the AI frontier.\n\nAn internship at Graphcore gives you the chance to explore where your interests and skills could take you. You'll work alongside people with different backgrounds and expertise, from AI researchers to chip designers and software engineers. Together, you'll share ideas and solve challenging problems, building experience and confidence to help you decide what comes next.\n\nHow to apply and what to expect\n\nTo apply, answer the application questions below and upload your CV and cover letter. We'll let you know the outcome of your application by early December at the latest. If successful, you'll be invited to complete a technical assessment. Candidates who reach the final stage will then be invited to attend in-person assessments in early spring.\n\nCurious about where your skills could take you?\nApply for a summer internship at Graphcore and help us build what comes next.",
+        "chars": 5981,
+        "fetched_by": "agent",
+        "fetched_at": "2026-10-30"
+      },
+      "status": "ineligible",
+      "status_history": [
+        [
+          "2026-10-30T16:42:09-05:00",
+          "listed",
+          "from fixture"
+        ],
+        [
+          "2026-10-30T16:42:09-05:00",
+          "fetched",
+          "rank 3; posting text came with the listing"
+        ],
+        [
+          "2026-10-30T16:43:02-05:00",
+          "eligible",
+          ""
+        ],
+        [
+          "2026-10-30T16:43:16-05:00",
+          "ineligible",
+          "agent: Posting says applicants must already have the right to work in the UK without visa sponsorship; candidate.md lists only United States citizenship."
+        ]
+      ],
+      "rank_score": 2.967,
+      "rank": 3,
+      "eligibility": {
+        "verdict": "ineligible",
+        "checks": [
+          {
+            "field": "age",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "job-type",
+            "result": "pass",
+            "evidence": "Software Engineer Intern - Drivers and Utilities",
+            "rule": "posting is internship"
+          },
+          {
+            "field": "education",
+            "result": "pass",
+            "evidence": "Currently studying for a bachelor's or master's degree in Computer Science, Maths, Machine Learning, Data Science or a related field",
+            "rule": "posting requires bachelors level"
+          },
+          {
+            "field": "industry",
+            "result": "pass",
+            "evidence": "Software Engineer Intern - Drivers and Utilities Graphcore ",
+            "rule": "mentions software, data, fintech, robotics, finance"
+          },
+          {
+            "field": "gender",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "race",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "citizen",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "US visa status",
+            "result": "pass",
+            "evidence": "Applicants must already have the right to work in the UK for the full duration of the programme, without requiring visa sponsorship.",
+            "rule": "no sponsorship needed"
+          },
+          {
+            "field": "veteran",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "location",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "work-setting",
+            "result": "pass",
+            "evidence": "",
+            "rule": "candidate is open to online and in-person work"
+          },
+          {
+            "field": "graduation",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          }
+        ],
+        "decided_by": "agent",
+        "agent_reason": "Posting says applicants must already have the right to work in the UK without visa sponsorship; candidate.md lists only United States citizenship."
+      }
+    }
+  },
+  "table": {
+    "rows": [
+      {
+        "id": "b226586d00",
+        "company": "Hive Financial Systems",
+        "role": "Software Engineer Intern",
+        "location": "Columbus, OH",
+        "age": "1d",
+        "url": "http://localhost:8806/jobs/hive-financial-systems-software-engineer-intern-second-team",
+        "score": 68,
+        "carryover_from": null
+      },
+      {
+        "id": "25e316afd9",
+        "company": "Skydio",
+        "role": "Frontend Software Engineer Intern",
+        "location": "Columbus, OH",
+        "age": "1d",
+        "url": "http://localhost:8806/jobs/skydio-frontend-software-engineer-intern",
+        "score": 45,
+        "carryover_from": null
+      }
+    ],
+    "count": 2,
+    "cap": 20,
+    "markdown": "| Company | Role | Location | Age | Application Link |\n|---|---|---|---|---|\n| Hive Financial Systems | Software Engineer Intern | Columbus, OH | 1d | [Apply](http://localhost:8806/jobs/hive-financial-systems-software-engineer-intern-second-team) |\n| Skydio | Frontend Software Engineer Intern | Columbus, OH | 1d | [Apply](http://localhost:8806/jobs/skydio-frontend-software-engineer-intern) |",
+    "headline": "Only 2 eligible new jobs today, so the table has fewer than 20 rows."
+  },
+  "summary": {
+    "listings_found": 5,
+    "seen_in_earlier_runs": 0,
+    "filtered_before_reading": 0,
+    "beyond_daily_cap": 0,
+    "postings_read": 4,
+    "ineligible": 1,
+    "unreadable": 0,
+    "unresolved_reviews": 0,
+    "eligible_scored": 2,
+    "carried_over": 0,
+    "shown": 2
+  }
+}

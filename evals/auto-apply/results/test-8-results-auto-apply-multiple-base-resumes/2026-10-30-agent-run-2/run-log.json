@@ -1,0 +1,1880 @@
+{
+  "skill": "find-jobs",
+  "run_date": "2026-10-30",
+  "log_file": "find-jobs-run-10-30-2026.json",
+  "created_at": "2026-10-30T17:05:31-05:00",
+  "updated_at": "2026-10-30T17:06:36-05:00",
+  "inputs": {
+    "candidate": {
+      "status": "ok",
+      "values": {
+        "age": 20,
+        "job-type": "internship",
+        "education": "bachelors",
+        "industry": "software, data, fintech, robotics, finance",
+        "gender": "male",
+        "race": "White",
+        "citizen": [
+          "United States"
+        ],
+        "US visa status": "US citizen",
+        "veteran": "no",
+        "location": [
+          {
+            "city": "Columbus",
+            "state": "OH",
+            "country": "USA"
+          }
+        ],
+        "work-setting": "both",
+        "job-lists": []
+      }
+    },
+    "resume": {
+      "path": "master/master-resume.pdf",
+      "status": "ok",
+      "chars": 7393,
+      "method": "pdfplumber"
+    },
+    "system_instructions": {
+      "status": "filled",
+      "sections": {
+        "Custom Instructions": "Use data-science-intern for roles with data in the title. Use swe-intern for software engineering roles."
+      },
+      "unknown_sections": []
+    }
+  },
+  "settings": {
+    "max_age_days": 30,
+    "max_postings": 40,
+    "target_roles": [],
+    "target_companies": []
+  },
+  "sources": [],
+  "steps": [
+    {
+      "time": "2026-10-30T17:05:31-05:00",
+      "step": "validate_inputs",
+      "ready": true,
+      "candidate_status": "ok",
+      "candidate_errors": [],
+      "candidate_warnings": [],
+      "unfilled_fields": [],
+      "resume_status": "ok",
+      "system_instructions_status": "filled"
+    },
+    {
+      "time": "2026-10-30T17:05:32-05:00",
+      "step": "scrape_listings",
+      "sources": [],
+      "note": "job-lists is blank; the agent must run a web search and use `add`."
+    },
+    {
+      "time": "2026-10-30T17:05:38-05:00",
+      "step": "agent_note",
+      "kind": "setting",
+      "text": "User said not to search the web; postings come from found.json. Custom Instructions only set base-resume rules: no target roles, no filters, default max-age 30 and max-postings 40."
+    },
+    {
+      "time": "2026-10-30T17:05:39-05:00",
+      "step": "add_listings",
+      "file": "C:/tmp/auto-apply-evals/test-8-run-2/found.json",
+      "added": 4,
+      "skipped": []
+    },
+    {
+      "time": "2026-10-30T17:05:39-05:00",
+      "step": "queue",
+      "settings": {
+        "max_age_days": 30,
+        "max_postings": 40,
+        "target_roles": [],
+        "target_companies": []
+      },
+      "counts": {
+        "seen_before": 0,
+        "carryover": 0,
+        "filtered_out": 0,
+        "ineligible": 0
+      },
+      "ranked": 4,
+      "queued": 4,
+      "not_queued": 0
+    },
+    {
+      "time": "2026-10-30T17:05:44-05:00",
+      "step": "fetch_postings",
+      "fetched_by_script": 0,
+      "closed": 0,
+      "needs_agent": [],
+      "work_dir": "working/find-jobs/2026-10-30/postings"
+    },
+    {
+      "time": "2026-10-30T17:05:44-05:00",
+      "step": "check_eligibility",
+      "eligible": 2,
+      "ineligible": 0,
+      "needs_review": 2,
+      "candidate_graduation": [
+        2028,
+        5
+      ],
+      "needs_review_ids": [
+        "c3b3e26e82",
+        "b4c52d7789"
+      ]
+    },
+    {
+      "time": "2026-10-30T17:05:55-05:00",
+      "step": "agent_eligibility_decisions",
+      "decisions": [
+        {
+          "job": "c3b3e26e82",
+          "verdict": "eligible",
+          "reason": "Graduation-date 05/2028 makes the candidate a rising senior in Summer 2027, which fits the posting's rising Junior or Senior limit."
+        },
+        {
+          "job": "b4c52d7789",
+          "verdict": "eligible",
+          "reason": "Graduation-date 05/2028 falls before the posting's expected graduation limit of Summer 2028."
+        }
+      ],
+      "unknown": []
+    },
+    {
+      "time": "2026-10-30T17:05:56-05:00",
+      "step": "score_match",
+      "backend": "wordllama + lexical",
+      "backend_note": "",
+      "resume_extraction": "pdfplumber",
+      "resume_skills": [
+        "123-456-7890",
+        "john.smith@example.com",
+        "linkedin.com/in/placeholder",
+        "Midwest State University Columbus",
+        "OH",
+        "Minor in Mathematics",
+        "Lakeshore Freight Technologies Chicago",
+        "IL",
+        "400 dispatchers",
+        "Brightside Health Partners Remote",
+        "modeling costs and slippage",
+        "matching Black-Scholes within 0.2%",
+        "Teaching Assistant",
+        "Course Planner",
+        "TypeScript",
+        "React",
+        "Node.js",
+        "000 CS students",
+        "Study Notes Search",
+        "Python",
+        "Flask",
+        "embedded them",
+        "Campus Ride Share",
+        "Kotlin",
+        "Housing Price Model",
+        "pandas",
+        "Cleaned 80",
+        "Compared linear",
+        "reaching 0.91 R-squared",
+        "Campus Survey Dashboard",
+        "R",
+        "Shiny",
+        "Analyzed 4",
+        "Limit Order Book Simulator",
+        "C++",
+        "Budget Tracker",
+        "Swift",
+        "SwiftUI",
+        "Weather Station Network",
+        "Go",
+        "Grafana",
+        "Lead workshops on Git",
+        "Data Structures",
+        "Algorithms",
+        "Operating Systems",
+        "Computer Networks",
+        "Databases",
+        "Machine Learning",
+        "Linear Algebra",
+        "Probability",
+        "Mathematical Statistics",
+        "Numerical Methods",
+        "Software Engineering",
+        "Computer Architecture",
+        "Dean's List (six semesters)",
+        "Ohio Collegiate Programming Contest",
+        "Java",
+        "JavaScript",
+        "SQL",
+        "Bash",
+        "HTML",
+        "CSS",
+        "MATLAB",
+        "Express",
+        "Spring Boot",
+        "Vue",
+        "Angular",
+        "JUnit",
+        "Jest",
+        "FAISS",
+        "GraphQL",
+        "Tailwind CSS",
+        "Git",
+        "Docker",
+        "Kubernetes",
+        "Jenkins",
+        "AWS",
+        "Terraform",
+        "PostgreSQL",
+        "Redis",
+        "MongoDB",
+        "Datadog",
+        "Firebase",
+        "Heroku",
+        "NumPy",
+        "scikit-learn",
+        "XGBoost",
+        "TensorFlow",
+        "Matplotlib",
+        "Seaborn",
+        "ggplot2",
+        "statsmodels",
+        "SciPy",
+        "Snowflake",
+        "Tableau",
+        "Power BI",
+        "Excel",
+        "Airflow",
+        "dbt",
+        "Spark",
+        "Looker",
+        "Jupyter",
+        "BigQuery",
+        "Time Series Analysis",
+        "Monte Carlo Simulation",
+        "Stochastic Calculus",
+        "Portfolio Optimization",
+        "Backtesting"
+      ],
+      "scores": {
+        "1b90b379f0": 93,
+        "c3b3e26e82": 68,
+        "05893d9c08": 56,
+        "b4c52d7789": 45
+      }
+    },
+    {
+      "time": "2026-10-30T17:05:57-05:00",
+      "step": "build_table",
+      "listings_found": 4,
+      "seen_in_earlier_runs": 0,
+      "filtered_before_reading": 0,
+      "beyond_daily_cap": 0,
+      "postings_read": 4,
+      "ineligible": 0,
+      "unreadable": 0,
+      "unresolved_reviews": 0,
+      "eligible_scored": 4,
+      "carried_over": 0,
+      "shown": 4
+    },
+    {
+      "time": "2026-10-30T17:06:35-05:00",
+      "step": "agent_note",
+      "kind": "source",
+      "text": "1b90b379f0: listing and table say Columbus, OH; posting text says Pittsburgh, PA (Hybrid)"
+    },
+    {
+      "time": "2026-10-30T17:06:35-05:00",
+      "step": "agent_note",
+      "kind": "source",
+      "text": "c3b3e26e82: listing and table say Columbus, OH; posting text says Atlanta, GA (Buckhead)"
+    },
+    {
+      "time": "2026-10-30T17:06:35-05:00",
+      "step": "agent_note",
+      "kind": "source",
+      "text": "05893d9c08: listing and table say Columbus, OH; posting text says NYC"
+    },
+    {
+      "time": "2026-10-30T17:06:36-05:00",
+      "step": "agent_note",
+      "kind": "source",
+      "text": "b4c52d7789: listing and table say Columbus, OH; posting text says Chicago, IL"
+    }
+  ],
+  "agent_notes": [
+    {
+      "time": "2026-10-30T17:05:38-05:00",
+      "kind": "setting",
+      "text": "User said not to search the web; postings come from found.json. Custom Instructions only set base-resume rules: no target roles, no filters, default max-age 30 and max-postings 40."
+    },
+    {
+      "time": "2026-10-30T17:06:35-05:00",
+      "kind": "source",
+      "text": "1b90b379f0: listing and table say Columbus, OH; posting text says Pittsburgh, PA (Hybrid)"
+    },
+    {
+      "time": "2026-10-30T17:06:35-05:00",
+      "kind": "source",
+      "text": "c3b3e26e82: listing and table say Columbus, OH; posting text says Atlanta, GA (Buckhead)"
+    },
+    {
+      "time": "2026-10-30T17:06:35-05:00",
+      "kind": "source",
+      "text": "05893d9c08: listing and table say Columbus, OH; posting text says NYC"
+    },
+    {
+      "time": "2026-10-30T17:06:36-05:00",
+      "kind": "source",
+      "text": "b4c52d7789: listing and table say Columbus, OH; posting text says Chicago, IL"
+    }
+  ],
+  "jobs": {
+    "1b90b379f0": {
+      "id": "1b90b379f0",
+      "company": "Highmark Health",
+      "role": "Data Analyst Intern",
+      "url": "http://localhost:8828/jobs/highmark-health-data-analyst-intern",
+      "locations": [
+        "Columbus, OH"
+      ],
+      "location": "Columbus, OH",
+      "posted_date": "2026-10-29",
+      "age_days": 1,
+      "source": "fixture",
+      "category": null,
+      "list_type": null,
+      "list_flags": [],
+      "posting": {
+        "text": "Title: Data Analyst Intern\nCompany: Highmark Health\nLocation: Columbus, OH\n\nTitle: Data Analyst Intern\nCompany: Highmark Health\nLocation: Pittsburgh, PA\n\nSummer 2027 Data Analyst enGen Undergraduate Intern\nCompany: enGen (Highmark Health)\nLocation: Pittsburgh PA, 15222, PAP, Penn Avenue Place\nWork arrangement: Hybrid\nTime type: Part time\nPosted Yesterday\n\nApplicants must be authorized to work in the U.S. independently. At this time, we do not offer visa sponsorship for this role.\n\nThe Summer 2027 Data Analyst enGen Undergraduate Internship provides students with an opportunity to gain practical, hands-on experience supporting enterprise data platforms, data operations, analytics, and AI-driven initiatives within enGen. This internship is designed to develop the next generation of data and technology professionals through direct exposure to modern DataOps practices, data engineering concepts, analytics platforms, and enterprise data management solutions.\n\nAs a member of the DataOps Platform team, the intern will work alongside data engineers, data analysts, platform administrators, architects, and business stakeholders to support strategic data initiatives and enterprise business projects. Participants will gain valuable experience working with industry-leading data technologies, including Atlan, Monte Carlo, Starburst, and dbt, while contributing to efforts that improve data accessibility, quality, governance, observability, and business intelligence capabilities.\n\nTypical responsibilities include analyzing data, developing SQL-based queries and reporting solutions, supporting data engineering and DataOps initiatives, assisting with data quality and observability efforts, participating in AI-related projects, researching technical solutions, and collaborating with cross-functional teams to support enterprise data platforms.\n\nResponsibilities\n- Communicate effectively while interacting directly with colleagues, clientele, and/or other internal or external constituencies in the planning of assignments and the resolution of day-to-day operational problems.\n- Under supervision, provide entry-level professional services as appropriate to the day-to-day operating objectives of the area.\n- Participate in the planning and implementation of unit projects and initiatives within area of expertise and ability.\n- As specifically requested by management, conduct research and reporting inclusive of recommendations or alternative proposals for action.\n\nRequired Qualifications\n- Full or part-time enrollment in an accredited college or university baccalaureate program.\n\nPreferred Qualifications\n- Currently pursuing a degree in Information Science & Technology (IST), Computer Science, Management Information Systems (MIS), Data Analytics, Data Science, or a related technology discipline.\n- Experience with SQL and writing database queries.\n- Experience with or coursework in Python programming.",
+        "chars": 2925,
+        "fetched_by": "agent",
+        "fetched_at": "2026-10-30"
+      },
+      "status": "shown",
+      "status_history": [
+        [
+          "2026-10-30T17:05:39-05:00",
+          "listed",
+          "from fixture"
+        ],
+        [
+          "2026-10-30T17:05:39-05:00",
+          "fetched",
+          "rank 1; posting text came with the listing"
+        ],
+        [
+          "2026-10-30T17:05:44-05:00",
+          "eligible",
+          ""
+        ],
+        [
+          "2026-10-30T17:05:56-05:00",
+          "scored",
+          "score 93"
+        ],
+        [
+          "2026-10-30T17:05:57-05:00",
+          "shown",
+          "table row 1"
+        ]
+      ],
+      "rank_score": 2.967,
+      "rank": 1,
+      "eligibility": {
+        "verdict": "eligible",
+        "checks": [
+          {
+            "field": "age",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "job-type",
+            "result": "pass",
+            "evidence": "Data Analyst Intern",
+            "rule": "posting is internship"
+          },
+          {
+            "field": "education",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "industry",
+            "result": "pass",
+            "evidence": "Data Analyst Intern Highmark Health ",
+            "rule": "mentions software, data, fintech, robotics, finance"
+          },
+          {
+            "field": "gender",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "race",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "citizen",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "US visa status",
+            "result": "pass",
+            "evidence": "At this time, we do not offer visa sponsorship for this role.",
+            "rule": "no sponsorship needed"
+          },
+          {
+            "field": "veteran",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "location",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "work-setting",
+            "result": "pass",
+            "evidence": "",
+            "rule": "candidate is open to online and in-person work"
+          },
+          {
+            "field": "graduation",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          }
+        ],
+        "decided_by": "script"
+      },
+      "match": {
+        "score": 93,
+        "exact_score": 92.8,
+        "points": 3.71,
+        "skill_count": 4,
+        "normalizer": 25.0,
+        "low_confidence_parse": false,
+        "missing_terms": [],
+        "eligibility_bullets_skipped": [
+          "Currently pursuing a degree in Information Science & Technology (IST), Computer Science, Management Information Systems (MIS), Data Analytics, Data Science, or a related technology discipline."
+        ],
+        "skills": [
+          {
+            "skill": "Full or part-time enrollment in an accredited college or university baccalaureate program.",
+            "kind": "qualification",
+            "section": "required",
+            "source": "Full or part-time enrollment in an accredited college or university baccalaureate program.",
+            "score": 0.71,
+            "method": "wordllama",
+            "resume_evidence": "Built a web app that checks degree requirements and suggests four-year course schedules for 3,000 CS students",
+            "raw": 0.384
+          },
+          {
+            "skill": "SQL",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Experience with SQL and writing database queries.",
+            "score": 1.0,
+            "method": "on resume",
+            "resume_evidence": "SQL"
+          },
+          {
+            "skill": "writing database queries",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Experience with SQL and writing database queries.",
+            "score": 1.0,
+            "method": "wordllama",
+            "resume_evidence": "Designed PostgreSQL tables and SQL queries for intake forms, replacing a spreadsheet that took staff hours daily",
+            "raw": 0.558
+          },
+          {
+            "skill": "coursework in Python programming",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Experience with or coursework in Python programming.",
+            "score": 1.0,
+            "method": "wordllama",
+            "resume_evidence": "Python",
+            "raw": 0.689
+          }
+        ],
+        "computed_at": "2026-10-30T17:05:56-05:00",
+        "backend": "wordllama + lexical"
+      }
+    },
+    "c3b3e26e82": {
+      "id": "c3b3e26e82",
+      "company": "Hive Financial Systems",
+      "role": "Software Engineer Intern",
+      "url": "http://localhost:8828/jobs/hive-financial-systems-software-engineer-intern",
+      "locations": [
+        "Columbus, OH"
+      ],
+      "location": "Columbus, OH",
+      "posted_date": "2026-10-29",
+      "age_days": 1,
+      "source": "fixture",
+      "category": null,
+      "list_type": null,
+      "list_flags": [],
+      "posting": {
+        "text": "Title: Software Engineer Intern\nCompany: Hive Financial Systems\nLocation: Columbus, OH\n\nTitle: Software Engineer Intern\nCompany: Hive Financial Systems\nLocation: Atlanta, GA\n\nSoftware Engineering Internship (Summer 2027)\n\nLocation:\nAtlanta, Georgia (Buckhead)\n\nDuration:\nMay 17th-July 30th\n\nDepartment:\nEngineering / Product Development\n\nAbout Us\n\nHive Financial Systems is an Atlanta-based fintech that builds and operates the technology behind responsible consumer lending for underserved borrowers. Our platform runs the full loan lifecycle (application, underwriting, servicing, payments, and collections) across multiple lending portfolios, and we are rebuilding it as a modern, cloud-native platform designed to scale.\n\nRole Overview\n\nWe're seeking a Software Engineering Intern to help build and modernize the platform behind our lending products: the services, APIs, data, and applications that borrowers and our internal teams rely on every day. You'll join a product team working on our platform rebuild and ship real code alongside engineers, product managers, QA, and data specialists, with a mentor guiding you throughout the summer.\n\nResponsibilities\n\n- Build and maintain features across our platform, primarily in C#/.NET services and APIs.\n\n- Write tests alongside your code. Our teams work test-first, so you'll learn to write unit, integration, and end-to-end tests as part of every feature.\n\n- Help modernize legacy code into our new cloud-native platform, using AI-assisted tools to refactor and re-platform existing systems.\n\n- Work in short development cycles with code reviews, automated build pipelines, and feature flags.\n\n- Use AI tools responsibly in your daily work, and verify what they produce.\n\n- Collaborate with product, QA, data, and compliance partners. In lending, accuracy, security, and auditability are requirements, not extras.\n\n- Document what you build and share technical learnings with the team.\n\nWhat You'll Gain\n\n- Production experience on a platform used by real consumers and internal teams.\n\n- Hands-on work with a modern stack: C#/.NET, SQL, REST/GraphQL APIs, containers, and Microsoft Azure.\n\n- Experience with test-driven development, CI/CD, and cloud deployment.\n\n- An understanding of how engineering works in a regulated industry, including security, data privacy, and audit requirements.\n\n- An inside look at how fintech works end to end, from loan application to final payment.\n\n- A portfolio-ready project that demonstrates your contributions.\n\nQualifications\n\n- Current student pursuing a degree in Computer Science, Software Engineering, or a related field (rising Junior or Senior).\n\n- Programming experience in at least one object-oriented language; C# is preferred since our services are built on .NET.\n\n- Familiarity with SQL and relational databases.\n\n- Basic understanding of APIs and how services communicate with each other.\n\n- Hands-on experience using AI tools such as Claude, Cursor, Hex, and ChatGPT in coursework or projects, along with the judgment to review, test, and verify what AI produces.\n\n- Strong problem-solving skills, curiosity, and eagerness to learn.\n\nPreferred Skills\n\n- Exposure to Python, TypeScript, or JavaScript.\n\n- Experience writing automated tests (for example, xUnit, NUnit, or pytest).\n\n- Familiarity with Git, cloud platforms (Azure preferred), or containers (Docker, Kubernetes).\n\n- Experience with Claude, Claude Code, Cursor, or Hex, which our team uses day to day, or with other agentic coding and AI-assisted analytics tools.\n\n- Familiarity with prompting, giving AI tools project context, or building small apps on top of an AI model's API.\n\nInterview Process\n\nOur interview process includes multiple stages, starting with an initial screening. Candidates who advance will complete a\ntechnical assessment (TestGorilla)\nfocused on coding and problem-solving. This helps ensure fairness and gives us a clear view of your technical capabilities.\n\nCompleting the TestGorilla assessment is required. Candidates who do not complete it will not move forward in the process.",
+        "chars": 4073,
+        "fetched_by": "agent",
+        "fetched_at": "2026-10-30"
+      },
+      "status": "shown",
+      "status_history": [
+        [
+          "2026-10-30T17:05:39-05:00",
+          "listed",
+          "from fixture"
+        ],
+        [
+          "2026-10-30T17:05:39-05:00",
+          "fetched",
+          "rank 2; posting text came with the listing"
+        ],
+        [
+          "2026-10-30T17:05:44-05:00",
+          "needs_review",
+          ""
+        ],
+        [
+          "2026-10-30T17:05:55-05:00",
+          "eligible",
+          "agent: Graduation-date 05/2028 makes the candidate a rising senior in Summer 2027, which fits the posting's rising Junior or Senior limit."
+        ],
+        [
+          "2026-10-30T17:05:56-05:00",
+          "scored",
+          "score 68"
+        ],
+        [
+          "2026-10-30T17:05:57-05:00",
+          "shown",
+          "table row 2"
+        ]
+      ],
+      "rank_score": 2.967,
+      "rank": 2,
+      "eligibility": {
+        "verdict": "eligible",
+        "checks": [
+          {
+            "field": "age",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "job-type",
+            "result": "pass",
+            "evidence": "Software Engineer Intern",
+            "rule": "posting is internship"
+          },
+          {
+            "field": "education",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "industry",
+            "result": "pass",
+            "evidence": "Software Engineer Intern Hive Financial Systems ",
+            "rule": "mentions software, data, fintech, robotics, finance"
+          },
+          {
+            "field": "gender",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "race",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "citizen",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "US visa status",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "veteran",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "location",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "work-setting",
+            "result": "pass",
+            "evidence": "",
+            "rule": "candidate is open to online and in-person work"
+          },
+          {
+            "field": "graduation",
+            "result": "review",
+            "evidence": "Current student pursuing a degree in Computer Science, Software Engineering, or a related field (rising Junior or Senior).",
+            "rule": "posting limits graduation date or class standing; compare with graduation-date in candidate.md"
+          }
+        ],
+        "decided_by": "agent",
+        "agent_reason": "Graduation-date 05/2028 makes the candidate a rising senior in Summer 2027, which fits the posting's rising Junior or Senior limit."
+      },
+      "match": {
+        "score": 68,
+        "exact_score": 67.7,
+        "points": 19.62,
+        "skill_count": 29,
+        "normalizer": 3.448,
+        "low_confidence_parse": false,
+        "missing_terms": [
+          "Strong problem-solving skills",
+          "curiosity"
+        ],
+        "eligibility_bullets_skipped": [
+          "Current student pursuing a degree in Computer Science, Software Engineering, or a related field (rising Junior or Senior)."
+        ],
+        "skills": [
+          {
+            "skill": "SQL",
+            "kind": "skill",
+            "section": "required",
+            "source": "Familiarity with SQL and relational databases.",
+            "score": 1.0,
+            "method": "on resume",
+            "resume_evidence": "SQL"
+          },
+          {
+            "skill": "relational databases",
+            "kind": "skill",
+            "section": "required",
+            "source": "Familiarity with SQL and relational databases.",
+            "score": 1.0,
+            "method": "lexical",
+            "resume_evidence": "Databases",
+            "raw": 0.547
+          },
+          {
+            "skill": "Basic understanding of APIs and how services communicate with each other.",
+            "kind": "qualification",
+            "section": "required",
+            "source": "Basic understanding of APIs and how services communicate with each other.",
+            "score": 0.441,
+            "method": "wordllama",
+            "resume_evidence": "Wrote a Node.js and Express API that parses the course catalog nightly and caches prerequisite graphs in Redis",
+            "raw": 0.276
+          },
+          {
+            "skill": "Hands-on experience using AI tools such as Claude, Cursor, Hex, and ChatGPT in coursework or projects, along with the...",
+            "kind": "qualification",
+            "section": "required",
+            "source": "Hands-on experience using AI tools such as Claude, Cursor, Hex, and ChatGPT in coursework or projects, along with the judgment to review, test, and verify what AI produces.",
+            "score": 0.286,
+            "method": "wordllama",
+            "resume_evidence": "Held weekly office hours for 120 students and graded programming assignments in Java and C++",
+            "raw": 0.214
+          },
+          {
+            "skill": "Strong problem-solving skills",
+            "kind": "skill",
+            "section": "required",
+            "source": "Strong problem-solving skills, curiosity, and eagerness to learn.",
+            "score": 0.0,
+            "method": "lexical",
+            "resume_evidence": "123-456-7890 | john.smith@example.com | linkedin.com/in/placeholder",
+            "raw": 0.0
+          },
+          {
+            "skill": "curiosity",
+            "kind": "skill",
+            "section": "required",
+            "source": "Strong problem-solving skills, curiosity, and eagerness to learn.",
+            "score": 0.0,
+            "method": "lexical",
+            "resume_evidence": "123-456-7890 | john.smith@example.com | linkedin.com/in/placeholder",
+            "raw": 0.0
+          },
+          {
+            "skill": "eagerness to learn",
+            "kind": "skill",
+            "section": "required",
+            "source": "Strong problem-solving skills, curiosity, and eagerness to learn.",
+            "score": 0.514,
+            "method": "lexical",
+            "resume_evidence": "Machine Learning",
+            "raw": 0.23
+          },
+          {
+            "skill": "Programming experience in at least one object-oriented language; C# is preferred since our services are built on .NET.",
+            "kind": "qualification",
+            "section": "preferred",
+            "source": "Programming experience in at least one object-oriented language; C# is preferred since our services are built on .NET.",
+            "score": 0.716,
+            "method": "wordllama",
+            "resume_evidence": "Held weekly office hours for 120 students and graded programming assignments in Java and C++",
+            "raw": 0.386
+          },
+          {
+            "skill": "Python",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Exposure to Python, TypeScript, or JavaScript.",
+            "score": 1.0,
+            "method": "on resume",
+            "resume_evidence": "Python"
+          },
+          {
+            "skill": "TypeScript",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Exposure to Python, TypeScript, or JavaScript.",
+            "score": 1.0,
+            "method": "on resume",
+            "resume_evidence": "TypeScript"
+          },
+          {
+            "skill": "JavaScript",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Exposure to Python, TypeScript, or JavaScript.",
+            "score": 1.0,
+            "method": "on resume",
+            "resume_evidence": "JavaScript"
+          },
+          {
+            "skill": "Experience writing automated tests",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Experience writing automated tests (for example, xUnit, NUnit, or pytest).",
+            "score": 0.556,
+            "method": "wordllama",
+            "resume_evidence": "Wrote JUnit tests and contract tests for six REST endpoints, raising service test coverage from 41% to 86%",
+            "raw": 0.395
+          },
+          {
+            "skill": "for example",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Experience writing automated tests (for example, xUnit, NUnit, or pytest).",
+            "score": 0.867,
+            "method": "lexical",
+            "resume_evidence": "john.smith@example.com",
+            "raw": 0.353
+          },
+          {
+            "skill": "xUnit",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Experience writing automated tests (for example, xUnit, NUnit, or pytest).",
+            "score": 1.0,
+            "method": "wordllama",
+            "resume_evidence": "JUnit",
+            "raw": 0.743
+          },
+          {
+            "skill": "NUnit",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Experience writing automated tests (for example, xUnit, NUnit, or pytest).",
+            "score": 1.0,
+            "method": "wordllama",
+            "resume_evidence": "JUnit",
+            "raw": 0.675
+          },
+          {
+            "skill": "pytest",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Experience writing automated tests (for example, xUnit, NUnit, or pytest).",
+            "score": 0.838,
+            "method": "wordllama",
+            "resume_evidence": "SciPy",
+            "raw": 0.493
+          },
+          {
+            "skill": "Git",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Familiarity with Git, cloud platforms (Azure preferred), or containers (Docker, Kubernetes).",
+            "score": 1.0,
+            "method": "on resume",
+            "resume_evidence": "Git"
+          },
+          {
+            "skill": "cloud platforms",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Familiarity with Git, cloud platforms (Azure preferred), or containers (Docker, Kubernetes).",
+            "score": 0.67,
+            "method": "wordllama",
+            "resume_evidence": "AWS",
+            "raw": 0.435
+          },
+          {
+            "skill": "Azure preferred",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Familiarity with Git, cloud platforms (Azure preferred), or containers (Docker, Kubernetes).",
+            "score": 0.401,
+            "method": "wordllama",
+            "resume_evidence": "AWS",
+            "raw": 0.34
+          },
+          {
+            "skill": "containers",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Familiarity with Git, cloud platforms (Azure preferred), or containers (Docker, Kubernetes).",
+            "score": 1.0,
+            "method": "on resume",
+            "resume_evidence": "containers"
+          },
+          {
+            "skill": "Docker",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Familiarity with Git, cloud platforms (Azure preferred), or containers (Docker, Kubernetes).",
+            "score": 1.0,
+            "method": "on resume",
+            "resume_evidence": "Docker"
+          },
+          {
+            "skill": "Kubernetes",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Familiarity with Git, cloud platforms (Azure preferred), or containers (Docker, Kubernetes).",
+            "score": 1.0,
+            "method": "on resume",
+            "resume_evidence": "Kubernetes"
+          },
+          {
+            "skill": "Experience with Claude, Claude Code, Cursor, or Hex, which our team uses day to day, or with other agentic coding and...",
+            "kind": "qualification",
+            "section": "preferred",
+            "source": "Experience with Claude, Claude Code, Cursor, or Hex, which our team uses day to day, or with other agentic coding and AI-assisted analytics tools.",
+            "score": 0.414,
+            "method": "wordllama",
+            "resume_evidence": "Languages: Python, Java, TypeScript, JavaScript, C++, SQL, Kotlin, Go, Swift, Bash, HTML, CSS, MATLAB",
+            "raw": 0.266
+          },
+          {
+            "skill": "Familiarity with prompting, giving AI tools project context, or building small apps on top of an AI model's API.",
+            "kind": "qualification",
+            "section": "preferred",
+            "source": "Familiarity with prompting, giving AI tools project context, or building small apps on top of an AI model's API.",
+            "score": 0.55,
+            "method": "wordllama",
+            "resume_evidence": "Served the search through a Flask API with request logging, rate limits and a small evaluation dashboard for TAs",
+            "raw": 0.32
+          },
+          {
+            "skill": "Interview Process",
+            "kind": "qualification",
+            "section": "preferred",
+            "source": "Interview Process",
+            "score": 0.336,
+            "method": "wordllama",
+            "resume_evidence": "Built a Java microservice that streams shipment status events to 2,400 dispatchers with p99 latency under 80 ms",
+            "raw": 0.234
+          },
+          {
+            "skill": "Our interview process includes multiple stages, starting with an initial screening. Candidates who advance will compl...",
+            "kind": "qualification",
+            "section": "preferred",
+            "source": "Our interview process includes multiple stages, starting with an initial screening. Candidates who advance will complete a",
+            "score": 0.437,
+            "method": "wordllama",
+            "resume_evidence": "Run weekly interview practice for 80 members and organize an annual 24-hour hackathon with 300 participants",
+            "raw": 0.275
+          },
+          {
+            "skill": "technical assessment (TestGorilla)",
+            "kind": "qualification",
+            "section": "preferred",
+            "source": "technical assessment (TestGorilla)",
+            "score": 0.674,
+            "method": "wordllama",
+            "resume_evidence": "Wrote JUnit tests and contract tests for six REST endpoints, raising service test coverage from 41% to 86%",
+            "raw": 0.37
+          },
+          {
+            "skill": "focused on coding and problem-solving. This helps ensure fairness and gives us a clear view of your technical capabil...",
+            "kind": "qualification",
+            "section": "preferred",
+            "source": "focused on coding and problem-solving. This helps ensure fairness and gives us a clear view of your technical capabilities.",
+            "score": 0.337,
+            "method": "wordllama",
+            "resume_evidence": "Deployed the app to AWS using Terraform, a load balancer and two autoscaled containers behind a CDN",
+            "raw": 0.235
+          },
+          {
+            "skill": "Completing the TestGorilla assessment is required. Candidates who do not complete it will not move forward in the pro...",
+            "kind": "qualification",
+            "section": "preferred",
+            "source": "Completing the TestGorilla assessment is required. Candidates who do not complete it will not move forward in the process.",
+            "score": 0.584,
+            "method": "wordllama",
+            "resume_evidence": "Wrote JUnit tests and contract tests for six REST endpoints, raising service test coverage from 41% to 86%",
+            "raw": 0.334
+          }
+        ],
+        "computed_at": "2026-10-30T17:05:56-05:00",
+        "backend": "wordllama + lexical"
+      }
+    },
+    "b4c52d7789": {
+      "id": "b4c52d7789",
+      "company": "DV Trading",
+      "role": "AI Engineer Intern",
+      "url": "http://localhost:8828/jobs/dv-trading-ai-engineer-intern",
+      "locations": [
+        "Columbus, OH"
+      ],
+      "location": "Columbus, OH",
+      "posted_date": "2026-10-29",
+      "age_days": 1,
+      "source": "fixture",
+      "category": null,
+      "list_type": null,
+      "list_flags": [],
+      "posting": {
+        "text": "Title: AI Engineer Intern\nCompany: DV Trading\nLocation: Columbus, OH\n\nTitle: AI Engineer Intern\nCompany: DV Trading\nLocation: Chicago, IL\n\nAbout Us:\nFounded 20 years ago and headquartered in Chicago, the DV Group of financial services firms has grown to more than 600 people operating throughout North America, Europe and Asia. Since spinning out of a large brokerage firm in 2016, DV Trading has rapidly scaled as an independent proprietary trading firm utilizing its own capital, trading strategies, and risk management methodologies to provide liquidity to worldwide financial markets and hedging opportunities to commodity producers and users. Now, DV group affiliates include two broker dealers, a cryptocurrency market making firm, and a bourgeoning investment adviser.\n\nRole Overview:\nThis is a project-focused internship for an AI engineer embedded on the DevOps team. You will report to the DevOps lead and partner with internal technology teams. The work centers on internal, production-adjacent tooling - not training or shipping customer-facing ML models.\n\nCore Internship Projects:\n\n- Generative assistant for alert response\n\n- Learn our observability stack and what data exists today e.g. Prometheus, Grafana, Loki, Tempo, Alertmanager, OpenTelemetry.\n\n- Prototype a generative agent that uses approved observability sources to propose structured mitigation suggestions for alerts (hypothesis, checks, likely causes, safe next steps), with traceability back to queries, dashboards, or signals where possible.\n\n- Retrieval on internal data (RAG)\n\n- Build and iterate on RAG over permissioned internal data sources (e.g. runbooks, tickets, docs, system design, network design, postmortems) so suggestions and Q&A are grounded and citeable.\n\n- Work with teams to improve coverage and quality of that corpus (metadata, ownership, freshness).\n\n- Path toward agentic remediation (design + scoped implementation)\n\n- Outline how the system could execute approved remediations behind explicit guardrails and human approval.\n\n- Implement only what is allowed and under review - no autonomous production changes without platform sign-off.\n\n- Broader internal Q&A\n\n- Explore how additional internal, permissioned firm data can support natural language questions for engineers.\n\n- Across all phases, permissioning, auditing, logging, and cost controls are non-negotiable requirements, not stretch goals.\n\nResponsibilities:\n\n- Design and prototype agent workflows with tool use, policy boundaries, and human-in-the-loop where appropriate.\n\n- Collaborate with platform and service teams to make more observability and operational context available in a safe, governed way for agents.\n\n- Document experiments, limitations, evaluation approach, and safety assumptions; ship changes via Git (branches, merge requests, meaningful commits).\n\nRequirements:\n\n- Pursuing a BS or MS in Computer Science, Computer Engineering, Information Systems, or a related field\n\n- Expected to graduate by Summer 2028\n\n- Hands-on experience using AI tools (e.g. LLM APIs, assistants, or coding agents) in real projects; preferably experience building an agent (tools, orchestration, or similar - not only prompt-only chat).\n\n- Experience with RAG (retrieval design, chunking, evaluation, grounding, or production-minded prototyping) - including applying it to real or simulated internal/knowledge-base style data, not only public tutorials.\n\n- Python for prototyping and integration; comfortable consuming and creating APIs and working with JSON; able to understand YAML for configs.\n\n- Git workflow: branches, merge requests, meaningful commit messages.\n\n- Strong judgment on data handling: no secrets in prompts/logs, minimize sensitive data, follow internal policies.\n\nPreferred Skills:\n\n- Linux fundamentals (shell, processes, logs, permissions, basic troubleshooting).\n\n- Networking basics: DNS, TCP/HTTP/S, ports, load balancing vs Ingress at a conceptual level.\n\n- Kubernetes fundamentals: debugging, pods, services, ingress Coursework or projects involving Kubernetes, Prometheus/Grafana, OpenTelemetry, CI/CD, Terraform/Ansible, or cloud (AWS/GCP/Azure).\n\nCompensation Range: $40.00-$50.00 per hour\n\nDV is not accepting unsolicited resumes from search firms. Only search firms with valid, written agreements with DV should submit resumes in response to DV's posted positions. All resumes submitted by search firms to DV via e-mail, the Internet, personal delivery, facsimile, or any other method without a valid written agreement shall be deemed the sole property of DV, and no fee will be paid in the event the candidate is hired by DV. DV is proud to be an equal opportunity employer and committed to creating an inclusive environment for all employees.",
+        "chars": 4741,
+        "fetched_by": "agent",
+        "fetched_at": "2026-10-30"
+      },
+      "status": "shown",
+      "status_history": [
+        [
+          "2026-10-30T17:05:39-05:00",
+          "listed",
+          "from fixture"
+        ],
+        [
+          "2026-10-30T17:05:39-05:00",
+          "fetched",
+          "rank 3; posting text came with the listing"
+        ],
+        [
+          "2026-10-30T17:05:44-05:00",
+          "needs_review",
+          ""
+        ],
+        [
+          "2026-10-30T17:05:55-05:00",
+          "eligible",
+          "agent: Graduation-date 05/2028 falls before the posting's expected graduation limit of Summer 2028."
+        ],
+        [
+          "2026-10-30T17:05:56-05:00",
+          "scored",
+          "score 45"
+        ],
+        [
+          "2026-10-30T17:05:57-05:00",
+          "shown",
+          "table row 4"
+        ]
+      ],
+      "rank_score": 0.967,
+      "rank": 3,
+      "eligibility": {
+        "verdict": "eligible",
+        "checks": [
+          {
+            "field": "age",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "job-type",
+            "result": "pass",
+            "evidence": "AI Engineer Intern",
+            "rule": "posting is internship"
+          },
+          {
+            "field": "education",
+            "result": "pass",
+            "evidence": "Pursuing a BS or MS in Computer Science, Computer Engineering, Information Systems, or a related field",
+            "rule": "posting requires bachelors level"
+          },
+          {
+            "field": "industry",
+            "result": "pass",
+            "evidence": "AI Engineer Intern DV Trading ",
+            "rule": "mentions software, data, fintech, robotics, finance"
+          },
+          {
+            "field": "gender",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "race",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "citizen",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "US visa status",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "veteran",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "location",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "work-setting",
+            "result": "pass",
+            "evidence": "",
+            "rule": "candidate is open to online and in-person work"
+          },
+          {
+            "field": "graduation",
+            "result": "review",
+            "evidence": "Expected to graduate by Summer 2028",
+            "rule": "posting limits graduation date or class standing; compare with graduation-date in candidate.md"
+          }
+        ],
+        "decided_by": "agent",
+        "agent_reason": "Graduation-date 05/2028 falls before the posting's expected graduation limit of Summer 2028."
+      },
+      "match": {
+        "score": 45,
+        "exact_score": 44.9,
+        "points": 17.52,
+        "skill_count": 39,
+        "normalizer": 2.564,
+        "low_confidence_parse": false,
+        "missing_terms": [
+          "retrieval design",
+          "production-minded prototyping",
+          "applying it to real",
+          "not only public tutorials",
+          "merge requests",
+          "meaningful commit messages",
+          "processes",
+          "permissions",
+          "basic troubleshooting",
+          "pods",
+          "Prometheus",
+          "OpenTelemetry",
+          "CI",
+          "CD",
+          "Ansible",
+          "GCP"
+        ],
+        "eligibility_bullets_skipped": [
+          "Pursuing a BS or MS in Computer Science, Computer Engineering, Information Systems, or a related field",
+          "Expected to graduate by Summer 2028"
+        ],
+        "skills": [
+          {
+            "skill": "Hands-on experience using AI tools (e.g. LLM APIs, assistants, or coding agents) in real projects; preferably experie...",
+            "kind": "qualification",
+            "section": "required",
+            "source": "Hands-on experience using AI tools (e.g. LLM APIs, assistants, or coding agents) in real projects; preferably experience building an agent (tools, orchestration, or similar - not only prompt-only chat).",
+            "score": 0.38,
+            "method": "wordllama",
+            "resume_evidence": "Probability, Mathematical Statistics, Numerical Methods, Software Engineering, Computer Architecture",
+            "raw": 0.252
+          },
+          {
+            "skill": "RAG",
+            "kind": "skill",
+            "section": "required",
+            "source": "Experience with RAG (retrieval design, chunking, evaluation, grounding, or production-minded prototyping) - including applying it to real or simulated internal/knowledge-base style data, not only public tutorials.",
+            "score": 1.0,
+            "method": "wordllama",
+            "resume_evidence": "R",
+            "raw": 0.593
+          },
+          {
+            "skill": "retrieval design",
+            "kind": "skill",
+            "section": "required",
+            "source": "Experience with RAG (retrieval design, chunking, evaluation, grounding, or production-minded prototyping) - including applying it to real or simulated internal/knowledge-base style data, not only public tutorials.",
+            "score": 0.129,
+            "method": "lexical",
+            "resume_evidence": "Designed PostgreSQL tables and SQL queries for intake forms, replacing a spreadsheet that took staff hours daily",
+            "raw": 0.095
+          },
+          {
+            "skill": "chunking",
+            "kind": "skill",
+            "section": "required",
+            "source": "Experience with RAG (retrieval design, chunking, evaluation, grounding, or production-minded prototyping) - including applying it to real or simulated internal/knowledge-base style data, not only public tutorials.",
+            "score": 0.859,
+            "method": "lexical",
+            "resume_evidence": "Split notes into overlapping chunks, embedded them, and tuned chunk size until answer accuracy reached 87%",
+            "raw": 0.351
+          },
+          {
+            "skill": "evaluation",
+            "kind": "skill",
+            "section": "required",
+            "source": "Experience with RAG (retrieval design, chunking, evaluation, grounding, or production-minded prototyping) - including applying it to real or simulated internal/knowledge-base style data, not only public tutorials.",
+            "score": 1.0,
+            "method": "on resume",
+            "resume_evidence": "evaluation"
+          },
+          {
+            "skill": "grounding",
+            "kind": "skill",
+            "section": "required",
+            "source": "Experience with RAG (retrieval design, chunking, evaluation, grounding, or production-minded prototyping) - including applying it to real or simulated internal/knowledge-base style data, not only public tutorials.",
+            "score": 0.462,
+            "method": "lexical",
+            "resume_evidence": "Built Grafana dashboards and alerts that warn the grounds crew about frost across the campus gardens",
+            "raw": 0.212
+          },
+          {
+            "skill": "production-minded prototyping",
+            "kind": "skill",
+            "section": "required",
+            "source": "Experience with RAG (retrieval design, chunking, evaluation, grounding, or production-minded prototyping) - including applying it to real or simulated internal/knowledge-base style data, not only public tutorials.",
+            "score": 0.103,
+            "method": "wordllama",
+            "resume_evidence": "Probability",
+            "raw": 0.236
+          },
+          {
+            "skill": "applying it to real",
+            "kind": "skill",
+            "section": "required",
+            "source": "Experience with RAG (retrieval design, chunking, evaluation, grounding, or production-minded prototyping) - including applying it to real or simulated internal/knowledge-base style data, not only public tutorials.",
+            "score": 0.0,
+            "method": "lexical",
+            "resume_evidence": "123-456-7890 | john.smith@example.com | linkedin.com/in/placeholder",
+            "raw": 0.0
+          },
+          {
+            "skill": "simulated internal",
+            "kind": "skill",
+            "section": "required",
+            "source": "Experience with RAG (retrieval design, chunking, evaluation, grounding, or production-minded prototyping) - including applying it to real or simulated internal/knowledge-base style data, not only public tutorials.",
+            "score": 0.689,
+            "method": "wordllama",
+            "resume_evidence": "Monte Carlo Simulation",
+            "raw": 0.441
+          },
+          {
+            "skill": "knowledge-base style data",
+            "kind": "skill",
+            "section": "required",
+            "source": "Experience with RAG (retrieval design, chunking, evaluation, grounding, or production-minded prototyping) - including applying it to real or simulated internal/knowledge-base style data, not only public tutorials.",
+            "score": 0.462,
+            "method": "wordllama",
+            "resume_evidence": "Data Structures, Algorithms, Operating Systems, Computer Networks, Databases, Machine Learning, Linear Algebra,",
+            "raw": 0.362
+          },
+          {
+            "skill": "not only public tutorials",
+            "kind": "skill",
+            "section": "required",
+            "source": "Experience with RAG (retrieval design, chunking, evaluation, grounding, or production-minded prototyping) - including applying it to real or simulated internal/knowledge-base style data, not only public tutorials.",
+            "score": 0.045,
+            "method": "lexical",
+            "resume_evidence": "Stored rides and messages in Firebase with security rules, so riders only see trips they joined or were invited to",
+            "raw": 0.066
+          },
+          {
+            "skill": "Python for prototyping and integration; comfortable consuming and creating APIs and working with JSON; able to unders...",
+            "kind": "qualification",
+            "section": "required",
+            "source": "Python for prototyping and integration; comfortable consuming and creating APIs and working with JSON; able to understand YAML for configs.",
+            "score": 0.537,
+            "method": "wordllama",
+            "resume_evidence": "Languages: Python, Java, TypeScript, JavaScript, C++, SQL, Kotlin, Go, Swift, Bash, HTML, CSS, MATLAB",
+            "raw": 0.315
+          },
+          {
+            "skill": "Git workflow: branches",
+            "kind": "skill",
+            "section": "required",
+            "source": "Git workflow: branches, merge requests, meaningful commit messages.",
+            "score": 1.0,
+            "method": "wordllama",
+            "resume_evidence": "Git",
+            "raw": 0.823
+          },
+          {
+            "skill": "merge requests",
+            "kind": "skill",
+            "section": "required",
+            "source": "Git workflow: branches, merge requests, meaningful commit messages.",
+            "score": 0.122,
+            "method": "wordllama",
+            "resume_evidence": "Set up a Jenkins pipeline that runs linting, unit tests and a Docker build on every pull request in three repos",
+            "raw": 0.243
+          },
+          {
+            "skill": "meaningful commit messages",
+            "kind": "skill",
+            "section": "required",
+            "source": "Git workflow: branches, merge requests, meaningful commit messages.",
+            "score": 0.171,
+            "method": "wordllama",
+            "resume_evidence": "Git",
+            "raw": 0.26
+          },
+          {
+            "skill": "Strong judgment on data handling: no secrets in prompts/logs, minimize sensitive data, follow internal policies.",
+            "kind": "qualification",
+            "section": "required",
+            "source": "Strong judgment on data handling: no secrets in prompts/logs, minimize sensitive data, follow internal policies.",
+            "score": 0.379,
+            "method": "wordllama",
+            "resume_evidence": "Added Datadog dashboards and alerts to the tracking pipeline, so on-call engineers caught queue backlogs quickly",
+            "raw": 0.251
+          },
+          {
+            "skill": "Linux fundamentals",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Linux fundamentals (shell, processes, logs, permissions, basic troubleshooting).",
+            "score": 0.308,
+            "method": "wordllama",
+            "resume_evidence": "Lead workshops on Git, Linux command line basics and code review for new members in their first semester",
+            "raw": 0.308
+          },
+          {
+            "skill": "shell",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Linux fundamentals (shell, processes, logs, permissions, basic troubleshooting).",
+            "score": 0.971,
+            "method": "wordllama",
+            "resume_evidence": "Bash",
+            "raw": 0.54
+          },
+          {
+            "skill": "processes",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Linux fundamentals (shell, processes, logs, permissions, basic troubleshooting).",
+            "score": 0.182,
+            "method": "wordllama",
+            "resume_evidence": "Set up a Jenkins pipeline that runs linting, unit tests and a Docker build on every pull request in three repos",
+            "raw": 0.264
+          },
+          {
+            "skill": "logs",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Linux fundamentals (shell, processes, logs, permissions, basic troubleshooting).",
+            "score": 0.532,
+            "method": "wordllama",
+            "resume_evidence": "Added Datadog dashboards and alerts to the tracking pipeline, so on-call engineers caught queue backlogs quickly",
+            "raw": 0.386
+          },
+          {
+            "skill": "permissions",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Linux fundamentals (shell, processes, logs, permissions, basic troubleshooting).",
+            "score": 0.002,
+            "method": "wordllama",
+            "resume_evidence": "Stored rides and messages in Firebase with security rules, so riders only see trips they joined or were invited to",
+            "raw": 0.201
+          },
+          {
+            "skill": "basic troubleshooting",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Linux fundamentals (shell, processes, logs, permissions, basic troubleshooting).",
+            "score": 0.132,
+            "method": "wordllama",
+            "resume_evidence": "Moved four legacy cron jobs onto Kubernetes with health checks and autoscaling, cutting failed nightly runs 90%",
+            "raw": 0.246
+          },
+          {
+            "skill": "Networking basics: DNS, TCP/HTTP/S, ports, load balancing vs Ingress at a conceptual level.",
+            "kind": "qualification",
+            "section": "preferred",
+            "source": "Networking basics: DNS, TCP/HTTP/S, ports, load balancing vs Ingress at a conceptual level.",
+            "score": 0.512,
+            "method": "wordllama",
+            "resume_evidence": "Wrote a failover process that buffers readings on each device during network outages and replays them later",
+            "raw": 0.305
+          },
+          {
+            "skill": "Kubernetes fundamentals: debugging",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Kubernetes fundamentals: debugging, pods, services, ingress Coursework or projects involving Kubernetes, Prometheus/Grafana, OpenTelemetry, CI/CD, Terraform/Ansible, or cloud (AWS/GCP/Azure).",
+            "score": 1.0,
+            "method": "wordllama",
+            "resume_evidence": "Kubernetes",
+            "raw": 0.697
+          },
+          {
+            "skill": "pods",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Kubernetes fundamentals: debugging, pods, services, ingress Coursework or projects involving Kubernetes, Prometheus/Grafana, OpenTelemetry, CI/CD, Terraform/Ansible, or cloud (AWS/GCP/Azure).",
+            "score": 0.048,
+            "method": "wordllama",
+            "resume_evidence": "Kubernetes",
+            "raw": 0.217
+          },
+          {
+            "skill": "services",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Kubernetes fundamentals: debugging, pods, services, ingress Coursework or projects involving Kubernetes, Prometheus/Grafana, OpenTelemetry, CI/CD, Terraform/Ansible, or cloud (AWS/GCP/Azure).",
+            "score": 0.409,
+            "method": "wordllama",
+            "resume_evidence": "Built a Java microservice that streams shipment status events to 2,400 dispatchers with p99 latency under 80 ms",
+            "raw": 0.343
+          },
+          {
+            "skill": "ingress Coursework",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Kubernetes fundamentals: debugging, pods, services, ingress Coursework or projects involving Kubernetes, Prometheus/Grafana, OpenTelemetry, CI/CD, Terraform/Ansible, or cloud (AWS/GCP/Azure).",
+            "score": 0.373,
+            "method": "wordllama",
+            "resume_evidence": "Course Planner",
+            "raw": 0.331
+          },
+          {
+            "skill": "projects involving Kubernetes",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Kubernetes fundamentals: debugging, pods, services, ingress Coursework or projects involving Kubernetes, Prometheus/Grafana, OpenTelemetry, CI/CD, Terraform/Ansible, or cloud (AWS/GCP/Azure).",
+            "score": 1.0,
+            "method": "wordllama",
+            "resume_evidence": "Kubernetes",
+            "raw": 0.87
+          },
+          {
+            "skill": "Prometheus",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Kubernetes fundamentals: debugging, pods, services, ingress Coursework or projects involving Kubernetes, Prometheus/Grafana, OpenTelemetry, CI/CD, Terraform/Ansible, or cloud (AWS/GCP/Azure).",
+            "score": 0.052,
+            "method": "wordllama",
+            "resume_evidence": "Midwest State University Association for Computing Machinery Columbus, OH",
+            "raw": 0.218
+          },
+          {
+            "skill": "Grafana",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Kubernetes fundamentals: debugging, pods, services, ingress Coursework or projects involving Kubernetes, Prometheus/Grafana, OpenTelemetry, CI/CD, Terraform/Ansible, or cloud (AWS/GCP/Azure).",
+            "score": 1.0,
+            "method": "on resume",
+            "resume_evidence": "Grafana"
+          },
+          {
+            "skill": "OpenTelemetry",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Kubernetes fundamentals: debugging, pods, services, ingress Coursework or projects involving Kubernetes, Prometheus/Grafana, OpenTelemetry, CI/CD, Terraform/Ansible, or cloud (AWS/GCP/Azure).",
+            "score": 0.176,
+            "method": "wordllama",
+            "resume_evidence": "Software Engineering",
+            "raw": 0.262
+          },
+          {
+            "skill": "CI",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Kubernetes fundamentals: debugging, pods, services, ingress Coursework or projects involving Kubernetes, Prometheus/Grafana, OpenTelemetry, CI/CD, Terraform/Ansible, or cloud (AWS/GCP/Azure).",
+            "score": 0.07,
+            "method": "wordllama",
+            "resume_evidence": "Designed an A/B test for a new routing rule, then reported a 6% drop in late deliveries with confidence intervals",
+            "raw": 0.224
+          },
+          {
+            "skill": "CD",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Kubernetes fundamentals: debugging, pods, services, ingress Coursework or projects involving Kubernetes, Prometheus/Grafana, OpenTelemetry, CI/CD, Terraform/Ansible, or cloud (AWS/GCP/Azure).",
+            "score": 0.146,
+            "method": "wordllama",
+            "resume_evidence": "Deployed the app to AWS using Terraform, a load balancer and two autoscaled containers behind a CDN",
+            "raw": 0.251
+          },
+          {
+            "skill": "Terraform",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Kubernetes fundamentals: debugging, pods, services, ingress Coursework or projects involving Kubernetes, Prometheus/Grafana, OpenTelemetry, CI/CD, Terraform/Ansible, or cloud (AWS/GCP/Azure).",
+            "score": 1.0,
+            "method": "on resume",
+            "resume_evidence": "Terraform"
+          },
+          {
+            "skill": "Ansible",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Kubernetes fundamentals: debugging, pods, services, ingress Coursework or projects involving Kubernetes, Prometheus/Grafana, OpenTelemetry, CI/CD, Terraform/Ansible, or cloud (AWS/GCP/Azure).",
+            "score": 0.156,
+            "method": "wordllama",
+            "resume_evidence": "Deployed the app to AWS using Terraform, a load balancer and two autoscaled containers behind a CDN",
+            "raw": 0.255
+          },
+          {
+            "skill": "cloud",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Kubernetes fundamentals: debugging, pods, services, ingress Coursework or projects involving Kubernetes, Prometheus/Grafana, OpenTelemetry, CI/CD, Terraform/Ansible, or cloud (AWS/GCP/Azure).",
+            "score": 0.654,
+            "method": "wordllama",
+            "resume_evidence": "AWS",
+            "raw": 0.429
+          },
+          {
+            "skill": "AWS",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Kubernetes fundamentals: debugging, pods, services, ingress Coursework or projects involving Kubernetes, Prometheus/Grafana, OpenTelemetry, CI/CD, Terraform/Ansible, or cloud (AWS/GCP/Azure).",
+            "score": 1.0,
+            "method": "on resume",
+            "resume_evidence": "AWS"
+          },
+          {
+            "skill": "GCP",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Kubernetes fundamentals: debugging, pods, services, ingress Coursework or projects involving Kubernetes, Prometheus/Grafana, OpenTelemetry, CI/CD, Terraform/Ansible, or cloud (AWS/GCP/Azure).",
+            "score": 0.0,
+            "method": "lexical",
+            "resume_evidence": "123-456-7890 | john.smith@example.com | linkedin.com/in/placeholder",
+            "raw": 0.0
+          },
+          {
+            "skill": "Azure",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Kubernetes fundamentals: debugging, pods, services, ingress Coursework or projects involving Kubernetes, Prometheus/Grafana, OpenTelemetry, CI/CD, Terraform/Ansible, or cloud (AWS/GCP/Azure).",
+            "score": 0.461,
+            "method": "wordllama",
+            "resume_evidence": "AWS",
+            "raw": 0.361
+          }
+        ],
+        "computed_at": "2026-10-30T17:05:56-05:00",
+        "backend": "wordllama + lexical"
+      }
+    },
+    "05893d9c08": {
+      "id": "05893d9c08",
+      "company": "Point72",
+      "role": "Quantitative Developer Intern",
+      "url": "http://localhost:8828/jobs/point72-quantitative-developer-intern",
+      "locations": [
+        "Columbus, OH"
+      ],
+      "location": "Columbus, OH",
+      "posted_date": "2026-10-29",
+      "age_days": 1,
+      "source": "fixture",
+      "category": null,
+      "list_type": null,
+      "list_flags": [],
+      "posting": {
+        "text": "Title: Quantitative Developer Intern\nCompany: Point72\nLocation: Columbus, OH\n\nTitle: Quantitative Developer Intern\nCompany: Point72\nLocation: NYC\n\nJOB RESPONSIBILITIES\n\nA highly collaborative, fast-growing team, Point72 Internal Alpha Capture (IAC) is developing scalable quantitative equity trading signals that leverage rigorous research, state-of-the-art machine learning methods, a broad range of public and proprietary data sources, and unparalleled computing power.\n\nWe are looking for exceptional students to join us as quantitative developer interns for Summer 2027. Our interns will work closely with our team, receive comprehensive, in-depth training, and help develop novel signals that may have a real impact.\n\nYou will gain exposure to a variety of activities, which may include:\n\n- Improving signal research and trading tools infrastructure\n\n- Optimizing data ETL pipelines, persistent / in-memory caches and SQL databases\n\n- Working alongside quant researchers developing quant signals\n\n- Developing automated equities trading application and real-time analytics\n\nDESIRABLE CANDIDATES\n\n- Undergraduate or higher degree in computer science, machine learning, or other quantitative discipline, or current enrollment in a related undergraduate or graduate program\n\n- Strong programming experience in Python with production-level coding quality\n\n- Experience with containerization and orchestration technologies, particularly Docker\n\n- Experience with Unix environment and shell scripting\n\n- Knowledge of profiling (e.g. VisualVM, async-profiler) and code optimization is a plus\n\n- Knowledge of statistics and machine learning is a plus\n\n- Ability to take ownership of projects, work independently, and collaborate effectively within a small team\n\n- Prior experience in the financial services industry is a plus\n\n- Commitment to the highest ethical standards",
+        "chars": 1869,
+        "fetched_by": "agent",
+        "fetched_at": "2026-10-30"
+      },
+      "status": "shown",
+      "status_history": [
+        [
+          "2026-10-30T17:05:39-05:00",
+          "listed",
+          "from fixture"
+        ],
+        [
+          "2026-10-30T17:05:39-05:00",
+          "fetched",
+          "rank 4; posting text came with the listing"
+        ],
+        [
+          "2026-10-30T17:05:44-05:00",
+          "eligible",
+          ""
+        ],
+        [
+          "2026-10-30T17:05:56-05:00",
+          "scored",
+          "score 56"
+        ],
+        [
+          "2026-10-30T17:05:57-05:00",
+          "shown",
+          "table row 3"
+        ]
+      ],
+      "rank_score": 0.967,
+      "rank": 4,
+      "eligibility": {
+        "verdict": "eligible",
+        "checks": [
+          {
+            "field": "age",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "job-type",
+            "result": "pass",
+            "evidence": "Quantitative Developer Intern",
+            "rule": "posting is internship"
+          },
+          {
+            "field": "education",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "industry",
+            "result": "pass",
+            "evidence": "Quantitative Developer Intern Point72 ",
+            "rule": "mentions software, data, fintech, robotics, finance"
+          },
+          {
+            "field": "gender",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "race",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "citizen",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "US visa status",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "veteran",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "location",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "work-setting",
+            "result": "pass",
+            "evidence": "",
+            "rule": "candidate is open to online and in-person work"
+          },
+          {
+            "field": "graduation",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          }
+        ],
+        "decided_by": "script"
+      },
+      "match": {
+        "score": 56,
+        "exact_score": 55.8,
+        "points": 8.93,
+        "skill_count": 16,
+        "normalizer": 6.25,
+        "low_confidence_parse": false,
+        "missing_terms": [
+          "async-profiler",
+          "the financial services industry"
+        ],
+        "eligibility_bullets_skipped": [],
+        "skills": [
+          {
+            "skill": "Undergraduate or higher degree in computer science, machine learning, or other quantitative discipline, or current en...",
+            "kind": "qualification",
+            "section": "preferred",
+            "source": "Undergraduate or higher degree in computer science, machine learning, or other quantitative discipline, or current enrollment in a related undergraduate or graduate program",
+            "score": 0.707,
+            "method": "wordllama",
+            "resume_evidence": "Bachelor of Science in Computer Science, Minor in Mathematics, GPA: 3.8/4.0 Aug. 2024 - May 2028",
+            "raw": 0.383
+          },
+          {
+            "skill": "Strong programming experience in Python with production-level coding quality",
+            "kind": "qualification",
+            "section": "preferred",
+            "source": "Strong programming experience in Python with production-level coding quality",
+            "score": 0.727,
+            "method": "wordllama",
+            "resume_evidence": "Libraries: pandas, NumPy, scikit-learn, XGBoost, TensorFlow, Matplotlib, Seaborn, ggplot2, statsmodels, SciPy",
+            "raw": 0.391
+          },
+          {
+            "skill": "containerization",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Experience with containerization and orchestration technologies, particularly Docker",
+            "score": 0.879,
+            "method": "wordllama",
+            "resume_evidence": "Docker",
+            "raw": 0.507
+          },
+          {
+            "skill": "orchestration technologies",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Experience with containerization and orchestration technologies, particularly Docker",
+            "score": 0.396,
+            "method": "lexical",
+            "resume_evidence": "Lakeshore Freight Technologies Chicago",
+            "raw": 0.189
+          },
+          {
+            "skill": "particularly Docker",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Experience with containerization and orchestration technologies, particularly Docker",
+            "score": 1.0,
+            "method": "lexical",
+            "resume_evidence": "Docker",
+            "raw": 0.478
+          },
+          {
+            "skill": "Unix environment",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Experience with Unix environment and shell scripting",
+            "score": 0.402,
+            "method": "wordllama",
+            "resume_evidence": "Lead workshops on Git, Linux command line basics and code review for new members in their first semester",
+            "raw": 0.341
+          },
+          {
+            "skill": "shell scripting",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Experience with Unix environment and shell scripting",
+            "score": 0.888,
+            "method": "wordllama",
+            "resume_evidence": "Bash",
+            "raw": 0.511
+          },
+          {
+            "skill": "profiling",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Knowledge of profiling (e.g. VisualVM, async-profiler) and code optimization is a plus",
+            "score": 0.32,
+            "method": "lexical",
+            "resume_evidence": "Profiled a C++ graph analytics library with perf and flame graphs, then rewrote two hot loops to run 3.2x faster",
+            "raw": 0.162
+          },
+          {
+            "skill": "VisualVM",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Knowledge of profiling (e.g. VisualVM, async-profiler) and code optimization is a plus",
+            "score": 0.331,
+            "method": "wordllama",
+            "resume_evidence": "Vue",
+            "raw": 0.316
+          },
+          {
+            "skill": "async-profiler",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Knowledge of profiling (e.g. VisualVM, async-profiler) and code optimization is a plus",
+            "score": 0.002,
+            "method": "wordllama",
+            "resume_evidence": "400 dispatchers",
+            "raw": 0.201
+          },
+          {
+            "skill": "code optimization",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Knowledge of profiling (e.g. VisualVM, async-profiler) and code optimization is a plus",
+            "score": 0.764,
+            "method": "lexical",
+            "resume_evidence": "Portfolio Optimization",
+            "raw": 0.317
+          },
+          {
+            "skill": "statistics",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Knowledge of statistics and machine learning is a plus",
+            "score": 1.0,
+            "method": "on resume",
+            "resume_evidence": "statistics"
+          },
+          {
+            "skill": "machine learning",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Knowledge of statistics and machine learning is a plus",
+            "score": 1.0,
+            "method": "on resume",
+            "resume_evidence": "machine learning"
+          },
+          {
+            "skill": "Ability to take ownership of projects, work independently, and collaborate effectively within a small team",
+            "kind": "qualification",
+            "section": "preferred",
+            "source": "Ability to take ownership of projects, work independently, and collaborate effectively within a small team",
+            "score": 0.161,
+            "method": "wordllama",
+            "resume_evidence": "Built a web app that checks degree requirements and suggests four-year course schedules for 3,000 CS students",
+            "raw": 0.164
+          },
+          {
+            "skill": "the financial services industry",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Prior experience in the financial services industry is a plus",
+            "score": 0.132,
+            "method": "wordllama",
+            "resume_evidence": "Built an iOS app that sorts bank exports into categories and charts monthly spending for 200 student users",
+            "raw": 0.246
+          },
+          {
+            "skill": "Commitment to the highest ethical standards",
+            "kind": "qualification",
+            "section": "preferred",
+            "source": "Commitment to the highest ethical standards",
+            "score": 0.219,
+            "method": "wordllama",
+            "resume_evidence": "Probability, Mathematical Statistics, Numerical Methods, Software Engineering, Computer Architecture",
+            "raw": 0.188
+          }
+        ],
+        "computed_at": "2026-10-30T17:05:56-05:00",
+        "backend": "wordllama + lexical"
+      }
+    }
+  },
+  "table": {
+    "rows": [
+      {
+        "id": "1b90b379f0",
+        "company": "Highmark Health",
+        "role": "Data Analyst Intern",
+        "location": "Columbus, OH",
+        "age": "1d",
+        "url": "http://localhost:8828/jobs/highmark-health-data-analyst-intern",
+        "score": 93,
+        "carryover_from": null
+      },
+      {
+        "id": "c3b3e26e82",
+        "company": "Hive Financial Systems",
+        "role": "Software Engineer Intern",
+        "location": "Columbus, OH",
+        "age": "1d",
+        "url": "http://localhost:8828/jobs/hive-financial-systems-software-engineer-intern",
+        "score": 68,
+        "carryover_from": null
+      },
+      {
+        "id": "05893d9c08",
+        "company": "Point72",
+        "role": "Quantitative Developer Intern",
+        "location": "Columbus, OH",
+        "age": "1d",
+        "url": "http://localhost:8828/jobs/point72-quantitative-developer-intern",
+        "score": 56,
+        "carryover_from": null
+      },
+      {
+        "id": "b4c52d7789",
+        "company": "DV Trading",
+        "role": "AI Engineer Intern",
+        "location": "Columbus, OH",
+        "age": "1d",
+        "url": "http://localhost:8828/jobs/dv-trading-ai-engineer-intern",
+        "score": 45,
+        "carryover_from": null
+      }
+    ],
+    "count": 4,
+    "cap": 20,
+    "markdown": "| Company | Role | Location | Age | Application Link |\n|---|---|---|---|---|\n| Highmark Health | Data Analyst Intern | Columbus, OH | 1d | [Apply](http://localhost:8828/jobs/highmark-health-data-analyst-intern) |\n| Hive Financial Systems | Software Engineer Intern | Columbus, OH | 1d | [Apply](http://localhost:8828/jobs/hive-financial-systems-software-engineer-intern) |\n| Point72 | Quantitative Developer Intern | Columbus, OH | 1d | [Apply](http://localhost:8828/jobs/point72-quantitative-developer-intern) |\n| DV Trading | AI Engineer Intern | Columbus, OH | 1d | [Apply](http://localhost:8828/jobs/dv-trading-ai-engineer-intern) |",
+    "headline": "Only 4 eligible new jobs today, so the table has fewer than 20 rows."
+  },
+  "summary": {
+    "listings_found": 4,
+    "seen_in_earlier_runs": 0,
+    "filtered_before_reading": 0,
+    "beyond_daily_cap": 0,
+    "postings_read": 4,
+    "ineligible": 0,
+    "unreadable": 0,
+    "unresolved_reviews": 0,
+    "eligible_scored": 4,
+    "carried_over": 0,
+    "shown": 4
+  }
+}

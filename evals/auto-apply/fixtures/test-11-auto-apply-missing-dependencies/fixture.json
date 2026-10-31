@@ -1,0 +1,12 @@
+{
+  "start": "repository",
+  "base": [
+    "swe-intern",
+    "data-science-intern"
+  ],
+  "no_venv": true,
+  "postings": [
+    "skydio-frontend-software-engineer-intern",
+    "highmark-health-data-analyst-intern"
+  ]
+}

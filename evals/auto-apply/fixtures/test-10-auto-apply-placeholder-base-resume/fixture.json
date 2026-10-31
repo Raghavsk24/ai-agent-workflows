@@ -1,0 +1,6 @@
+{
+  "start": "repository",
+  "base": [
+    "data-science-intern"
+  ]
+}
