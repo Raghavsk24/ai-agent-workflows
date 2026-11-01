@@ -14,11 +14,11 @@ The workflow lives in the `job-applications` repository once that exists, and ru
 | File | Purpose |
 |---|---|
 | `inputs/candidate.md` | The candidate's profile, used by every step |
-| `inputs/settings.md` | `repository-path`, `browser-access`, `let-agent-apply`, the spreadsheet tracker, the Base resumes table |
-| `inputs/instructions/*.md` | The user's extra instructions for steps 3, 4 and 5 |
+| `inputs/settings.md` | `repository-path`, `browser-access`, `let-agent-apply`, the spreadsheet tracker |
+| `inputs/system-instructions.md` | Optional: the user's extra instructions, in three sections: Target Roles, Additional User Information, Custom Instructions |
 | `master/` | One master resume, TEX and PDF. Step 3 scores jobs against it. Never change it |
-| `base/<name>.tex`, `.pdf` | One-page base resumes, named in the Base resumes table. Never change them |
-| `tailored/<Company>_<Role>/` | Today's tailored resume for one job, as `<First>_<Last>_<Role>_Resume.tex` and `.pdf` |
+| `base/<name>.tex`, `.pdf` | One-page base resumes. Never change them |
+| `tailored/<Company>_<Role>/` | Today's tailored resume for one job, as `<First>_<Last>_<Role>_Resume.tex` and `.pdf`, with the job's details in `application.json` |
 | `tailored/find-jobs-run-MM-DD-YYYY.json` | Today's run log |
 | `archive/MM-DD-YYYY/` | Earlier days' contents of `tailored/` |
 | `application-tracker.md` | Every application the user submitted or the agent submitted |
@@ -30,9 +30,9 @@ Scripts are run, not read. `scripts/workspace.py` does the housekeeping; `script
 ## Instruction priority
 
 1. This file and `references/`.
-2. `inputs/instructions/*.md`, wherever they do not contradict 1.
+2. `inputs/system-instructions.md`, wherever it does not contradict 1.
 
-`candidate.md` decides eligibility. When an instruction contradicts these files, follow these files and tell the user in your final message what you ignored and why.
+`candidate.md` decides eligibility. When `system-instructions.md` contradicts these files, follow these files and tell the user in your final message what you ignored and why.
 
 ## Rules for every run
 
@@ -40,7 +40,7 @@ Scripts are run, not read. `scripts/workspace.py` does the housekeeping; `script
 - **Never create an account, sign in, or type, read, copy or change an email address, username or password.**
 - **Never invent an answer, and never edit `master/` or `base/`.**
 - **Never edit `application-tracker.md` by hand.** `workspace.py track` adds rows; rows are never changed or removed.
-- **Never archive by hand.** Only `workspace.py start` moves files out of `tailored/`, and it does so once a new day starts.
+- **Never archive by hand.** Only `workspace.py start` and `workspace.py finish` move files out of `tailored/`, and only once a new day has started.
 
 ## Workflow
 
@@ -70,11 +70,23 @@ python scripts/workspace.py preflight
 
 It prints JSON and changes nothing. Stop and tell the user when:
 
-- `problems` is not empty. List each one.
+- `problems` is not empty. List every problem in one message, and for `candidate.errors` give the field, what is wrong and the `fix`. Nothing is created until they are fixed. Do not correct the user's files yourself.
 - `browser_access` is `yes` and you have no tool that controls a browser and uploads files. Tell the user to install a browser tool for their agent, or set `browser-access = no`. Do this before step 1 runs.
 - You have no web search or web fetch tool. Steps 3 and 4 need them.
 
 `next` says what to do. When `location` is `workflow folder` and `repository_exists` is true, the repository is already initialized: do not initialize it again. Tell the user to run this workflow from `repository`, and stop.
+
+**Dependencies.** Never download anything without the user's permission. When `dependencies_missing` is not empty, or after step 1 creates the repository, ask in one message:
+
+> This workflow needs Python packages that aren't installed yet: <the names in `dependencies_missing`, or requirements.txt>. May I download them into `.venv` in the repository? It takes about 3 minutes and 400 MB, and nothing outside that folder changes.
+
+- **Yes:** run the command below from the repository, using the system Python, then continue.
+- **No:** explain that the workflow cannot continue without them, and stop.
+- **Nobody can answer:** stop, and say so in your final message.
+
+```bash
+python scripts/workspace.py install
+```
 
 ### Step 1: Initialize the repository
 
@@ -84,9 +96,9 @@ When `location` is `workflow folder`, or `missing` is not empty:
 python scripts/workspace.py setup
 ```
 
-From the workflow folder it creates the repository at `repository-path`, with the workflow, `inputs/`, `master/`, `base/`, `tailored/`, `archive/`, `preamble.tex`, `application-tracker.md`, `.gitignore` and placeholder resumes, then installs `requirements.txt` into `.venv`. Inside the repository it restores only what is missing and keeps every existing file.
+From the workflow folder it creates the repository at `repository-path`, with the workflow, `inputs/`, `master/`, `base/`, `tailored/`, `archive/`, `preamble.tex`, `application-tracker.md`, `.gitignore` and placeholder resumes. Inside the repository it restores only what is missing and keeps every existing file.
 
-After creating the repository, stop. Tell the user the path, and that next they fill in `inputs/candidate.md` and `inputs/settings.md` in the repository, replace the placeholder resumes, and run this workflow from there, following `INSTRUCTIONS.md`.
+After creating the repository, ask about dependencies as above, then stop. Tell the user the path, and that next they replace the placeholder resumes and run this workflow from there, following `INSTRUCTIONS.md`.
 
 ### Step 2: Archive earlier days and check inputs
 
@@ -97,13 +109,13 @@ python scripts/workspace.py check
 
 `start` pins the run date, moves anything from an earlier day out of `tailored/` into `archive/`, and deletes old working files. Work from today stays in place, so a second run today adds to it.
 
-`check` prints JSON. Continue only when `ready` is true. Otherwise list every entry in `problems`, and for `candidate.errors` give the field, what is wrong and the `fix`, in one message, and stop. A placeholder resume always stops the run: tell the user to replace it with a real resume first, as `INSTRUCTIONS.md` describes. For `candidate.status` of `unfilled`, offer to fill in `candidate.md` together, using [references/candidate-fields.md](references/candidate-fields.md).
+`check` prints JSON. Continue only when `ready` is true. Otherwise list every entry in `problems`, and for `candidate.errors` give the field, what is wrong and the `fix`, in one message, and stop. A placeholder resume always stops the run: tell the user to replace it with a real resume first, as `INSTRUCTIONS.md` describes. A master resume must fill every page it uses, and a base resume must fit on one page. For `candidate.status` of `unfilled`, offer to fill in `candidate.md` together, using [references/candidate-fields.md](references/candidate-fields.md).
 
 The script checks format only. Check yourself that `industry`, `citizen`, each `location` and `school` are real, and ask about any that are not. Mention `candidate.warnings` once.
 
 ### Step 3: Find jobs
 
-Follow [references/find-jobs.md](references/find-jobs.md). It collects listings from `job-lists` in `candidate.md`, reads each posting, removes ineligible jobs, scores the rest against the master resume, and writes up to 20 rows to `working/application-table.md`. Jobs whose exact company and role are already in `application-tracker.md` are skipped automatically.
+Follow [references/find-jobs.md](references/find-jobs.md). It collects listings from `job-lists` in `candidate.md`, reads each posting, removes ineligible jobs, scores the rest against the master resume, and writes up to 20 rows to `working/application-table.md`. Jobs whose exact company and role are already in `application-tracker.md` are skipped automatically, and so are jobs listed only in countries outside `citizen` in `candidate.md`.
 
 When `spreadsheet-tracker` is set, read that spreadsheet before fetching postings, and mark jobs already in it `ineligible` with the reason `already in the spreadsheet tracker`. If you cannot open it, say so in your final message and continue.
 
@@ -111,11 +123,17 @@ Post the table. When it has no rows, say so, skip to step 7, and stop.
 
 ### Step 4: Tailor resumes
 
+Pick a base resume for each row. Read the resumes in `base/` and the rules in `system-instructions.md`, and match each role to the base resume whose rule or subject fits.
+
+When a rule covers the role, follow it. When no rule covers the role, you are unsure unless only one base resume could fit it: a role that could fit two counts as unsure, even if one looks closer. Do not guess or pick a default. Name the rows, list the base resumes, and ask the user which to use for each. In the same message, tell the user to add a rule to `inputs/system-instructions.md` so you won't need to ask next time. If nobody can answer, stop here and say which rows need a choice.
+
+Then assign them, using the table's row numbers. With only one base resume, leave out `--base`.
+
 ```bash
-python scripts/workspace.py assign
+python scripts/workspace.py assign --base "1=swe-intern,2=data-science-intern"
 ```
 
-For each row, this picks the base resume from the Base resumes table, creates `tailored/<Company>_<Role>/` (with `_2` when that folder already exists), copies the base resume's TEX and PDF into it under the row's file name, and adds the choices to the table. Every row now has a resume, even if tailoring it fails below.
+For each row, this creates `tailored/<Company>_<Role>/` (with `_2` when that folder already exists), copies the base resume's TEX and PDF into it under the row's file name, and adds the choices to the table. Every row now has a resume, even if tailoring it fails below.
 
 Then follow [references/tailor-resume.md](references/tailor-resume.md) to swap keywords. Every swap goes into the PDF and the TEX together: `apply` rejects any pair it cannot write to both, so never edit a tailored file by hand. A row whose posting cannot be read keeps its base resume unchanged. Say so in the report.
 
@@ -142,13 +160,19 @@ When `spreadsheet-tracker-access` is `write`, add the same applications to the s
 
 If nobody can answer, end the run here and leave `working/` in place. The user can ask you to continue later today.
 
+When the user later says they submitted a job and the table is gone, find its folder in `tailored/` or `archive/<date>/`, repeat the exact job, wait for a clear yes, and add it by folder. It is dated the day you add it:
+
+```bash
+python scripts/workspace.py track --folder tailored/<Company>_<Role>
+```
+
 ### Step 7: Clean up
 
 ```bash
 python scripts/workspace.py finish
 ```
 
-This deletes this run's working files, including `working/application-table.md`. Leave `tailored/` as it is: the first run on a new day archives it.
+This deletes this run's working files, including `working/application-table.md`. `tailored/` stays until a new day starts. When this run crossed midnight, `finish` archives it under the day the run started; otherwise the first run on a new day does.
 
 ## Report
 
@@ -158,14 +182,15 @@ End with at most three short lines after any tables the steps call for: what was
 
 | Command | Output |
 |---|---|
-| `python scripts/workspace.py preflight` | JSON: location, repository state, settings, problems, next step |
-| `python scripts/workspace.py setup [--no-install]` | Creates or restores the repository |
+| `python scripts/workspace.py preflight` | JSON: location, repository state, missing dependencies, settings, candidate status, problems, next step |
+| `python scripts/workspace.py setup` | Creates or restores the repository |
+| `python scripts/workspace.py install` | Creates `.venv` and installs `requirements.txt` |
 | `python scripts/workspace.py start` | Pins the run date; lists what it archived |
 | `python scripts/workspace.py check` | JSON: `ready`, problems, candidate status, each resume's status |
-| `python scripts/workspace.py assign` | One line per row: base resume and tailored folder |
+| `python scripts/workspace.py assign [--base "1=name,2=name"]` | One line per row: base resume and tailored folder |
 | `python scripts/workspace.py status` | Each table row: resume ready, tracked |
-| `python scripts/workspace.py track --rows 1,3` | Adds rows to `application-tracker.md`; skips any already there |
+| `python scripts/workspace.py track --rows 1,3` or `--folder <path>` | Adds rows to `application-tracker.md`; skips any already there |
 | `python scripts/workspace.py compile <file.tex>` | Rebuilds that resume's PDF |
-| `python scripts/workspace.py finish` | Deletes this run's working files |
+| `python scripts/workspace.py finish` | Deletes this run's working files; archives `tailored/` if the run crossed midnight |
 
 The commands for steps 3, 4 and 5 are in their reference files.

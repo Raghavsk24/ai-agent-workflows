@@ -8,7 +8,7 @@ A swap changes one keyword and nothing else. Sentences, phrasing, bullets, secti
 
 ### 4.1 Read the instructions
 
-Read `inputs/instructions/tailor-resume.md`. It can add to the defaults: swap in more sections ("also swap keywords in Projects"), never touch certain keywords ("keep Excel"), or prefer some keywords. It cannot override the swap rules below. When it asks for something they forbid (rewriting bullets, adding a skill without removing one, swapping unrelated keywords), follow this file and tell the user in your final message what you ignored and why.
+Read `inputs/system-instructions.md`. It can add to the defaults: swap in more sections ("also swap keywords in Projects"), never touch certain keywords ("keep Excel"), or prefer some keywords. It cannot override the swap rules below. When it asks for something they forbid (rewriting bullets, adding a skill without removing one, swapping unrelated keywords), follow this file and tell the user in your final message what you ignored and why.
 
 Turn it into settings: `--sections "Skills; Projects"` when it names extra sections, `--keep "Excel; SQL"` for keywords it says never to remove. By default, swaps touch the Skills section only and nothing is kept.
 
@@ -81,23 +81,22 @@ When in doubt, reject the pair. A smaller tailored resume beats a misleading one
 python scripts/tailor_resume/swap_keywords.py apply
 ```
 
-For each row, the script checks every approved pair again: the keyword to remove is still on the resume and in the base TEX, the keyword to add is not on the resume, and the swap is one-for-one. Then it writes the row's PDF and TEX in `tailored/<Company>_<Role>/`. Each new keyword is drawn in the place of the old one, in the same font and size, and the rest of the line shifts to fit. The TEX gets exactly the swaps the PDF accepted.
+For each row, the script checks every approved pair again: the keyword to remove is still on the resume and in the base TEX, the keyword to add is not on the resume, and the swap is one-for-one. Then it writes the row's TEX in `tailored/<Company>_<Role>/` and compiles its PDF from that TEX, so both hold the same swaps.
 
 The script rejects and reports a pair when:
 
-- **The line would run past the right margin.** Pick a shorter keyword for that spot, or drop the pair.
-- **The rest of the line has a symbol the PDF cannot redraw**, such as a dash with no text mapping. Drop the pair.
+- **The new keyword would wrap its line or add a page.** Pick a shorter keyword for that spot, or drop the pair.
 - **The keyword is not at its recorded spot, or the base resume changed since the plan.** Rerun `plan`.
 - **The keyword is not in the base `.tex`.** The base PDF and TEX differ. Drop the pair, and tell the user to rebuild that base resume with `workspace.py compile`.
 - **The keyword is not in `known-skills`.** Drop the pair.
 
-It also prints a `NOTE` when the resume's embedded font lacks a letter the new keyword needs. PDF fonts often carry only the letters the original resume used (Jake's Resume has no `X` or `Z`), so that keyword is drawn in the closest standard font. Tell the user, because the font change can be visible. A `WARNING` means a written keyword cannot be read back from the PDF text; tell the user that row's resume may not pass ATS for that keyword.
+A `WARNING` means a written keyword cannot be read back from the PDF text; tell the user that row's resume may not pass ATS for that keyword.
 
 Fix the plan and rerun `apply` until every approved pair is written. Rerunning is safe: each output is rebuilt from the base resume, and the result is recorded under `result` in `plan.json`.
 
 ### 4.6 Report
 
-For each row, give one line: the company and role, which base resume it used, how many keywords were swapped, and the output folder. Then add at most two more lines covering anything the user must know: postings that could not be read, font fallbacks, and system-prompt instructions you ignored. Do not list every swap unless the user asks; they are in each row's `plan.json`.
+For each row, give one line: the company and role, which base resume it used, how many keywords were swapped, and the output folder. Then add at most two more lines covering anything the user must know: postings that could not be read, and system-prompt instructions you ignored. Do not list every swap unless the user asks; they are in each row's `plan.json`.
 
 ## Scripts
 
@@ -105,6 +104,6 @@ For each row, give one line: the company and role, which base resume it used, ho
 |---|---|
 | `python scripts/tailor_resume/extract_keywords.py [--row ID]` | Per row: keyword count and top keywords, or the URL you must fetch yourself |
 | `python scripts/tailor_resume/swap_keywords.py plan [--sections S] [--keep K] [--row ID]` | Proposed pairs with similarity scores, saved to `plan.json` |
-| `python scripts/tailor_resume/swap_keywords.py apply [--row ID]` | Swaps written, rejected pairs with the reason, font notes, output path |
+| `python scripts/tailor_resume/swap_keywords.py apply [--row ID]` | Swaps written, rejected pairs with the reason, output path |
 
 The row id is a short hash of the row's URL, printed by both scripts. Run the scripts; you do not need to read them.

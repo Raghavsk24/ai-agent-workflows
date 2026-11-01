@@ -52,7 +52,7 @@ For `job-lists`, suggest sources that fit the user's job type. For US tech inter
 - **age**: Ineligible when the posting sets a minimum age above the user's age ("must be 18 or older").
 - **job-type**: Ineligible when the posting is a different type. Internship titles (intern, co-op, apprentice) are internships. Part-time internships pass for `part-time`.
 - **education**: Levels rank high school < bachelors < masters < PhD. Ineligible when the posting requires a level above the user's. When a posting accepts several levels ("BS, MS, or PhD"), the lowest one counts. "Or equivalent experience" waives the rule. A title limited to a higher level ("Master's Data Science Internship") makes the job ineligible too; the agent marks these right after `queue`.
-- **industry**: Passes when the role, company, or posting names one of the industries in `candidate.md`. Otherwise the job goes to review, and the agent decides whether the role is in or adjacent to the industry. Narrower targets belong in `inputs/instructions/find-jobs.md`.
+- **industry**: Passes when the role, company, or posting names one of the industries in `candidate.md`. Otherwise the job goes to review, and the agent decides whether the role is in or adjacent to the industry. Narrower targets belong in `inputs/system-instructions.md`.
 - **gender** and **race**: Only a posting that restricts eligibility to a group triggers these ("open only to students who identify as women"). Equal-opportunity boilerplate and "we encourage X to apply" never do. Explicit restrictions the user is outside of are ineligible. Softer wording ("designed for") and users who chose `prefer not to say` go to review.
 - **citizen**: A US citizenship or security clearance requirement is ineligible for non-US citizens. Any other country's citizenship requirement passes when it matches the user's countries and otherwise goes to review.
 - **US visa status**:
@@ -62,8 +62,9 @@ For `job-lists`, suggest sources that fit the user's job type. For US tech inter
   - "Will not sponsor now or in the future": `F1 visa` and `H1B visa` are both ineligible.
 - **veteran**: Ineligible only for postings limited to veterans or transitioning service members (SkillBridge) when the user answered `no`.
 - **location**: Passes when a posting's residency rule ("must reside in Texas") names one of the user's cities, states or countries. Any other residency rule, and "within commuting distance", goes to review.
+- **work-country**: Ineligible when every listed location names a country outside `citizen`. A place with no recognized country passes, so when a posting names a foreign city without its country, decide it yourself. If `inputs/system-instructions.md` says the user can work in that country, overturn the fail.
 - **work-setting**: `online` users are ineligible for on-site or hybrid roles. `in-person` users are ineligible for remote-only roles. `both` always passes.
-- **graduation** (from `graduation-date` in `candidate.md`, or Additional User Information in `inputs/instructions/find-jobs.md`): A posting's graduation window ("between December 2027 and June 2028") is checked automatically when the user's graduation date is known. Class-standing limits ("rising seniors only") go to review.
+- **graduation** (from `graduation-date` in `candidate.md`, or Additional User Information in `inputs/system-instructions.md`): A posting's graduation window ("between December 2027 and June 2028") is checked automatically when the user's graduation date is known. Class-standing limits ("rising seniors only") go to review.
 
 ### Deciding review items
 

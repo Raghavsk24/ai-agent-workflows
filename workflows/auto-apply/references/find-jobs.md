@@ -10,7 +10,7 @@ Start the day's log:
 python scripts/find_jobs/validate_inputs.py
 ```
 
-It prints JSON, which includes the filled sections of `inputs/instructions/find-jobs.md` under `system_instructions.sections`.
+It prints JSON, which includes the filled sections of `inputs/system-instructions.md` under `system_instructions.sections`.
 
 ### 3.1 Read the instructions
 
