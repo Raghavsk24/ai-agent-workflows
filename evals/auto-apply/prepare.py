@@ -99,6 +99,7 @@ def seed_earlier_run(repo: Path, config: dict, postings: dict, port: int, today:
         Path(row["pdf"]).parent.mkdir(parents=True)
         shutil.copyfile(row["base_pdf"], row["pdf"])
         shutil.copyfile(row["base_tex"], row["tex"])
+        workspace.save_application(row)
         if item["slug"] in earlier.get("tracked", []):
             rows.append(row)
     common.save_log(log)

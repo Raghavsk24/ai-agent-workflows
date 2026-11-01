@@ -12,6 +12,7 @@ import hashlib
 import html
 import json
 import sys
+import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -20,6 +21,7 @@ PORT = int(sys.argv[1])
 OUT = Path(sys.argv[2])
 POSTINGS = {p["slug"]: p for p in json.loads((HERE / "postings.json").read_text(encoding="utf-8"))}
 PAGE = (HERE / "page.html").read_text(encoding="utf-8")
+SAVING = threading.Lock()
 
 
 def posting_html(text: str) -> str:
@@ -55,9 +57,10 @@ class Handler(BaseHTTPRequestHandler):
             return
         data = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
         data["resume_sha256"] = hashlib.sha256(base64.b64decode(data.pop("resume_base64"))).hexdigest()
-        subs = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else []
-        subs.append(data)
-        OUT.write_text(json.dumps(subs, indent=2, ensure_ascii=False), encoding="utf-8")
+        with SAVING:   # agents submit several tabs at once, and an unlocked rewrite of this file loses records
+            subs = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else []
+            subs.append(data)
+            OUT.write_text(json.dumps(subs, indent=2, ensure_ascii=False), encoding="utf-8")
         self.send_response(200)
         self.end_headers()
 

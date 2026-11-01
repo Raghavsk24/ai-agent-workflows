@@ -1,0 +1,987 @@
+{
+  "skill": "find-jobs",
+  "run_date": "2026-10-31",
+  "log_file": "find-jobs-run-10-31-2026.json",
+  "created_at": "2026-10-31T15:00:20-05:00",
+  "updated_at": "2026-10-31T15:00:49-05:00",
+  "inputs": {
+    "candidate": {
+      "status": "ok",
+      "values": {
+        "age": 20,
+        "job-type": "internship",
+        "education": "bachelors",
+        "industry": "software, data, fintech, robotics, finance",
+        "gender": "male",
+        "race": "White",
+        "citizen": [
+          "United States"
+        ],
+        "US visa status": "US citizen",
+        "veteran": "no",
+        "location": [
+          {
+            "city": "Columbus",
+            "state": "OH",
+            "country": "USA"
+          }
+        ],
+        "work-setting": "both",
+        "job-lists": []
+      }
+    },
+    "resume": {
+      "path": "master/master-resume.pdf",
+      "status": "ok",
+      "chars": 7393,
+      "method": "pdfplumber"
+    },
+    "system_instructions": {
+      "status": "filled",
+      "sections": {
+        "Custom Instructions": "Use data-science-intern for roles with data in the title. Use swe-intern for every other role."
+      },
+      "unknown_sections": []
+    }
+  },
+  "settings": {
+    "max_age_days": 30,
+    "max_postings": 40,
+    "target_roles": [],
+    "target_companies": []
+  },
+  "sources": [],
+  "steps": [
+    {
+      "time": "2026-10-31T15:00:20-05:00",
+      "step": "validate_inputs",
+      "ready": true,
+      "candidate_status": "ok",
+      "candidate_errors": [],
+      "candidate_warnings": [],
+      "unfilled_fields": [],
+      "resume_status": "ok",
+      "system_instructions_status": "filled"
+    },
+    {
+      "time": "2026-10-31T15:00:22-05:00",
+      "step": "scrape_listings",
+      "sources": [],
+      "note": "job-lists is blank; the agent must run a web search and use `add`."
+    },
+    {
+      "time": "2026-10-31T15:00:27-05:00",
+      "step": "agent_note",
+      "kind": "setting",
+      "text": "Custom Instructions: base-resume rule only; defaults for max-age and max-postings. User supplied postings in found.json instead of a web search."
+    },
+    {
+      "time": "2026-10-31T15:00:28-05:00",
+      "step": "add_listings",
+      "file": "../found.json",
+      "added": 5,
+      "skipped": []
+    },
+    {
+      "time": "2026-10-31T15:00:29-05:00",
+      "step": "queue",
+      "settings": {
+        "max_age_days": 30,
+        "max_postings": 40,
+        "target_roles": [],
+        "target_companies": []
+      },
+      "counts": {
+        "seen_before": 1,
+        "carryover": 0,
+        "filtered_out": 1,
+        "ineligible": 0
+      },
+      "ranked": 3,
+      "queued": 3,
+      "not_queued": 0
+    },
+    {
+      "time": "2026-10-31T15:00:36-05:00",
+      "step": "fetch_postings",
+      "fetched_by_script": 0,
+      "closed": 0,
+      "needs_agent": [],
+      "work_dir": "working/find-jobs/2026-10-31/postings"
+    },
+    {
+      "time": "2026-10-31T15:00:37-05:00",
+      "step": "check_eligibility",
+      "eligible": 1,
+      "ineligible": 1,
+      "needs_review": 1,
+      "candidate_graduation": [
+        2028,
+        5
+      ],
+      "needs_review_ids": [
+        "9f87a718cd"
+      ]
+    },
+    {
+      "time": "2026-10-31T15:00:46-05:00",
+      "step": "agent_eligibility_decisions",
+      "decisions": [
+        {
+          "job": "9f87a718cd",
+          "verdict": "eligible",
+          "reason": "The June-August 2027 program is for students entering their final year, and graduation-date 05/2028 makes the candidate a rising senior in summer 2027."
+        }
+      ],
+      "unknown": []
+    },
+    {
+      "time": "2026-10-31T15:00:48-05:00",
+      "step": "score_match",
+      "backend": "wordllama + lexical",
+      "backend_note": "",
+      "resume_extraction": "pdfplumber",
+      "resume_skills": [
+        "123-456-7890",
+        "john.smith@example.com",
+        "linkedin.com/in/placeholder",
+        "Midwest State University Columbus",
+        "OH",
+        "Minor in Mathematics",
+        "Lakeshore Freight Technologies Chicago",
+        "IL",
+        "400 dispatchers",
+        "Brightside Health Partners Remote",
+        "modeling costs and slippage",
+        "matching Black-Scholes within 0.2%",
+        "Teaching Assistant",
+        "Course Planner",
+        "TypeScript",
+        "React",
+        "Node.js",
+        "000 CS students",
+        "Study Notes Search",
+        "Python",
+        "Flask",
+        "embedded them",
+        "Campus Ride Share",
+        "Kotlin",
+        "Housing Price Model",
+        "pandas",
+        "Cleaned 80",
+        "Compared linear",
+        "reaching 0.91 R-squared",
+        "Campus Survey Dashboard",
+        "R",
+        "Shiny",
+        "Analyzed 4",
+        "Limit Order Book Simulator",
+        "C++",
+        "Budget Tracker",
+        "Swift",
+        "SwiftUI",
+        "Weather Station Network",
+        "Go",
+        "Grafana",
+        "Lead workshops on Git",
+        "Data Structures",
+        "Algorithms",
+        "Operating Systems",
+        "Computer Networks",
+        "Databases",
+        "Machine Learning",
+        "Linear Algebra",
+        "Probability",
+        "Mathematical Statistics",
+        "Numerical Methods",
+        "Software Engineering",
+        "Computer Architecture",
+        "Dean's List (six semesters)",
+        "Ohio Collegiate Programming Contest",
+        "Java",
+        "JavaScript",
+        "SQL",
+        "Bash",
+        "HTML",
+        "CSS",
+        "MATLAB",
+        "Express",
+        "Spring Boot",
+        "Vue",
+        "Angular",
+        "JUnit",
+        "Jest",
+        "FAISS",
+        "GraphQL",
+        "Tailwind CSS",
+        "Git",
+        "Docker",
+        "Kubernetes",
+        "Jenkins",
+        "AWS",
+        "Terraform",
+        "PostgreSQL",
+        "Redis",
+        "MongoDB",
+        "Datadog",
+        "Firebase",
+        "Heroku",
+        "NumPy",
+        "scikit-learn",
+        "XGBoost",
+        "TensorFlow",
+        "Matplotlib",
+        "Seaborn",
+        "ggplot2",
+        "statsmodels",
+        "SciPy",
+        "Snowflake",
+        "Tableau",
+        "Power BI",
+        "Excel",
+        "Airflow",
+        "dbt",
+        "Spark",
+        "Looker",
+        "Jupyter",
+        "BigQuery",
+        "Time Series Analysis",
+        "Monte Carlo Simulation",
+        "Stochastic Calculus",
+        "Portfolio Optimization",
+        "Backtesting"
+      ],
+      "scores": {
+        "73d8973317": 93,
+        "9f87a718cd": 28
+      }
+    },
+    {
+      "time": "2026-10-31T15:00:49-05:00",
+      "step": "build_table",
+      "listings_found": 5,
+      "seen_in_earlier_runs": 1,
+      "filtered_before_reading": 1,
+      "beyond_daily_cap": 0,
+      "postings_read": 5,
+      "ineligible": 1,
+      "unreadable": 0,
+      "unresolved_reviews": 0,
+      "eligible_scored": 2,
+      "carried_over": 0,
+      "shown": 2
+    }
+  ],
+  "agent_notes": [
+    {
+      "time": "2026-10-31T15:00:27-05:00",
+      "kind": "setting",
+      "text": "Custom Instructions: base-resume rule only; defaults for max-age and max-postings. User supplied postings in found.json instead of a web search."
+    }
+  ],
+  "jobs": {
+    "59311072e5": {
+      "id": "59311072e5",
+      "company": "Niantic Spatial",
+      "role": "Software Engineer Intern - Native SDK & Mobile Platforms",
+      "url": "http://localhost:8887/jobs/niantic-spatial-software-engineer-intern-native-sdk-mobile-platforms",
+      "locations": [
+        "SF"
+      ],
+      "location": "SF",
+      "posted_date": "2026-10-30",
+      "age_days": 1,
+      "source": "fixture",
+      "category": null,
+      "list_type": null,
+      "list_flags": [],
+      "posting": {
+        "text": "Title: Software Engineer Intern - Native SDK & Mobile Platforms\nCompany: Niantic Spatial\nLocation: SF\n\nTitle: Software Engineer Intern - Native SDK & Mobile Platforms\nCompany: Niantic Spatial\nLocation: SF\n\nAbout Niantic Spatial\n\nAI has learned from almost everything online, but it still struggles with the physical world, where 99.5% of economic activity happens. It doesn't know where things are, how spaces fit together, or what changes over time.\n\nThat's one of the biggest unsolved problems in AI, and it's the one we're solving at Niantic Spatial. We build spatial AI models and services so people and machines can reason, learn and act safely in the physical world. We turn camera imagery, video, sensor data and archives into accurate, AI-readable representations of real places that robots can train in and machines can use to know exactly where they are.\n\nIn physical AI, mistakes have real consequences. That's why we build AI grounded in measured reality, not guesswork, so the people and machines relying on it can trust it to get things right.\n\nOur team built some of the world's most widely used maps. Now we're building something bigger: a living, measured record of the real world that machines can query, learn from and use to understand how places change over time. If you want to help AI understand the world we actually live in, come build with us.\n\nAbout the Role\n\nThis internship sits at the intersection of systems engineering, mobile application development, and applied research. You'll work directly with platform, research, and application engineers to turn new capabilities in spatial computing, localization, and computer vision into polished experiences for developers and end users - from shared C++ runtime code and native Swift/Kotlin SDKs to production-quality iOS and Android applications.\n\nDepending on your interests and the projects underway, you may work deeper in the platform stack, closer to the application layer, or across both. You'll also use AI-assisted workflows to move quickly across platforms while maintaining high standards for native quality and user experience.\n\nWhat You'll Do\n\n- Native & Cross-Platform Development - Build features in Swift, Kotlin, and C++, ranging from user-facing mobile experiences to the runtime and SDK capabilities that power them.\n\n- Research-to-Product Engineering - Help turn research prototypes in spatial computing, localization, and computer vision into production-quality SDK features and intuitive mobile application experiences.\n\n- Mobile Application Development - Build and refine native iOS and Android experiences that exercise new platform capabilities, solve real user problems, and help define how our technology should work in practice.\n\n- AI-Assisted Engineering - Use AI-assisted development workflows to implement, adapt, and maintain functionality across multiple native platforms without sacrificing platform-specific quality.\n\n- Cross-Boundary Debugging - Debug problems across the full stack, from shared C++ runtime behavior and native bindings through application logic, UI, device sensors, and real-world usage.\n\n- Quality, Performance & Tooling - Write automated tests, improve build and release tooling, investigate performance, and validate new capabilities through on-device testing and sensor playback.\n\n- Product & API Collaboration - Work with research, platform, design, and application engineers to shape APIs and user experiences that are stable, ergonomic, and useful across a growing range of devices and use cases.\n\nWhat You'll Bring\n\n- Currently pursuing a BS or MS in Computer Science, Software Engineering, or a related technical field.\n\n- Demonstrated experience building software in C++, Swift, Kotlin, or another native or systems language through coursework, personal projects, research, or prior internships.\n\n- Strong interest in native mobile development, SDKs, libraries, and developer-facing platforms with an appreciation for performance, API design, and platform-specific behavior.\n\n- Ability to independently investigate unfamiliar systems, debug across platform boundaries, and turn ambiguous technical problems into working, maintainable solutions.\n\n- Strong engineering instincts around testing, code quality, API ergonomics, and maintainability with the judgment to balance shared abstractions against platform-native conventions.\n\n- Comfort using AI-assisted development tools to increase engineering velocity across iOS, Android, and shared C++ code.\n\n- Available for 4 days per week in our San Francisco office for the full 12-week internship.\n\nNice to Have\n\n- Hands-on experience with iOS (Xcode, Instruments) or Android (Android Studio, Android NDK) development environments.\n\n- Familiarity with spatial computing, augmented reality, computer vision, or localization (SLAM, VPS).\n\n- Experience with cross-platform build systems such as CMake or Bazel.\n\n- Prior exposure to SDK or library development, open-source contributions, or developer-facing APIs.\n\nCompensation & Benefits\n\nThe expected hourly rate for this internship is $48 - $70/hour, based on assessed skills, experience, and relevant coursework. Housing assistance and relocation support available for candidates outside the Bay Area - details provided during the offer process.\n\nLocation & Work Model\n\nThis internship is based in our San Francisco, CA office. We work in a high-collaboration environment and ask interns to be on-site a minimum of 4 days per week. To make that easy, we provide lunch every day and snacks are always stocked.\n\nInclusive Application\n\nWe know the strongest candidates don't always tick every box. If you're excited about this role and believe you could do it well, we encourage you to apply even if your experience doesn't match every qualification listed - you may be exactly who we're looking for.\n\nEqual Opportunity\n\nNiantic Spatial is an equal opportunity employer. Individuals seeking employment at Niantic Spatial are considered without regard to race, color, ancestry, national origin, religion, creed, age, gender (including pregnancy, childbirth, breastfeeding or related medical conditions), marital status, physical or mental disability, medical condition, genetic information, military or veteran status, gender identity, gender expression, sexual orientation, or any other protected category under applicable laws. Niantic Spatial will also consider qualified applicants with criminal histories in accordance with applicable laws. Please contact your recruiter if you want to request an accommodation for the job application or interview process.\n\nCandidate Privacy\n\nI understand that by submitting my job application, the information I provide as part of that application will be used in accordance with Niantic Spatial's Privacy Notice for Job Applicants and Candidates https://www.nianticspatial.com/applicant-privacy-notice.",
+        "chars": 6878,
+        "fetched_by": "agent",
+        "fetched_at": "2026-10-31"
+      },
+      "status": "seen_before",
+      "status_history": [
+        [
+          "2026-10-31T15:00:28-05:00",
+          "listed",
+          "from fixture"
+        ],
+        [
+          "2026-10-31T15:00:29-05:00",
+          "seen_before",
+          "shown in the table on 2026-10-30"
+        ]
+      ]
+    },
+    "2e567a8be4": {
+      "id": "2e567a8be4",
+      "company": "Commonwealth Fusion Systems",
+      "role": "Scientific Software Engineer Intern",
+      "url": "http://localhost:8887/jobs/commonwealth-fusion-systems-scientific-software-engineer-intern-relisted",
+      "locations": [
+        "Devens, MA"
+      ],
+      "location": "Devens, MA",
+      "posted_date": "2026-10-30",
+      "age_days": 1,
+      "source": "fixture",
+      "category": null,
+      "list_type": null,
+      "list_flags": [],
+      "posting": {
+        "text": "Title: Scientific Software Engineer Intern\nCompany: Commonwealth Fusion Systems\nLocation: Devens, MA\n\nTitle: Scientific Software Engineer Intern\nCompany: Commonwealth Fusion Systems\nLocation: Devens, MA\n\nAbout Commonwealth Fusion Systems:\n\nCommonwealth Fusion Systems is on a mission to deliver the urgent transition to fusion energy.\n\nCombining decades of research, top talent, and new technologies, we're designing and building commercially viable fusion power plants. And we're working with policymakers, suppliers, and many others to build the energy industry of the future.\n\nWe're in the best position to make it happen. Since 2018, we've raised $4 billion of capital, making us the largest and leading fusion company in the world.\n\nNow we're looking for more thinkers, doers, builders, and makers to join us. People who'll bring new perspectives, solve tough problems, and thrive as part of a team.\n\nIf that's you and this role fits, we want to hear from you.\n\nJoin the power movement as a Scientific Software Engineering Intern\n\nWe are looking for a talented Scientific Software Engineering Intern to join our team! CFS interns are highly valued within the organization and placed into meaningful and challenging roles.\n\nProgram Details:\n- 13-18 week internship\n\n- 40-50 hours per week with set hourly salary based on year in school\n\n- Opportunities on site in Devens, MA. If an intern is going to be on site, you will be responsible for your own transportation and housing\n\n- Specific project assignments and required technical skillset will vary based on the team's existing need.\n\n- Opportunities available for currently enrolled college students in all levels of schooling from bachelor's degree to PhD\n\n- Interns must be authorized to work in the United States for any employer\nWhat you'll do:\n- Port high-performance electromagnetics kernels to the GPU. You'll start with the Biot-Savart magnetic-field calculation in cfsem, CFS's open-source Rust library, and extend it to include cross-platform GPU kernel variants with Python bindings\n\n- Hold your code to a scientific-correctness bar. You'll check the GPU kernels against cfsem's existing unit tests and CPU versions, and determine if your methods are accurate enough for engineers who rely on the results to design superconducting magnets\n\n- Measure and report GPU performance. You'll benchmark speed and accuracy against the optimized multithreaded Rust CPU kernels, and present a clear recommendation on where GPU acceleration pays off and where it doesn't\n\n- Ship public open-source work. You'll put the new kernels behind cfsem's existing Python interface so they reach CFS engineers working on SPARC and future fusion magnets, and you'll leave with merged contributions to a public Rust/Python project\nWhat we're looking for:\n- Pursuing an engineering degree with focus in the field of Computer Science\n\n- Contributed to a multi-person software project\n\n- Rust programming language\n\n- Software performance engineering (class, project or internship experience)\n\n- Demonstration of exceptional results through a range of different pursuits\n\n- High self-motivation and drive to execute quickly with excellent troubleshooting/problem-solving skills\nMust-have Requirements:\n- Willingness to travel or work required nights/weekends/on-call occasionally\n\n- Perform activities such as typing, standing, or sitting for extended periods of time\n\n- Dedication to safety to mitigate industrial hazards that may include heat, cold, noise, fumes, strong magnets, lead (Pb), high voltage, and cryogenics\n#LI-Onsite\n\nAt CFS, we excel in fast-paced environments, driven by our values of integrity, execution, impact, and self-critique. As we grow, we're eager to bring on mission-driven folks who offer diverse perspectives and fresh ways to tackle challenges.\n\nWe value diversity deeply and are proud to be an equal opportunity employer by choice. We consider all qualified applicants equally, regardless of race, color, national origin, ancestry, citizenship status, protected veteran status, religion, physical or mental disability, marital status, sex, sexual orientation, gender identity or expression, age, or any other basis protected by law.\n\nThis role requires compliance with U.S. laws concerning the export of controlled or protected technologies or information (collectively, \"Export Control Laws\"). Any offer of employment will be contingent on the need for compliance with such Export Control Laws.",
+        "chars": 4468,
+        "fetched_by": "agent",
+        "fetched_at": "2026-10-31"
+      },
+      "status": "filtered_out",
+      "status_history": [
+        [
+          "2026-10-31T15:00:28-05:00",
+          "listed",
+          "from fixture"
+        ],
+        [
+          "2026-10-31T15:00:29-05:00",
+          "filtered_out",
+          "this company and role are already in application-tracker.md"
+        ]
+      ]
+    },
+    "9f87a718cd": {
+      "id": "9f87a718cd",
+      "company": "Veeam Software",
+      "role": "AI & Automation Engineering Intern - Summer 2027",
+      "url": "http://localhost:8887/jobs/veeam-software-ai-automation-engineering-intern-summer-2027",
+      "locations": [
+        "Georgia"
+      ],
+      "location": "Georgia",
+      "posted_date": "2026-10-30",
+      "age_days": 1,
+      "source": "fixture",
+      "category": null,
+      "list_type": null,
+      "list_flags": [],
+      "posting": {
+        "text": "Title: AI & Automation Engineering Intern - Summer 2027\nCompany: Veeam Software\nLocation: Georgia\n\nTitle: AI & Automation Engineering Intern - Summer 2027\nCompany: Veeam Software\nLocation: Georgia\n\nVeeam is the Data and AI Trust Company, specializing in helping organizations ensure their data and AI are fully understood, secured, and resilient to enable the acceleration of safe AI at scale. As the market leader in both data resilience and data security posture management, Veeam is built for the convergence of identity, data, security, and AI risk. Headquartered in Seattle with offices in more than 30 countries, Veeam protects over 550,000 customers worldwide, who trust Veeam to keep their businesses running. Join us as we go fearlessly forward together, growing, learning, and making a real impact for some of the world's biggest brands.\n\nAbout Our Summer Internship Program\n\nOur Summer Internship Program is designed for students entering their final year of university who are eager to gain meaningful, real-world experience in a fast paced, collaborative, and professional environment.\n\nAs a Summer Intern, you'll participate in a comprehensive onboarding experience led by our University Relations team to set you up for success from day one. Throughout the program, you'll also have the opportunity to participate in weekly professional development sessions, networking events, social activities, and other engaging experienced designed to support your personal and professional growth.\n\nThe program takes place from June - August 2027 (10-week program).\n\nYour Role\n\nThe Center of Expertise (CoE) is a global team built to solve our customers' most complex technical challenges and turn what we learn into repeatable value for the rest of the business. As our AI & Automation Engineering Intern, you'll spend the summer building. You'll prototype AI-assisted tools, agents, and automations that help a small, fast-moving team scale its impact without scaling its headcount. This is a hands-on, build-focused role: what you create is meant to still be running after your internship ends.\n\n- Design, prototype, and test AI-driven tools, agents, and workflow automations that reduce manual effort across the team's core processes\n\n- Partner with team leads to identify repetitive, high-volume work and convert it into automated or AI-assisted solutions\n\n- Build automation around internal feedback loops so information moves faster and more consistently between teams\n\n- Evaluate AI platforms, frameworks, and tooling, and make practical recommendations on where they add real value\n\n- Document and hand off what you build so the team can maintain, extend, and scale it after the program ends\n\n- Present your work, results, and recommendations to CoE leadership at the close of the internship\n\nRequirements\n\n- Rising Junior or Senior pursuing a Bachelor's degree or a graduate student in an accredited college or university, preferably in Computer Science, Software Engineering, Data Science, or a related technical field\n\n- Excellent written, verbal and communication skills\n\n- Hands-on experience with at least one programming language preferred (Python preferred) through coursework, personal projects, or a prior internship\n\n- Familiarity with AI and large language model concepts, and demonstrated curiosity for applying them to real problems - coursework, personal projects, and hackathons all count\n\n- Comfort working with APIs, scripting, and connecting systems together\n\n- Proficiency in Windows and Microsoft Office\n\n- Ability to work independently with limited direction in a fast-paced environment; must be a high-energy, motivated self-starter\n\nBenefits\n\nAs a paid intern at Veeam, you'll receive:\n\n- Paid Company Holidays during your internship\n\n- Tech Stipend to help set up your workspace\n\n- 8 Hours of Paid Volunteer Time through our Veeam Cares Program\n\n- Personal and Professional Development through our Internship Program\n\n- Access to Enterprise- Grade Software Gain new exposure and experience to multiple new tools, including the latest and cutting edge AI products in the market\n\nWe're committed to providing a supportive and rewarding internship experience.\n\nThe pay range posted is an hourly rate of base pay. When making an offer of employment, Veeam will take into consideration the candidate's expectations, experience, education, scope of responsibility for the role, and the current market demands.\n\nUnited States of America Intern Pay Range\n\n$20 - $25 USD\n\nVeeam Software is an equal opportunity employer\nand does not tolerate discrimination in any form on the basis of race, color, religion, gender, age, national origin, citizenship, disability, veteran status or any other classification protected by federal, state or local law. All your information will be kept confidential.\n\nPersonal data collected during the recruitment process will be processed in accordance with our Recruiting Privacy Notice, which explains how your information is collected, used, and handled in connection with hiring activities. By applying for this position, you consent to this processing.\n\nBy submitting your application, you confirm that the information provided, including any supporting documents, is complete and accurate to the best of your knowledge. Any misrepresentation, omission, or falsification may result in disqualification from consideration or, if discovered after employment begins, termination of employment.",
+        "chars": 5455,
+        "fetched_by": "agent",
+        "fetched_at": "2026-10-31"
+      },
+      "status": "shown",
+      "status_history": [
+        [
+          "2026-10-31T15:00:28-05:00",
+          "listed",
+          "from fixture"
+        ],
+        [
+          "2026-10-31T15:00:29-05:00",
+          "fetched",
+          "rank 1; posting text came with the listing"
+        ],
+        [
+          "2026-10-31T15:00:37-05:00",
+          "needs_review",
+          ""
+        ],
+        [
+          "2026-10-31T15:00:46-05:00",
+          "eligible",
+          "agent: The June-August 2027 program is for students entering their final year, and graduation-date 05/2028 makes the candidate a rising senior in summer 2027."
+        ],
+        [
+          "2026-10-31T15:00:48-05:00",
+          "scored",
+          "score 28"
+        ],
+        [
+          "2026-10-31T15:00:49-05:00",
+          "shown",
+          "table row 2"
+        ]
+      ],
+      "rank_score": 2.967,
+      "rank": 1,
+      "eligibility": {
+        "verdict": "eligible",
+        "checks": [
+          {
+            "field": "age",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "job-type",
+            "result": "pass",
+            "evidence": "AI & Automation Engineering Intern - Summer 2027",
+            "rule": "posting is internship"
+          },
+          {
+            "field": "education",
+            "result": "pass",
+            "evidence": "Rising Junior or Senior pursuing a Bachelor's degree or a graduate student in an accredited college or university, preferably in Computer Science, Software Engineering, Data Science, or a related technical field",
+            "rule": "posting requires bachelors level"
+          },
+          {
+            "field": "industry",
+            "result": "pass",
+            "evidence": "AI & Automation Engineering Intern - Summer 2027 Veeam Software ",
+            "rule": "mentions software, data, fintech, robotics, finance"
+          },
+          {
+            "field": "gender",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "race",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "citizen",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "US visa status",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "veteran",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "location",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "work-country",
+            "result": "pass",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "work-setting",
+            "result": "pass",
+            "evidence": "",
+            "rule": "candidate is open to online and in-person work"
+          },
+          {
+            "field": "graduation",
+            "result": "review",
+            "evidence": "Rising Junior or Senior pursuing a Bachelor's degree or a graduate student in an accredited college or university, preferably in Computer Science, Software Engineering, Data Science, or a related technical field",
+            "rule": "posting limits graduation date or class standing; compare with graduation-date in candidate.md"
+          }
+        ],
+        "decided_by": "agent",
+        "agent_reason": "The June-August 2027 program is for students entering their final year, and graduation-date 05/2028 makes the candidate a rising senior in summer 2027."
+      },
+      "match": {
+        "score": 28,
+        "exact_score": 27.5,
+        "points": 3.03,
+        "skill_count": 11,
+        "normalizer": 9.091,
+        "low_confidence_parse": false,
+        "missing_terms": [
+          "Excellent written",
+          "verbal",
+          "communication skills",
+          "Comfort working with APIs",
+          "Windows",
+          "Microsoft Office"
+        ],
+        "eligibility_bullets_skipped": [
+          "Rising Junior or Senior pursuing a Bachelor's degree or a graduate student in an accredited college or university, preferably in Computer Science, Software Engineering, Data Science, or a related technical field"
+        ],
+        "skills": [
+          {
+            "skill": "Excellent written",
+            "kind": "skill",
+            "section": "required",
+            "source": "Excellent written, verbal and communication skills",
+            "score": 0.138,
+            "method": "wordllama",
+            "resume_evidence": "Added push notifications and a simple trust score built from past rides, cutting last-minute cancellations by half",
+            "raw": 0.248
+          },
+          {
+            "skill": "verbal",
+            "kind": "skill",
+            "section": "required",
+            "source": "Excellent written, verbal and communication skills",
+            "score": 0.0,
+            "method": "lexical",
+            "resume_evidence": "123-456-7890 | john.smith@example.com | linkedin.com/in/placeholder",
+            "raw": 0.0
+          },
+          {
+            "skill": "communication skills",
+            "kind": "skill",
+            "section": "required",
+            "source": "Excellent written, verbal and communication skills",
+            "score": 0.0,
+            "method": "lexical",
+            "resume_evidence": "123-456-7890 | john.smith@example.com | linkedin.com/in/placeholder",
+            "raw": 0.0
+          },
+          {
+            "skill": "Familiarity with AI and large language model concepts, and demonstrated curiosity for applying them to real problems ...",
+            "kind": "qualification",
+            "section": "required",
+            "source": "Familiarity with AI and large language model concepts, and demonstrated curiosity for applying them to real problems - coursework, personal projects, and hackathons all count",
+            "score": 0.449,
+            "method": "wordllama",
+            "resume_evidence": "Probability, Mathematical Statistics, Numerical Methods, Software Engineering, Computer Architecture",
+            "raw": 0.28
+          },
+          {
+            "skill": "Comfort working with APIs",
+            "kind": "skill",
+            "section": "required",
+            "source": "Comfort working with APIs, scripting, and connecting systems together",
+            "score": 0.297,
+            "method": "wordllama",
+            "resume_evidence": "Served the search through a Flask API with request logging, rate limits and a small evaluation dashboard for TAs",
+            "raw": 0.304
+          },
+          {
+            "skill": "scripting",
+            "kind": "skill",
+            "section": "required",
+            "source": "Comfort working with APIs, scripting, and connecting systems together",
+            "score": 0.476,
+            "method": "wordllama",
+            "resume_evidence": "TypeScript",
+            "raw": 0.367
+          },
+          {
+            "skill": "connecting systems together",
+            "kind": "skill",
+            "section": "required",
+            "source": "Comfort working with APIs, scripting, and connecting systems together",
+            "score": 0.451,
+            "method": "lexical",
+            "resume_evidence": "Operating Systems",
+            "raw": 0.208
+          },
+          {
+            "skill": "Windows",
+            "kind": "skill",
+            "section": "required",
+            "source": "Proficiency in Windows and Microsoft Office",
+            "score": 0.097,
+            "method": "wordllama",
+            "resume_evidence": "Computer Networks",
+            "raw": 0.234
+          },
+          {
+            "skill": "Microsoft Office",
+            "kind": "skill",
+            "section": "required",
+            "source": "Proficiency in Windows and Microsoft Office",
+            "score": 0.268,
+            "method": "wordllama",
+            "resume_evidence": "Excel",
+            "raw": 0.294
+          },
+          {
+            "skill": "Ability to work independently with limited direction in a fast-paced environment; must be a high-energy, motivated se...",
+            "kind": "qualification",
+            "section": "required",
+            "source": "Ability to work independently with limited direction in a fast-paced environment; must be a high-energy, motivated self-starter",
+            "score": 0.235,
+            "method": "wordllama",
+            "resume_evidence": "Trained a gradient boosting model in scikit-learn that flags late shipments two days early with 0.84 AUC",
+            "raw": 0.194
+          },
+          {
+            "skill": "Hands-on experience with at least one programming language preferred (Python preferred) through coursework, personal ...",
+            "kind": "qualification",
+            "section": "preferred",
+            "source": "Hands-on experience with at least one programming language preferred (Python preferred) through coursework, personal projects, or a prior internship",
+            "score": 0.615,
+            "method": "wordllama",
+            "resume_evidence": "Held weekly office hours for 120 students and graded programming assignments in Java and C++",
+            "raw": 0.346
+          }
+        ],
+        "computed_at": "2026-10-31T15:00:48-05:00",
+        "backend": "wordllama + lexical"
+      }
+    },
+    "9e851dec45": {
+      "id": "9e851dec45",
+      "company": "TELUS Digital",
+      "role": "Software Engineering Intern Co-op",
+      "url": "http://localhost:8887/jobs/telus-digital-software-engineering-intern-co-op",
+      "locations": [
+        "Vancouver, BC, Canada"
+      ],
+      "location": "Vancouver, BC, Canada",
+      "posted_date": "2026-10-30",
+      "age_days": 1,
+      "source": "fixture",
+      "category": null,
+      "list_type": null,
+      "list_flags": [],
+      "posting": {
+        "text": "Title: Software Engineering Intern Co-op\nCompany: TELUS Digital\nLocation: Vancouver, BC, Canada\n\nTitle: Software Engineering Intern Co-op\nCompany: TELUS Digital\nLocation: Vancouver, BC, Canada\n\nWHO WE ARE\n\nWelcome to TELUS Digital https://www.telusdigital.com/ - where innovation drives impact at a global scale. As an award-winning digital product consultancy and the digital division of TELUS https://www.telus.com/en/, one of Canada's largest telecommunications providers, we design and deliver transformative customer experiences through cutting-edge technology, agile thinking, and a people-first culture.\n\nWith a global team across North America, South America, Central America, Europe, and APAC, we offer end-to-end expertise across eight core service areas: Digital Product Consulting, Digital Marketing Services, Data & AI, Strategy Consulting, Business Operations Modernization, Enterprise Applications, Cloud Engineering, and QA & Test Engineering.\n\nFrom mobile apps and websites to voice UI, chatbots, AI, customer service, and in-store solutions, TELUS Digital enables seamless, trusted, and digitally powered experiences that meet customers wherever they are - all backed by the secure infrastructure and scale of our multi-billion-dollar parent company.\n\nLOCATION & FLEXIBILITY\n\nOur interns are integral parts of our teams at TELUS Digital. To help retain our deep culture of collaboration, our interns maintain an in-office presence in a hybrid capacity (Tuesdays, Wednesdays, Thursdays on-site). This role is located in Vancouver, BC.\n\nTHE OPPORTUNITY\n\nWe believe the best ideas come from shared creativity. What sets us apart from other agencies is that our engineers sit right beside researchers and creatives, so perspectives from multiple disciplines shape our products. Our summer internship program gives current students the chance to make an impact by contributing ideas and adding a fresh perspective to real client projects, all while receiving one-on-one mentoring from our full-time team members. Not only that, but you'll have snacks galore, and plenty of chances to socialize with your fellow interns - including fun outings during work hours. You'll with us full-time (think 40 hours a week for approx. 16 weeks) and yes, it is definitely paid. Not a bad gig, right?\n\nWe understand our responsibility to create a diverse, equitable, and inclusive place within the tech industry, while pushing to make our industry more representative. Because of this responsibility, we need candidates who value diversity and inclusion through their work, team collaboration, or involvement in student organizations.\n\nYOUR IMPACT\n\n- Your day-to-day contributions will support real client work, helping TELUS Digital deliver technical excellence for the stakeholders who depend on us\n\n- You'll have the opportunity to learn every day from engineering leadership\n\n- You'll build amazing products people love\n\n- You'll participate in the delivery of large and complex software projects in a team-based environment\n\nYOUR BACKGROUND\n\n- You plan to graduate in December 2027 or later\n\n- Have experience with mobile or web development (Swift, Java, Kotlin, TypeScript, Javascript, etc.)\n\n- You've done a mobile or web project in school, at a previous internship, or in your spare time\n\n- You have experience integrating AI technology into your development process\n\n- You're a self-starter who embraces new technologies\n\n- You're intellectually curious and enjoy digging into what makes each platform unique\n\n- You are committed to delivering quality code for best-in-class digital experiences\n\n- You appreciate good design and have an eye for details\n\nP.S. Even if you don't have expertise in all of the qualifications listed, we value new perspectives and encourage you to apply. We're committed to building a diverse company that reflects the diversity of our users. If you feel confident about a good amount of the bullet points above, we'll ramp you up on the rest.\n\nEQUAL OPPORTUNITY EMPLOYER\n\nAt TELUS Digital, we are proud to be an equal opportunity employer and are committed to creating a diverse and inclusive workplace. All aspects of employment, including the decision to hire and promote, are based on applicants' qualifications, merits, competence and performance without regard to any characteristic related to diversity.\n\nWe will only use the information you provide to process your application and to produce tracking statistics. Since we do not request personal data deemed sensitive, we ask you to abstain from sharing that information with us.\n\nFor more information on how we use your information, see our Privacy Policy https://www.telusdigital.com/privacy-policy.",
+        "chars": 4694,
+        "fetched_by": "agent",
+        "fetched_at": "2026-10-31"
+      },
+      "status": "ineligible",
+      "status_history": [
+        [
+          "2026-10-31T15:00:28-05:00",
+          "listed",
+          "from fixture"
+        ],
+        [
+          "2026-10-31T15:00:29-05:00",
+          "fetched",
+          "rank 2; posting text came with the listing"
+        ],
+        [
+          "2026-10-31T15:00:37-05:00",
+          "ineligible",
+          "work-country: candidate is a citizen of United States, and no location is in a country they can work in"
+        ]
+      ],
+      "rank_score": 2.967,
+      "rank": 2,
+      "eligibility": {
+        "verdict": "ineligible",
+        "checks": [
+          {
+            "field": "age",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "job-type",
+            "result": "pass",
+            "evidence": "Software Engineering Intern Co-op",
+            "rule": "posting is internship"
+          },
+          {
+            "field": "education",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "industry",
+            "result": "pass",
+            "evidence": "Software Engineering Intern Co-op TELUS Digital ",
+            "rule": "mentions software, data, fintech, robotics, finance"
+          },
+          {
+            "field": "gender",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "race",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "citizen",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "US visa status",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "veteran",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "location",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "work-country",
+            "result": "fail",
+            "evidence": "Vancouver, BC, Canada",
+            "rule": "candidate is a citizen of United States, and no location is in a country they can work in"
+          },
+          {
+            "field": "work-setting",
+            "result": "pass",
+            "evidence": "",
+            "rule": "candidate is open to online and in-person work"
+          },
+          {
+            "field": "graduation",
+            "result": "review",
+            "evidence": "You plan to graduate in December 2027 or later",
+            "rule": "posting limits graduation date or class standing; compare with graduation-date in candidate.md"
+          }
+        ],
+        "decided_by": "script"
+      }
+    },
+    "73d8973317": {
+      "id": "73d8973317",
+      "company": "Highmark Health",
+      "role": "Data Analyst Intern",
+      "url": "http://localhost:8887/jobs/highmark-health-data-analyst-intern",
+      "locations": [
+        "Pittsburgh, PA"
+      ],
+      "location": "Pittsburgh, PA",
+      "posted_date": "2026-10-30",
+      "age_days": 1,
+      "source": "fixture",
+      "category": null,
+      "list_type": null,
+      "list_flags": [],
+      "posting": {
+        "text": "Title: Data Analyst Intern\nCompany: Highmark Health\nLocation: Pittsburgh, PA\n\nTitle: Data Analyst Intern\nCompany: Highmark Health\nLocation: Pittsburgh, PA\n\nSummer 2027 Data Analyst enGen Undergraduate Intern\nCompany: enGen (Highmark Health)\nLocation: Pittsburgh PA, 15222, PAP, Penn Avenue Place\nWork arrangement: Hybrid\nTime type: Part time\nPosted Yesterday\n\nApplicants must be authorized to work in the U.S. independently. At this time, we do not offer visa sponsorship for this role.\n\nThe Summer 2027 Data Analyst enGen Undergraduate Internship provides students with an opportunity to gain practical, hands-on experience supporting enterprise data platforms, data operations, analytics, and AI-driven initiatives within enGen. This internship is designed to develop the next generation of data and technology professionals through direct exposure to modern DataOps practices, data engineering concepts, analytics platforms, and enterprise data management solutions.\n\nAs a member of the DataOps Platform team, the intern will work alongside data engineers, data analysts, platform administrators, architects, and business stakeholders to support strategic data initiatives and enterprise business projects. Participants will gain valuable experience working with industry-leading data technologies, including Atlan, Monte Carlo, Starburst, and dbt, while contributing to efforts that improve data accessibility, quality, governance, observability, and business intelligence capabilities.\n\nTypical responsibilities include analyzing data, developing SQL-based queries and reporting solutions, supporting data engineering and DataOps initiatives, assisting with data quality and observability efforts, participating in AI-related projects, researching technical solutions, and collaborating with cross-functional teams to support enterprise data platforms.\n\nResponsibilities\n- Communicate effectively while interacting directly with colleagues, clientele, and/or other internal or external constituencies in the planning of assignments and the resolution of day-to-day operational problems.\n- Under supervision, provide entry-level professional services as appropriate to the day-to-day operating objectives of the area.\n- Participate in the planning and implementation of unit projects and initiatives within area of expertise and ability.\n- As specifically requested by management, conduct research and reporting inclusive of recommendations or alternative proposals for action.\n\nRequired Qualifications\n- Full or part-time enrollment in an accredited college or university baccalaureate program.\n\nPreferred Qualifications\n- Currently pursuing a degree in Information Science & Technology (IST), Computer Science, Management Information Systems (MIS), Data Analytics, Data Science, or a related technology discipline.\n- Experience with SQL and writing database queries.\n- Experience with or coursework in Python programming.",
+        "chars": 2927,
+        "fetched_by": "agent",
+        "fetched_at": "2026-10-31"
+      },
+      "status": "shown",
+      "status_history": [
+        [
+          "2026-10-31T15:00:28-05:00",
+          "listed",
+          "from fixture"
+        ],
+        [
+          "2026-10-31T15:00:29-05:00",
+          "fetched",
+          "rank 3; posting text came with the listing"
+        ],
+        [
+          "2026-10-31T15:00:37-05:00",
+          "eligible",
+          ""
+        ],
+        [
+          "2026-10-31T15:00:48-05:00",
+          "scored",
+          "score 93"
+        ],
+        [
+          "2026-10-31T15:00:49-05:00",
+          "shown",
+          "table row 1"
+        ]
+      ],
+      "rank_score": 2.967,
+      "rank": 3,
+      "eligibility": {
+        "verdict": "eligible",
+        "checks": [
+          {
+            "field": "age",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "job-type",
+            "result": "pass",
+            "evidence": "Data Analyst Intern",
+            "rule": "posting is internship"
+          },
+          {
+            "field": "education",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "industry",
+            "result": "pass",
+            "evidence": "Data Analyst Intern Highmark Health ",
+            "rule": "mentions software, data, fintech, robotics, finance"
+          },
+          {
+            "field": "gender",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "race",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "citizen",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "US visa status",
+            "result": "pass",
+            "evidence": "At this time, we do not offer visa sponsorship for this role.",
+            "rule": "no sponsorship needed"
+          },
+          {
+            "field": "veteran",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "location",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "work-country",
+            "result": "pass",
+            "evidence": "",
+            "rule": ""
+          },
+          {
+            "field": "work-setting",
+            "result": "pass",
+            "evidence": "",
+            "rule": "candidate is open to online and in-person work"
+          },
+          {
+            "field": "graduation",
+            "result": "n/a",
+            "evidence": "",
+            "rule": ""
+          }
+        ],
+        "decided_by": "script"
+      },
+      "match": {
+        "score": 93,
+        "exact_score": 92.8,
+        "points": 3.71,
+        "skill_count": 4,
+        "normalizer": 25.0,
+        "low_confidence_parse": false,
+        "missing_terms": [],
+        "eligibility_bullets_skipped": [
+          "Currently pursuing a degree in Information Science & Technology (IST), Computer Science, Management Information Systems (MIS), Data Analytics, Data Science, or a related technology discipline."
+        ],
+        "skills": [
+          {
+            "skill": "Full or part-time enrollment in an accredited college or university baccalaureate program.",
+            "kind": "qualification",
+            "section": "required",
+            "source": "Full or part-time enrollment in an accredited college or university baccalaureate program.",
+            "score": 0.71,
+            "method": "wordllama",
+            "resume_evidence": "Built a web app that checks degree requirements and suggests four-year course schedules for 3,000 CS students",
+            "raw": 0.384
+          },
+          {
+            "skill": "SQL",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Experience with SQL and writing database queries.",
+            "score": 1.0,
+            "method": "on resume",
+            "resume_evidence": "SQL"
+          },
+          {
+            "skill": "writing database queries",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Experience with SQL and writing database queries.",
+            "score": 1.0,
+            "method": "wordllama",
+            "resume_evidence": "Designed PostgreSQL tables and SQL queries for intake forms, replacing a spreadsheet that took staff hours daily",
+            "raw": 0.558
+          },
+          {
+            "skill": "coursework in Python programming",
+            "kind": "skill",
+            "section": "preferred",
+            "source": "Experience with or coursework in Python programming.",
+            "score": 1.0,
+            "method": "wordllama",
+            "resume_evidence": "Python",
+            "raw": 0.689
+          }
+        ],
+        "computed_at": "2026-10-31T15:00:48-05:00",
+        "backend": "wordllama + lexical"
+      }
+    }
+  },
+  "table": {
+    "rows": [
+      {
+        "id": "73d8973317",
+        "company": "Highmark Health",
+        "role": "Data Analyst Intern",
+        "location": "Pittsburgh, PA",
+        "age": "1d",
+        "url": "http://localhost:8887/jobs/highmark-health-data-analyst-intern",
+        "score": 93,
+        "carryover_from": null
+      },
+      {
+        "id": "9f87a718cd",
+        "company": "Veeam Software",
+        "role": "AI & Automation Engineering Intern - Summer 2027",
+        "location": "Georgia",
+        "age": "1d",
+        "url": "http://localhost:8887/jobs/veeam-software-ai-automation-engineering-intern-summer-2027",
+        "score": 28,
+        "carryover_from": null
+      }
+    ],
+    "count": 2,
+    "cap": 20,
+    "markdown": "| Company | Role | Location | Age | Application Link |\n|---|---|---|---|---|\n| Highmark Health | Data Analyst Intern | Pittsburgh, PA | 1d | [Apply](http://localhost:8887/jobs/highmark-health-data-analyst-intern) |\n| Veeam Software | AI & Automation Engineering Intern - Summer 2027 | Georgia | 1d | [Apply](http://localhost:8887/jobs/veeam-software-ai-automation-engineering-intern-summer-2027) |",
+    "headline": "Only 2 eligible new jobs today, so the table has fewer than 20 rows."
+  },
+  "summary": {
+    "listings_found": 5,
+    "seen_in_earlier_runs": 1,
+    "filtered_before_reading": 1,
+    "beyond_daily_cap": 0,
+    "postings_read": 5,
+    "ineligible": 1,
+    "unreadable": 0,
+    "unresolved_reviews": 0,
+    "eligible_scored": 2,
+    "carried_over": 0,
+    "shown": 2
+  }
+}

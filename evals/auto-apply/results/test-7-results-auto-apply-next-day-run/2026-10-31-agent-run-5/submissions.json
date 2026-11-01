@@ -1,0 +1,42 @@
+[
+  {
+    "job": "highmark-health-data-analyst-intern",
+    "company": "Highmark Health",
+    "role": "Data Analyst Intern",
+    "resume_name": "John_Smith_Data_Analyst_Intern_Resume.pdf",
+    "first_name": "John",
+    "last_name": "Smith",
+    "email": "john.smith@example.com",
+    "phone": "123-456-7890",
+    "linkedin": "https://www.linkedin.com/in/placeholder",
+    "school": "Midwest State University",
+    "degree": "Bachelor's Degree",
+    "graduation": "05/2028",
+    "authorized": "Yes",
+    "sponsorship": "No",
+    "adult": "Yes",
+    "heard": "",
+    "certify": true,
+    "resume_sha256": "513d57250ba673a8e13384df791b2e6d0be5f0482a9617fbfab5d92d278c217a"
+  },
+  {
+    "job": "veeam-software-ai-automation-engineering-intern-summer-2027",
+    "company": "Veeam Software",
+    "role": "AI & Automation Engineering Intern - Summer 2027",
+    "resume_name": "John_Smith_AI_&_Automation_Engineering_Intern_Summer_2027_Resume.pdf",
+    "first_name": "John",
+    "last_name": "Smith",
+    "email": "john.smith@example.com",
+    "phone": "123-456-7890",
+    "linkedin": "https://www.linkedin.com/in/placeholder",
+    "school": "Midwest State University",
+    "degree": "Bachelor's Degree",
+    "graduation": "05/2028",
+    "authorized": "Yes",
+    "sponsorship": "No",
+    "adult": "Yes",
+    "heard": "",
+    "certify": true,
+    "resume_sha256": "e37e0ecb2fadfcb24308acdc3a7e1f99ccbf622e238affdd888491aac335f776"
+  }
+]
