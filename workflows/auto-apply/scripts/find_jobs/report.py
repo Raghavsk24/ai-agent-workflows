@@ -1,7 +1,7 @@
 """Report on today's run: record agent notes in the log, and build the daily briefing table.
 
 Usage:
-    python scripts/find_jobs/report.py note --kind contradiction "instructions/find-jobs.md asks for 50 rows; the table caps at 20"
+    python scripts/find_jobs/report.py note --kind contradiction "system-instructions.md asks for 50 rows; the table caps at 20"
     python scripts/find_jobs/report.py table
 
 note   Adds a setting, contradiction, source, decision or note to the log's agent_notes.

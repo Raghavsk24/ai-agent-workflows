@@ -1,4 +1,4 @@
-"""Preflight check for candidate.md, the master resume and instructions/find-jobs.md, plus the
+"""Preflight check for candidate.md, the master resume and system-instructions.md, plus the
 candidate.md field spec and validator that the other scripts import.
 
 candidate.md format: one `field = value` line per field. Multi-value fields (citizen, location, job-lists)
@@ -160,7 +160,7 @@ def validate(path: Path) -> dict:
             if field.get("allow_pnts") and value.lower() in PNTS_VARIANTS:
                 values[name] = PNTS
             elif len(value) > 120:
-                errors.append({"field": name, "value": value[:60] + "...", "problem": "Value is too long for a single field.", "fix": "Use a short phrase; put extra detail in instructions/find-jobs.md."})
+                errors.append({"field": name, "value": value[:60] + "...", "problem": "Value is too long for a single field.", "fix": "Use a short phrase; put extra detail in system-instructions.md."})
             else:
                 values[name] = value
         elif kind == "countries":

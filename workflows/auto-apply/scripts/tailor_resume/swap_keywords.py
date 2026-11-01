@@ -8,17 +8,16 @@ plan:  pairs each posting keyword missing from the resume (in keyword-array orde
        most similar resume keyword in the chosen sections that the posting never mentions. A pair is proposed only
        when the wordllama cosine similarity is at least SIMILARITY_THRESHOLD. Writes working/tailor-resume/<id>/plan.json
        with "approved": null on every pair, for the agent to review.
-apply: rebuilds the row's tailored PDF and TEX from its base resume with the pairs marked "approved": true.
-       The new keyword is drawn where the old one was, in the same font and size, and the rest of the line
-       shifts by the width difference. Pairs that would overflow the right margin are rejected. A pair reaches
-       the TEX only when the PDF accepted it, and a pair the TEX cannot take never reaches the PDF, so the two
-       files always hold the same swaps.
+apply: rebuilds the row's tailored TEX from its base resume with the pairs marked "approved": true, and compiles
+       its PDF from that TEX, so the two files always hold the same swaps and the PDF's text reads in page order.
+       Pairs that would wrap their line or add a page are rejected.
 """
 from __future__ import annotations
 
 import argparse
 import hashlib
 import re
+import shutil
 from pathlib import Path
 
 from common import (
@@ -39,8 +38,7 @@ from common import (
 # to 0.77 (Financial Analysis/Quantitative Financial Analysis); forbidden pairs scored below 0.13
 # (Git/Linux 0.13, Python/C++ -0.01, Java/Financial Analysis -0.03).
 SIMILARITY_THRESHOLD = 0.2
-MARGIN_TOLERANCE = 0.5    # points a rewritten line may pass the page's rightmost text edge; less than one glyph
-UNMAPPED = "�"       # a glyph the PDF gives no Unicode for (bullets, dashes); it cannot be redrawn as text
+UNMAPPED = "�"       # a glyph the PDF gives no Unicode for (bullets, dashes); it cannot be read as a keyword
 SECTION_HEADINGS = {
     "education", "experience", "work experience", "professional experience", "relevant experience", "projects",
     "personal projects", "technical projects", "skills", "technical skills", "skills & interests", "leadership",
@@ -229,74 +227,19 @@ def cmd_plan(args, rows, doc) -> None:
 # apply
 # ---------------------------------------------------------------------------
 
-class Fonts:
-    """The resume's own embedded fonts, with a standard-font fallback when a subset lacks a needed letter."""
-
-    def __init__(self, doc):
-        self.doc = doc
-        self.cache: dict = {}
-
-    def embedded(self, page, name: str):
-        key = (page.number, name)
-        if key not in self.cache:
-            font = None
-            for xref, _ext, _type, basefont, *_ in page.get_fonts():
-                if basefont.split("+")[-1] == name:
-                    try:
-                        buf = self.doc.extract_font(xref)[3]
-                        font = self._pymupdf().Font(fontbuffer=buf) if buf else None
-                    except Exception:
-                        font = None
-                    break
-            self.cache[key] = font
-        return self.cache[key]
-
-    @staticmethod
-    def _pymupdf():
-        import pymupdf
-        return pymupdf
-
-    def pick(self, page, char: dict, text: str):
-        """(font, fell_back) able to draw `text` in the style of `char`."""
-        font = self.embedded(page, char["font"])
-        if font and all(font.has_glyph(ord(c)) for c in text if c != " "):
-            return font, False
-        # Embedded subsets often leave the serif flag unset, so the font name decides too (CMR10 is Computer Modern Roman).
-        serif = char["flags"] & 4 or re.search(r"^cm|times|serif|roman|garamond|georgia|cambria|palatino|charter|minion|book", char["font"], re.I)
-        bold, italic = char["flags"] & 16, char["flags"] & 2
-        name = ("ti" if serif else "he") + {(0, 0): "ro" if serif else "lv", (1, 0): "bo", (0, 1): "it", (1, 1): "bi"}[(bool(bold), bool(italic))]
-        return self._pymupdf().Font(name), True
+def build(tex: str, row: dict) -> str:
+    """Compile `tex` in the row's working folder, under a plain name because pdflatex cannot take the `&` in some titles. Returns an error, or ""."""
+    source = row_dir(row) / "resume.tex"
+    source.write_text(tex, encoding="utf-8")
+    return workspace.compile_tex(source)[1]
 
 
-def rewrite(line: dict, pairs: list[dict], page, fonts: Fonts) -> tuple[list[tuple], float, list[str]]:
-    """Text pieces (x, y, text, font, size, color) for the line from the first swapped keyword on, the shifted end x, and fallback notes."""
-    chars = line["chars"]
-    starts = {p["start"]: p for p in pairs}
-    i = min(starts)
-    delta, pieces, notes = 0.0, [], []
-    while i < len(chars):
-        c = chars[i]
-        x, y = c["origin"][0] + delta, c["origin"][1]
-        if i in starts:
-            p = starts[i]
-            font, fell_back = fonts.pick(page, c, p["add"])
-            if fell_back:
-                notes.append(f"'{p['add']}' drawn in a standard font: the resume's {c['font']} lacks some of its letters")
-            new_w = font.text_length(p["add"], c["size"])
-            old_end = chars[p["end"]]["origin"][0] if p["end"] < len(chars) else chars[p["end"] - 1]["bbox"][2]
-            pieces.append((x, y, p["add"], font, c["size"], c["color"]))
-            delta += new_w - (old_end - c["origin"][0])
-            i = p["end"]
-            continue
-        # A run of unchanged characters in one style, ending after a space, drawn at its original spot plus the shift.
-        j = i + 1
-        while j < len(chars) and j not in starts and chars[j - 1]["c"] != " " and all(chars[j][k] == c[k] for k in ("font", "size", "color")):
-            j += 1
-        text = "".join(ch["c"] for ch in chars[i:j])
-        font, _ = fonts.pick(page, c, text)
-        pieces.append((x, y, text, font, c["size"], c["color"]))
-        i = j
-    return pieces, chars[-1]["bbox"][2] + delta, notes
+def layout(row: dict) -> tuple[int, int]:
+    """(pages, text lines) of the last build, which grow when a new keyword wraps its line."""
+    import pymupdf
+
+    with pymupdf.open(str(row_dir(row) / "resume.pdf")) as doc:
+        return len(doc), len(resume_lines(doc))
 
 
 def locate(pair: dict, lines: list[dict]) -> str | None:
@@ -325,11 +268,10 @@ def apply_row(row: dict) -> None:
     if plan.get("resume_hash") != file_hash(Path(row["base_pdf"])):
         print(f"{row['id']}  {row['company']} - {row['role']}: base/{row['base']}.pdf changed since the plan; rerun plan")
         return
-    doc = pymupdf.open(row["base_pdf"])
+    with pymupdf.open(row["base_pdf"]) as doc:
+        lines = resume_lines(doc)
     tex = Path(row["base_tex"]).read_text(encoding="utf-8")
-    lines = resume_lines(doc)
     resume_text = "\n".join(l["text"] for l in lines)
-    fonts = Fonts(doc)
 
     unreviewed = [p for p in plan["pairs"] if p.get("approved") is None]
     approved = [p for p in plan["pairs"] if p.get("approved") is True]
@@ -354,52 +296,25 @@ def apply_row(row: dict) -> None:
         seen_remove.add(p["remove"].lower())
         accepted.append(p)
 
-    # Group by line; drop pairs from the end of a line until it fits inside the right margin.
-    notes: list[str] = []
-    by_line: dict[int, list[dict]] = {}
-    for p in accepted:
-        by_line.setdefault(p["line"], []).append(p)
-    redraw = []
-    for li, pairs in by_line.items():
-        line = lines[li]
-        page = doc[line["page"]]
-        pairs.sort(key=lambda p: p["start"])
-        tail = line["text"][pairs[0]["start"]:]
-        if UNMAPPED in tail:
-            rejected += [(p, "the rest of the line has a symbol the PDF cannot redraw as text") for p in pairs]
+    error = build(tex, row)
+    if error:
+        print(f"{row['id']}  {row['company']} - {row['role']}: kept the base resume, because base/{row['base']}.tex does not compile: {error}")
+        return
+    limit = layout(row)
+    swapped: list[dict] = []
+    for p in accepted:  # one at a time, so a keyword that wraps its line costs only that pair
+        start, end = tex_span(tex, p["remove"], plan["sections"])
+        trial = tex[:start] + tex_escape(p["add"]) + tex[end:]
+        error = build(trial, row)
+        if error or layout(row) > limit:
+            rejected.append((p, error or "the new keyword would wrap its line or add a page"))
             continue
-        right = max(l["bbox"][2] for l in lines if l["page"] == line["page"]) + MARGIN_TOLERANCE
-        while pairs:
-            pieces, end_x, line_notes = rewrite(line, pairs, page, fonts)
-            if end_x <= right:
-                break
-            rejected.append((pairs.pop(), f"the line would run {end_x - right:.1f}pt past the right margin"))
-        if pairs:
-            first = line["chars"][pairs[0]["start"]]
-            rect = pymupdf.Rect(first["bbox"][0] + 0.2, line["bbox"][1] + 1, line["bbox"][2] + 0.1, line["bbox"][3] - 1)
-            redraw.append((page, rect, pieces, pairs))
-            notes += line_notes
-
-    for page, rect, _, _ in redraw:
-        page.add_redact_annot(rect, fill=False)
-    for page in {r[0].number: r[0] for r in redraw}.values():
-        page.apply_redactions(images=pymupdf.PDF_REDACT_IMAGE_NONE, graphics=pymupdf.PDF_REDACT_LINE_ART_NONE)
-    for page, _, pieces, _ in redraw:
-        writers: dict[int, object] = {}
-        for x, y, text, font, size, color in pieces:
-            writers.setdefault(color, pymupdf.TextWriter(page.rect)).append((x, y), text, font=font, fontsize=size)
-        for color, tw in writers.items():
-            tw.write_text(page, color=pymupdf.sRGB_to_pdf(color))
-
-    swapped = [p for *_, pairs in redraw for p in pairs]
+        tex = trial
+        swapped.append(p)
+    build(tex, row)
     out = Path(row["pdf"])
     out.parent.mkdir(parents=True, exist_ok=True)
-    doc.save(str(out), garbage=3, deflate=True)
-    doc.close()
-
-    for p in swapped:
-        start, end = tex_span(tex, p["remove"], plan["sections"])
-        tex = tex[:start] + tex_escape(p["add"]) + tex[end:]
+    shutil.copyfile(row_dir(row) / "resume.pdf", out)
     Path(row["tex"]).write_text(tex, encoding="utf-8")
 
     # Check the written PDF: every added keyword is readable and every removed one is gone from its spot.
@@ -408,7 +323,7 @@ def apply_row(row: dict) -> None:
     missing = [p["add"] for p in swapped if not count_in(p["add"], text)]
     plan["result"] = {"output": out.relative_to(SKILL_DIR).as_posix(),  # relative, so plans carry no user folder
 "swapped": [[p["remove"], p["add"]] for p in swapped],
-                      "rejected": [[p["remove"], p["add"], why] for p, why in rejected], "notes": notes,
+                      "rejected": [[p["remove"], p["add"], why] for p, why in rejected],
                       "unreviewed": len(unreviewed), "not_readable_after_write": missing}
     write_json(plan_file, plan)
 
@@ -417,8 +332,6 @@ def apply_row(row: dict) -> None:
         print(f"    {p['remove']}  ->  {p['add']}")
     for p, why in rejected:
         print(f"    REJECTED {p['remove']} -> {p['add']}: {why}")
-    for n in notes:
-        print(f"    NOTE {n}")
     if unreviewed:
         print(f"    {len(unreviewed)} pairs still have \"approved\": null and were skipped; review them in {plan_file}")
     if missing:

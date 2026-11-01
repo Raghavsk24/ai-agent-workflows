@@ -2,13 +2,15 @@
 
 Run every command from the folder that holds WORKFLOW.md:
 
-    python scripts/workspace.py preflight          Settings, repository state and LaTeX as JSON. Changes nothing.
+    python scripts/workspace.py preflight          Inputs, repository state and dependencies as JSON. Changes nothing.
     python scripts/workspace.py setup              Create the repository, or restore what is missing from it.
+    python scripts/workspace.py install            Download the Python dependencies into .venv.
     python scripts/workspace.py start              Pin the run date, archive earlier days, clear old working files.
     python scripts/workspace.py check              Candidate profile, settings and resumes as JSON.
-    python scripts/workspace.py assign             Pick a base resume and tailored folder for each table row.
+    python scripts/workspace.py assign [--base B]  Give each table row a base resume and a tailored folder.
     python scripts/workspace.py status             Where today's applications stand.
     python scripts/workspace.py track --rows 1,3   Add those table rows to application-tracker.md.
+    python scripts/workspace.py track --folder F   Add the job in tailored folder F, even after the table is gone.
     python scripts/workspace.py compile <file.tex> Rebuild a resume's PDF from its TEX.
     python scripts/workspace.py finish             Delete this run's working files.
 
@@ -31,7 +33,7 @@ ROOT = Path(__file__).resolve().parents[1]   # the folder holding WORKFLOW.md
 INPUTS = ROOT / "inputs"
 CANDIDATE = INPUTS / "candidate.md"
 SETTINGS = INPUTS / "settings.md"
-INSTRUCTIONS = INPUTS / "instructions"
+SYSTEM_INSTRUCTIONS = INPUTS / "system-instructions.md"
 TEMPLATES = ROOT / "templates"
 MASTER = ROOT / "master"
 BASE = ROOT / "base"
@@ -44,7 +46,9 @@ RUN_FILE = WORKING / "run.json"
 
 REPO_FOLDERS = ("master", "base", "tailored", "archive")
 WORKFLOW_ITEMS = ("WORKFLOW.md", "INSTRUCTIONS.md", "requirements.txt", "inputs", "references", "scripts", "templates")
-PLACEHOLDER_MARKERS = ("you@example.com", "lorem ipsum")   # the template's sample email and filler text
+PLACEHOLDER_MARKERS = ("you@example.com", "lorem ipsum", "jake@su.edu")   # sample emails and filler text; jake@su.edu is the stock Jake's Resume
+REQUIRED_MODULES = ("bs4", "pdfplumber", "pymupdf", "pypdf", "requests", "wordllama")   # what requirements.txt provides
+MIN_PAGE_FILL = 0.85   # how far down its last page a master resume must reach; both templates reach 0.94
 TRACKER_HEADER = "| Date Applied | Company | Role | Location | Base Resume | Resume Folder | Application Link |"
 TABLE_HEADER = "| Company | Role | Location | Age | Application Link | Base Resume | Folder |"
 ILLEGAL_NAME = re.compile(r'[<>:"/\\|?*\x00-\x1f]')   # every character Windows, macOS or Linux forbids in a name
@@ -110,7 +114,7 @@ def read_fields(path: Path) -> dict[str, str]:
     text = re.sub(r"<!--.*?-->", "", path.read_text(encoding="utf-8"), flags=re.S)
     fields = {}
     for line in text.splitlines():
-        if "=" in line and not line.lstrip().startswith(("#", "|")):
+        if "=" in line and not line.lstrip().startswith("#"):
             key, _, value = line.partition("=")
             fields[key.strip()] = value.strip()
     return fields
@@ -122,46 +126,36 @@ def setting(name: str) -> str | None:
     return value if value and "|" not in value else None
 
 
-def base_resumes() -> list[tuple[str, list[str]]]:
-    """(base resume name, role title terms) from the table in settings.md, in order."""
-    out = []
-    text = re.sub(r"<!--.*?-->", "", SETTINGS.read_text(encoding="utf-8"), flags=re.S) if SETTINGS.exists() else ""
-    for line in text.splitlines():
-        if not line.strip().startswith("|"):
-            continue
-        cells = [c.strip() for c in line.strip().strip("|").split("|")]
-        if len(cells) != 2 or cells[0].lower() == "base resume" or set(cells[0]) <= set(":-") or not cells[0]:
-            continue
-        out.append((cells[0], [t.strip() for t in cells[1].split(";") if t.strip()]))
-    return out
-
-
-def route(role: str, table: list[tuple[str, list[str]]]) -> str | None:
-    """The first base resume whose term appears in the title as a whole word; `*` matches any title."""
-    for name, terms in table:
-        if any(t == "*" or re.search(rf"\b{re.escape(t)}\b", role, re.I) for t in terms):
-            return name
-    return None
+def base_names(root: Path = ROOT) -> list[str]:
+    """Each base resume's name: the file name, shared by its .tex and .pdf, without the extension."""
+    folder = root / "base"
+    return sorted({p.stem for p in (*folder.glob("*.tex"), *folder.glob("*.pdf"))})
 
 
 def settings_problems() -> list[str]:
     problems = []
-    for name, options in (("browser-access", ("yes", "no")), ("let-agent-apply", ("yes", "no"))):
+    for name in ("browser-access", "let-agent-apply"):
         value = setting(name)
-        if value is None or value.lower() not in options:
+        if value is None:
             problems.append(f"settings.md: set {name} to yes or no.")
-    access = (setting("spreadsheet-tracker-access") or "").lower()
-    if setting("spreadsheet-tracker") and access not in ("read", "write"):
+        elif value not in ("yes", "no"):
+            problems.append(f'settings.md: {name} is "{value}". Use yes or no.')
+    link, access = setting("spreadsheet-tracker"), setting("spreadsheet-tracker-access")
+    if link and not link.startswith(("http://", "https://")):
+        problems.append(f'settings.md: spreadsheet-tracker is "{link}". Use a full link starting with https://.')
+    if access and access not in ("read", "write"):
+        problems.append(f'settings.md: spreadsheet-tracker-access is "{access}". Use read or write.')
+    if link and not access:
         problems.append("settings.md: spreadsheet-tracker is set, so set spreadsheet-tracker-access to read or write.")
-    table = base_resumes()
-    if not table:
-        problems.append("settings.md: the Base resumes table has no rows.")
-    elif not any("*" in terms for _, terms in table):
-        problems.append("settings.md: add a Base resumes row with * so every role title gets a resume.")
-    for name, _ in table:
-        if safe_name(name) != name:
-            problems.append(f'settings.md: "{name}" cannot be a file name. Use letters, numbers and hyphens.')
     return problems
+
+
+def candidate_report() -> dict:
+    """validate() from fill_application, which holds every candidate.md field."""
+    sys.path.insert(0, str(ROOT / "scripts" / "fill_application"))
+    import validate_inputs
+
+    return validate_inputs.validate(CANDIDATE)
 
 
 # ---------------------------------------------------------------------------
@@ -234,6 +228,12 @@ def read_table() -> tuple[list[dict], list[str]]:
     return rows, problems
 
 
+def save_application(row: dict) -> None:
+    """Keep a row's details in its folder, because `track --folder` needs them after the table is deleted."""
+    details = {k: row[k] for k in ("company", "role", "location", "url", "base", "folder")}
+    (TAILORED / row["folder"] / "application.json").write_text(json.dumps(details, indent=2, ensure_ascii=False), encoding="utf-8")
+
+
 def write_table(rows: list[dict]) -> None:
     lines = [TABLE_HEADER, "|---|---|---|---|---|---|---|"]
     lines += [f"| {r['company']} | {r['role']} | {r['location']} | {r['age']} | [Apply]({r['url']}) | {r['base']} | {r['folder']} |"
@@ -260,8 +260,8 @@ def tracked_jobs() -> set[tuple[str, str]]:
     return keys
 
 
-def add_to_tracker(rows: list[dict]) -> list[str]:
-    """Append rows not already tracked. Returns the ones added."""
+def add_to_tracker(rows: list[dict], day: dt.date | None = None) -> list[str]:
+    """Append rows not already tracked, dated `day` or the run's date. Returns the ones added."""
     seen = tracked_jobs()
     lines, added = [], []
     for r in rows:
@@ -270,7 +270,7 @@ def add_to_tracker(rows: list[dict]) -> list[str]:
             print(f"Already tracked, skipped: {r['company']} - {r['role']}")
             continue
         seen.add(key)
-        lines.append(f"| {folder_date(run_date())} | {r['company']} | {r['role']} | {r['location']} | {r['base']} | {r['folder']} | [Apply]({r['url']}) |")
+        lines.append(f"| {folder_date(day or run_date())} | {r['company']} | {r['role']} | {r['location']} | {r['base']} | {r['folder']} | [Apply]({r['url']}) |")
         added.append(f"{r['company']} - {r['role']}")
     if lines:
         text = TRACKER.read_text(encoding="utf-8")
@@ -340,18 +340,22 @@ def missing_items(root: Path) -> list[str]:
     missing = [item for item in wanted if not (root / item).exists()]
     if not list((root / "master").glob("*.tex")) and "master" not in missing:
         missing.append("master resume")
+    if not base_names(root) and "base" not in missing:
+        missing.append("base resume")
     return missing
 
 
 def target_repository() -> Path | None:
     value = setting("repository-path")
-    return (ROOT / Path(value).expanduser()).resolve() if value else None
+    return Path(value).expanduser().resolve() if value else None
 
 
 def target_problems(target: Path | None) -> list[str]:
     """Why the repository cannot be created at `target`."""
     if target is None:
         return ["settings.md: set repository-path to the folder where job-applications should be created."]
+    if not Path(setting("repository-path")).expanduser().is_absolute():
+        return [f'settings.md: repository-path is "{setting("repository-path")}". Use a full path, such as C:/Users/you/job-applications.']
     if target.exists() and any(target.iterdir()) and not is_repository(target):
         return [f"{target} already has other files in it. Point repository-path at a new folder."]
     if any((parent / ".git").exists() for parent in (target, *target.parents)) and not is_repository(target):
@@ -373,9 +377,19 @@ def restore(root: Path) -> list[str]:
     errors = []
     if not list((root / "master").glob("*.tex")) and not list((root / "master").glob("*.pdf")):
         errors += add_placeholder("master.tex", root / "master" / "master-resume.tex", root)
-    for name, _ in base_resumes():
-        errors += add_placeholder("base.tex", root / "base" / f"{name}.tex", root)
+    if not base_names(root):
+        errors += add_placeholder("base.tex", root / "base" / "base-resume.tex", root)
     return errors
+
+
+def missing_modules(root: Path) -> list[str]:
+    """The Python packages .venv does not have yet."""
+    python = venv_python(root)
+    if not python.exists():
+        return list(REQUIRED_MODULES)
+    probe = f"import importlib.util as u, json; print(json.dumps([m for m in {REQUIRED_MODULES!r} if not u.find_spec(m)]))"
+    done = subprocess.run([str(python), "-c", probe], capture_output=True, text=True)
+    return json.loads(done.stdout) if done.returncode == 0 else list(REQUIRED_MODULES)
 
 
 def install_dependencies(root: Path) -> str:
@@ -401,12 +415,23 @@ def venv_python(root: Path) -> Path:
 def cmd_preflight(_args) -> int:
     in_repository = is_repository(ROOT)
     target = ROOT if in_repository else target_repository()
+    candidate = candidate_report()
     problems = [] if in_repository else target_problems(target)
+    problems += settings_problems()
+    if candidate["status"] != "ok":
+        problems.append(f"candidate.md is {candidate['status']}.")
     exists = bool(target and target.exists() and is_repository(target))
     if not shutil.which("pdflatex"):
         problems.append(INSTALL_LATEX)
-    if in_repository:
-        next_step = "Run workspace.py setup to restore the missing parts." if missing_items(ROOT) else "Continue with step 2."
+    missing_packages = missing_modules(ROOT) if in_repository else []
+    if problems:
+        next_step = "Stop and list every problem for the user."
+    elif in_repository and missing_items(ROOT):
+        next_step = "Run workspace.py setup to restore the missing parts."
+    elif missing_packages:
+        next_step = "Ask the user for permission to download the dependencies, then run workspace.py install."
+    elif in_repository:
+        next_step = "Continue with step 2."
     elif exists:
         next_step = f"The repository already exists. Run WORKFLOW.md from {target}; do not initialize it again."
     else:
@@ -416,18 +441,20 @@ def cmd_preflight(_args) -> int:
         "repository": str(target) if target else None,
         "repository_exists": exists,
         "missing": missing_items(target) if exists else [],
+        "dependencies_missing": missing_packages,
         "browser_access": setting("browser-access"),
         "let_agent_apply": setting("let-agent-apply"),
         "spreadsheet_tracker": setting("spreadsheet-tracker"),
         "spreadsheet_tracker_access": setting("spreadsheet-tracker-access"),
         "python": str(venv_python(ROOT)) if venv_python(ROOT).exists() else sys.executable,
+        "candidate": {k: candidate[k] for k in ("status", "unfilled", "errors", "warnings")},
         "problems": problems,
         "next": next_step,
     }, indent=2, ensure_ascii=False))
     return 0
 
 
-def cmd_setup(args) -> int:
+def cmd_setup(_args) -> int:
     if is_repository(ROOT):
         target = ROOT
     else:
@@ -447,20 +474,24 @@ def cmd_setup(args) -> int:
         if subprocess.run(["git", "init", "--quiet"], cwd=target, capture_output=True).returncode:
             print("Could not run git init. Install git and run it in the repository yourself.")
     errors = restore(target)
-    if not args.no_install:
-        error = install_dependencies(target)
-        if error:
-            errors.append(error)
     for error in errors:
         print(f"Problem: {error}")
     print(f"Repository ready at {target}" if not errors else f"Repository at {target} is incomplete.")
-    print(f"Python for this workflow: {venv_python(target)}")
+    if missing_modules(target):
+        print(f"Dependencies are not installed. With the user's permission, run: python \"{target / 'scripts' / 'workspace.py'}\" install")
     return 1 if errors else 0
 
 
-def cmd_start(_args) -> int:
-    """Archive anything from an earlier day, so two days' work is never in tailored/ together."""
-    day = today()
+def cmd_install(_args) -> int:
+    error = install_dependencies(ROOT)
+    if error:
+        raise SystemExit(error)
+    print(f"Dependencies installed. Python for this workflow: {venv_python(ROOT)}")
+    return 0
+
+
+def archive_earlier(day: dt.date) -> list[str]:
+    """Move anything from before `day` out of tailored/, so two days' work is never there together."""
     previous = recorded_run()
     moved = []
     for item in sorted(TAILORED.iterdir()):
@@ -474,6 +505,12 @@ def cmd_start(_args) -> int:
         name = unique_folder(item.name, {p.name.lower() for p in folder.iterdir()})
         shutil.move(str(item), str(folder / name))
         moved.append(f"{folder.name}/{name}")
+    return moved
+
+
+def cmd_start(_args) -> int:
+    day = today()
+    moved = archive_earlier(day)
     WORKING.mkdir(exist_ok=True)
     for item in WORKING.iterdir():
         if dt.date.fromtimestamp(item.stat().st_mtime) < day:
@@ -486,15 +523,14 @@ def cmd_start(_args) -> int:
 
 
 def cmd_check(_args) -> int:
-    sys.path.insert(0, str(ROOT / "scripts" / "fill_application"))
-    import validate_inputs   # needs pymupdf, so it is loaded only here
+    candidate = candidate_report()
+    import validate_inputs   # candidate_report put it on the path; its PDF checks need pymupdf
 
     problems = settings_problems()
     problems += [f"Repository is missing {item}. Run workspace.py setup." for item in missing_items(ROOT)]
-    candidate = validate_inputs.validate(CANDIDATE)
     resumes = []
 
-    def inspect(pdf: Path, one_page: bool) -> None:
+    def inspect(pdf: Path) -> None:
         info = {"path": pdf.relative_to(ROOT).as_posix(), **validate_inputs.check_pdf(pdf)} if pdf.exists() else {
             "path": pdf.relative_to(ROOT).as_posix(), "status": "missing", "chars": 0}
         tex = pdf.with_suffix(".tex")
@@ -502,24 +538,31 @@ def cmd_check(_args) -> int:
             info["status"] = "missing_tex"
         elif info["status"] == "ok" and is_placeholder(tex.read_text(encoding="utf-8", errors="replace")):
             info["status"] = "placeholder"
-        if info["status"] == "ok" and one_page and validate_inputs.page_count(pdf) != 1:
-            info["status"] = "too_long"
         resumes.append(info)
 
     master = sorted(MASTER.glob("*.pdf"))
     if len(master) != 1:
         problems.append(f"master/ must hold exactly one resume PDF; found {len(master)}.")
     if master:
-        inspect(master[0], False)
-    for name, _ in base_resumes():
-        inspect(BASE / f"{name}.pdf", True)
+        inspect(master[0])
+        fill = validate_inputs.last_page_fill(master[0]) if master[0].exists() and resumes[-1]["status"] == "ok" else 1
+        if fill < MIN_PAGE_FILL:
+            resumes[-1].update(status="partial_page", pages=round(validate_inputs.page_count(master[0]) - 1 + fill, 1))
+    if not base_names():
+        problems.append("base/ has no resumes.")
+    for name in base_names():
+        inspect(BASE / f"{name}.pdf")
+        if resumes[-1]["status"] == "ok" and validate_inputs.page_count(BASE / f"{name}.pdf") != 1:
+            resumes[-1]["status"] = "too_long"
     messages = {
         "placeholder": "is still the placeholder. Replace it with your real resume, in both TEX and PDF",
         "missing": "is missing", "missing_tex": "has no matching .tex file",
         "too_long": "is longer than one page; base resumes must fit on one page",
     }
     for info in resumes:
-        if info["status"] != "ok":
+        if info["status"] == "partial_page":
+            problems.append(f"{info['path']} is about {info['pages']} pages. A master resume must fill every page it uses.")
+        elif info["status"] != "ok":
             problems.append(f"{info['path']} {messages.get(info['status'], info.get('error') or info['status'])}.")
     if candidate["status"] != "ok":
         problems.append(f"candidate.md is {candidate['status']}.")
@@ -532,23 +575,32 @@ def cmd_check(_args) -> int:
     return 0
 
 
-def cmd_assign(_args) -> int:
+def cmd_assign(args) -> int:
     rows, problems = read_table()
     if problems:
         raise SystemExit("\n".join(problems))
-    table = base_resumes()
+    names = base_names()
+    chosen = dict(pair.split("=", 1) for pair in re.split(r"[,;]\s*", args.base.strip()) if "=" in pair)
+    for row in rows:
+        if row["folder"]:
+            continue
+        row["base"] = chosen.get(str(row["row"]), names[0] if len(names) == 1 else "").strip()
+    unchosen = [f"{r['row']}. {r['company']} - {r['role']}" for r in rows if not r["folder"] and not r["base"]]
+    if unchosen:
+        raise SystemExit(f"Choose a base resume for: {'; '.join(unchosen)}. Base resumes: {', '.join(names)}.")
+    unknown = sorted({r["base"] for r in rows if not r["folder"]} - set(names))
+    if unknown:
+        raise SystemExit(f"No base resume named {', '.join(unknown)}. Base resumes: {', '.join(names)}.")
     taken = {p.name.lower() for p in TAILORED.iterdir() if p.is_dir()}
     for row in rows:
         if row["folder"]:
             continue
-        row["base"] = route(row["role"], table)
-        if row["base"] is None:
-            raise SystemExit(f"No Base resumes row in settings.md matches {row['role']}.")
         row["folder"] = unique_folder(safe_name(f"{row['company']} {row['role']}"), taken)
         row_paths(row)
         Path(row["pdf"]).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(row["base_pdf"], row["pdf"])
         shutil.copyfile(row["base_tex"], row["tex"])
+        save_application(row)
     write_table(rows)
     for row in rows:
         print(f"{row['row']:>2}. {row['company']} - {row['role']}: {row['base']} -> tailored/{row['folder']}/")
@@ -569,6 +621,13 @@ def cmd_status(_args) -> int:
 
 
 def cmd_track(args) -> int:
+    if args.folder:
+        details = ROOT / args.folder / "application.json"
+        if not details.exists():
+            raise SystemExit(f"No application.json in {args.folder}. Pass a folder such as tailored/<name> or archive/<date>/<name>.")
+        added = add_to_tracker([json.loads(details.read_text(encoding="utf-8"))], today())
+        print(f"Added {len(added)} application(s) to application-tracker.md.")
+        return 0
     rows, problems = read_table()
     if problems:
         raise SystemExit("\n".join(problems))
@@ -596,10 +655,13 @@ def cmd_compile(args) -> int:
 
 def cmd_finish(_args) -> int:
     """run.json stays: the next run reads it to date whatever is still in tailored/."""
+    moved = archive_earlier(today())   # a run that ended past midnight is already a new day's first chance to archive
     for item in WORKING.iterdir():
         if item != RUN_FILE:
             shutil.rmtree(item) if item.is_dir() else item.unlink()
-    print("Working files deleted.")
+    print(f"Working files deleted. Archived {len(moved)} item(s).")
+    for name in moved:
+        print(f"  archive/{name}")
     return 0
 
 
@@ -607,11 +669,13 @@ def main() -> int:
     setup_stdout()
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="cmd", required=True)
-    commands = {"preflight": cmd_preflight, "setup": cmd_setup, "start": cmd_start, "check": cmd_check,
+    commands = {"preflight": cmd_preflight, "setup": cmd_setup, "install": cmd_install, "start": cmd_start, "check": cmd_check,
                 "assign": cmd_assign, "status": cmd_status, "track": cmd_track, "compile": cmd_compile, "finish": cmd_finish}
     parsers = {name: sub.add_parser(name) for name in commands}
-    parsers["setup"].add_argument("--no-install", action="store_true", help="skip creating .venv and installing requirements.txt")
-    parsers["track"].add_argument("--rows", required=True, help='table row numbers, for example "1,3,4"')
+    parsers["assign"].add_argument("--base", default="", help='each row\'s base resume, for example "1=swe-intern,2=data-science-intern"; not needed with one base resume')
+    which = parsers["track"].add_mutually_exclusive_group(required=True)
+    which.add_argument("--rows", help='table row numbers, for example "1,3,4"')
+    which.add_argument("--folder", help="a job's folder, such as tailored/<name> or archive/<date>/<name>")
     parsers["compile"].add_argument("tex")
     args = parser.parse_args()
     return commands[args.cmd](args)

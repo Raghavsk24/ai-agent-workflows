@@ -277,6 +277,30 @@ LOCATION_RESTRICT = [
 ]
 
 
+# shortcut: common countries only, and a bare city ("London") is not recognized; the agent catches those in review.
+COUNTRY_ALIASES = {"uk": "united kingdom", "u.k.": "united kingdom", "england": "united kingdom", "scotland": "united kingdom",
+                   "wales": "united kingdom", "great britain": "united kingdom", "korea": "south korea", "uae": "united arab emirates"}
+FOREIGN_COUNTRIES = ("united kingdom", "canada", "ireland", "germany", "france", "netherlands", "switzerland", "spain", "italy", "portugal",
+                     "belgium", "austria", "poland", "sweden", "denmark", "norway", "finland", "israel", "india", "china", "japan",
+                     "south korea", "singapore", "hong kong", "taiwan", "australia", "new zealand", "mexico", "brazil", "united arab emirates")
+FOREIGN_PLACE = re.compile(r"(?<![\w.])(?<!new )(" + "|".join(re.escape(c) for c in (*FOREIGN_COUNTRIES, *COUNTRY_ALIASES)) + r")(?![\w])", re.I)
+
+
+def check_work_country(job: dict, values: dict) -> dict:
+    """Fail a job listed only in countries the candidate is not a citizen of. Places with no recognized country pass."""
+    allowed = {COUNTRY_ALIASES.get(c.strip().lower(), c.strip().lower()) for c in values["citizen"]}
+    foreign = []
+    for place in job["locations"]:
+        m = FOREIGN_PLACE.search(place.rsplit(",", 1)[-1])   # the last part only: Poland, OH and Mexico, MO are in the US
+        name = COUNTRY_ALIASES.get(m.group(1).lower(), m.group(1).lower()) if m else None
+        if name is None or name in allowed:
+            return _check("work-country", "pass")
+        foreign.append(place)
+    if not foreign:
+        return _check("work-country", "n/a")
+    return _check("work-country", "fail", "; ".join(foreign), f"candidate is a citizen of {', '.join(values['citizen'])}, and no location is in a country they can work in")
+
+
 def check_location(allsent: list[str], values: dict) -> dict:
     mine = values["location"]
     my_names = set()   # matched case-insensitively
@@ -398,6 +422,7 @@ def evaluate(job: dict, values: dict, grad: tuple[int, int] | None = None) -> di
         check_visa(allsent, job, values),
         check_veteran(allsent, values),
         check_location(allsent, values),
+        check_work_country(job, values),
         check_work_setting(job, text, values),
         check_graduation(req, grad),
     ]

@@ -25,9 +25,9 @@ SKILL_DIR = workspace.ROOT
 LOGS_DIR = workspace.TAILORED   # today's log sits with today's resumes and is archived with them
 CANDIDATE_PATH = workspace.CANDIDATE
 RESUME_PATH = workspace.master_pdf()
-SYSTEM_INSTRUCTIONS = workspace.INSTRUCTIONS / "find-jobs.md"
+SYSTEM_INSTRUCTIONS = workspace.SYSTEM_INSTRUCTIONS
 
-# Defaults the agent can override from inputs/instructions/find-jobs.md (Custom Instructions).
+# Defaults the agent can override from inputs/system-instructions.md (Custom Instructions).
 DEFAULT_MAX_AGE_DAYS = 30      # internship postings stay open for weeks; 30 days catches the backlog on a first run
 DEFAULT_MAX_POSTINGS = 40      # each posting may need one agent web fetch; 40 keeps a daily run to roughly 15 minutes
 TABLE_ROW_CAP = 20             # fixed by the skill spec: the table shows at most 20 rows

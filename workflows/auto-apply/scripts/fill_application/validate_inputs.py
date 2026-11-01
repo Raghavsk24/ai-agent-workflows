@@ -1,5 +1,5 @@
 """Preflight check for step 5: candidate.md, working/application-table.md, each row's tailored resume
-and instructions/fill-application.md.
+and system-instructions.md.
 
 candidate.md format: one `field = value` line per field. Multi-value fields (citizen, location, job-lists)
 separate values with semicolons. Enum fields accept one option, case-insensitive. The first 12 fields are
@@ -23,7 +23,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # scripts/, for wo
 import workspace
 
 CANDIDATE_PATH = workspace.CANDIDATE
-SYSTEM_PROMPT_PATH = workspace.INSTRUCTIONS / "fill-application.md"
 
 MIN_RESUME_CHARS = 300   # a one-page resume has 2,000+ characters; under 300 means a scan or an empty file
 LOGIN_WALLED = ("linkedin.com", "indeed.com", "joinhandshake.com", "glassdoor.com", "wellfound.com", "ziprecruiter.com")
@@ -306,6 +305,15 @@ def page_count(path: Path) -> int:
         return len(doc)
 
 
+def last_page_fill(path: Path) -> float:
+    """How far down its last page the text reaches, from 0 to 1."""
+    import pymupdf
+
+    with pymupdf.open(str(path)) as doc:
+        page = doc[-1]
+        return max((block[3] for block in page.get_text("blocks")), default=0) / page.rect.height
+
+
 def check_rows() -> dict:
     """Give each table row its tailored resume to upload. Every assigned row has one, so a missing file is a problem."""
     rows, problems = workspace.read_table()
@@ -323,11 +331,11 @@ def check_rows() -> dict:
     return {"rows": rows, "problems": problems}
 
 
-def check_system_prompt() -> dict:
-    if not SYSTEM_PROMPT_PATH.exists():
+def check_system_instructions() -> dict:
+    if not workspace.SYSTEM_INSTRUCTIONS.exists():
         return {"status": "missing", "instructions": ""}
-    text = re.sub(r"<!--.*?-->", "", SYSTEM_PROMPT_PATH.read_text(encoding="utf-8"), flags=re.S)
-    m = re.search(r"^##\s+Instructions\s*$(.*?)(?=^#|\Z)", text, flags=re.S | re.M)
+    text = re.sub(r"<!--.*?-->", "", workspace.SYSTEM_INSTRUCTIONS.read_text(encoding="utf-8"), flags=re.S)
+    m = re.search(r"^##\s+Custom Instructions\s*$(.*?)(?=^#|\Z)", text, flags=re.S | re.M)
     instructions = m.group(1).strip() if m else ""
     return {"status": "filled" if instructions else "empty", "instructions": instructions}
 
@@ -343,7 +351,7 @@ def main() -> None:
         "table": table,
         "browser_access": workspace.setting("browser-access"),
         "let_agent_apply": workspace.setting("let-agent-apply"),
-        "system_prompt": check_system_prompt(),
+        "system_instructions": check_system_instructions(),
     }
     print(json.dumps(report, indent=2, ensure_ascii=False))
 
