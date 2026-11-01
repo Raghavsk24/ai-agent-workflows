@@ -10,7 +10,7 @@ link their .venv to <root>/shared-venv, which is built on first use, so each tes
 
 fixture.json keys:
     start         "workflow" or "repository"
-    base          base resumes to install from shared/resumes, unless the fixture has its own in base/
+    base          base resumes to install from shared/resumes. A fixture's own resumes are in <fixture>-resume.zip
     postings      mock site slugs written to found.json
     no_venv       true leaves .venv out of the repository
     earlier_run   {"day": "today" or "yesterday", "rows": [{"slug", "base"}], "tracked": [slug]}: work already in tailored/
@@ -25,6 +25,7 @@ import os
 import shutil
 import subprocess
 import sys
+import zipfile
 from pathlib import Path
 
 EVALS = Path(__file__).resolve().parent
@@ -63,13 +64,12 @@ def copy_inputs(fixture: Path, target: Path, tokens: dict[str, str]) -> None:
 def install_resumes(fixture: Path, repo: Path, config: dict) -> None:
     for old in [*(repo / "master").iterdir(), *(repo / "base").iterdir()]:
         old.unlink()
-    master = next((fixture / "master").glob("*.tex"), None) if (fixture / "master").exists() else None
-    shutil.copyfile(master or SHARED / "resumes" / "master-resume.tex", repo / "master" / "master-resume.tex")
+    shutil.copyfile(SHARED / "resumes" / "master-resume.tex", repo / "master" / "master-resume.tex")
     for name in config.get("base", []):
         shutil.copyfile(SHARED / "resumes" / f"{name}.tex", repo / "base" / f"{name}.tex")
-    if (fixture / "base").exists():
-        for tex in (fixture / "base").glob("*.tex"):
-            shutil.copyfile(tex, repo / "base" / tex.name)
+    own_resumes = fixture / f"{fixture.name}-resume.zip"
+    if own_resumes.exists():
+        zipfile.ZipFile(own_resumes).extractall(repo)   # entries keep their master/ or base/ path
     for tex in [*(repo / "master").glob("*.tex"), *(repo / "base").glob("*.tex")]:
         run(repo, "scripts/workspace.py", "compile", str(tex))
 
