@@ -20,3 +20,7 @@ skills/resume/tailor-resume/**/__pycache__/
 # fill-application
 skills/resume/fill-application/**/__pycache__/
 skills/resume/fill-application/**/*.pyc
+
+# auto-apply
+workflows/**/__pycache__/
+workflows/**/*.pyc
