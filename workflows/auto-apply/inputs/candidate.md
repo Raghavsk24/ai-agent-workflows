@@ -1,4 +1,4 @@
-<!-- "This file is required. Fill in each field so the agent can search for jobs and fill out your applications. Enum fields list their options after the =; keep one and delete the others. Your email, username and password never go here: the agent cannot use them." -->
+<!-- "This file is required. Fill in each field so the agent can search for jobs and fill out your applications. ." -->
 
 age =
 job-type = internship | part-time | full-time
