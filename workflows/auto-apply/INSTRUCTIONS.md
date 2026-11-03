@@ -61,9 +61,9 @@ Ask your agent:
 
 1. The agent finds scrapes new jobs from your specified job listings sites. It skips jobs that are already in your application tracker, and it makes a tailored resume for each job that is a good fit for your profile. 
 2. If you enable `browser-access`, the agent will open each application in the browser and fill it in for you. It will not apply by default unless you have turned that permission on. If you disable `browser-access`, you have to fill in the applications by yourself. 
-3. Enable `let-agent-apply` to submit your applications after filling them out. The evals have verified that the agent will not submit an application when it has missing information and that the agent will not falsify either. However, it is recommended when starting out to turn this setting on, so you can fine-tune the agent using `system-prompt.md` to your preferences.
+3. Leave `let-agent-apply` off while you are starting out: the agent fills each application and leaves it open for you to review and submit. Once you have tuned the agent through `inputs/system-instructions.md`, turn it on to have the agent submit every application it filled out completely. It still asks you once per run, in one message, which of the ready applications to submit, unless your request already says to.
 4. The agent will add each application that is submitted to the `application-tracker.md`. If you click apply on an application manually, the agent will not know. Inform the agent so that it adds the application to the tracker. Additionally, if you have an application tracker on another platform, link the agent to that platform through the `system-prompt` so it can update that one too
-5. The agent can login to an application site on your behalf nor can it create an account for you. It will finish all the applications it has information for in the run and inform you about the authentiction barrier. Once you authenticate the agent it can fill in the application and apply for you.
+5. The agent cannot sign in to an application site for you, and it cannot create an account. It finishes every application it has information for and lists the ones behind a login. Sign in to those sites in your browser, then ask the agent to fill the applications that needed a login.
 6. All resume's in `tailored/` are moved to archive by the start of the first run on the next day.
 
 
