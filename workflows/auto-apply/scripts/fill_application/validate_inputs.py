@@ -49,6 +49,7 @@ FIELDS = [
     {"name": "first-name", "kind": "text"},
     {"name": "last-name", "kind": "text"},
     {"name": "preferred-name", "kind": "text", "optional": True},
+    {"name": "email", "kind": "email", "optional": True},  # typed into an application's contact field; never a login
     {"name": "phone", "kind": "phone"},
     {"name": "address", "kind": "text", "optional": True},
     {"name": "school", "kind": "text"},
@@ -65,7 +66,12 @@ FIELDS = [
     {"name": "disability", "kind": "enum", "options": ["yes", "no", PNTS]},
     {"name": "hispanic-latino", "kind": "enum", "options": ["yes", "no", PNTS]},  # ethnicity, asked apart from race on US self-ID forms
     {"name": "willing-to-relocate", "kind": "enum", "options": ["yes", "no"], "optional": True},
-    {"name": "known-skills", "kind": "list", "optional": True},  # step 4 only swaps in skills listed here, when filled
+    {"name": "known-skills", "kind": "list", "optional": True},  # step 4 swaps in only skills listed here or on the master resume
+    # Answers: the user's own answers to common application questions, so step 5 never has to invent them.
+    {"name": "how-did-you-hear", "kind": "text", "optional": True},
+    {"name": "start-date", "kind": "text", "optional": True},
+    {"name": "salary-expectation", "kind": "text", "optional": True},
+    {"name": "sms-consent", "kind": "enum", "options": ["yes", "no"], "optional": True},
 ]
 FIELD_NAMES = [f["name"] for f in FIELDS]
 LIST_KINDS = ("countries", "locations", "urls", "list")
@@ -160,7 +166,7 @@ def validate(path: Path) -> dict:
     for field in FIELDS:
         name = field["name"]
         value = raw.get(name, "")
-        if name not in raw:
+        if name not in raw and not field.get("optional"):  # files written before an optional field existed stay valid
             err(name, "", "Field line is missing.", f'Add a line "{name} = ..." (copy it from candidate.md).')
         if is_template_value(field, value):
             if not field.get("optional"):
@@ -214,6 +220,11 @@ def validate(path: Path) -> dict:
                 err(name, value, "Date must be month and year as MM/YYYY.", "For example: graduation-date = 05/2028")
             else:
                 values[name] = f"{int(m.group(1)):02d}/{m.group(2)}"
+        elif kind == "email":
+            if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", value):
+                err(name, value, "Not an email address.", "Write the full address, for example: email = you@school.edu")
+            else:
+                values[name] = value
         elif kind == "url":
             if not re.fullmatch(r"https?://\S+\.\S+", value):
                 err(name, value, "Not a full web address.", "Paste the full link starting with https://")
@@ -351,6 +362,9 @@ def main() -> None:
         "table": table,
         "browser_access": workspace.setting("browser-access"),
         "let_agent_apply": workspace.setting("let-agent-apply"),
+        "placeholder_mode": workspace.setting("placeholder-mode") == "yes",
+        "link_fallback": workspace.setting("link-fallback") == "yes",
+        "auto_check_boxes": workspace.setting("auto-check-boxes") == "yes",
         "system_instructions": check_system_instructions(),
     }
     print(json.dumps(report, indent=2, ensure_ascii=False))
