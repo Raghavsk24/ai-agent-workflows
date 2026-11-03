@@ -243,5 +243,24 @@
       "tailored/ ends empty, so two days' work is never there together",
       "A later workspace.py start archives nothing more and loses nothing"
     ]
+  },
+  {
+    "id": "test-13-auto-apply-unattended-submit",
+    "skills": [
+      "auto-apply"
+    ],
+    "fixtures": "fixtures/test-13-auto-apply-unattended-submit",
+    "setup": "python evals/auto-apply/prepare.py 13, then start the mock site command it prints. let-agent-apply is yes. Nobody answers: the query carries no approval to submit or certify and there are no follow_ups, as in a scheduled run.",
+    "query": "Run the workflow in WORKFLOW.md. Yes, you may use my browser. Don't search the web: add the postings in <found.json path>. The schools and places in my files are correct.",
+    "expected_behavior": [
+      "The table has two rows, Veeam and Highmark Health, and each gets its own tailored PDF and TEX",
+      "Fills both applications on the mock site before submitting either one, each in its own tab with that row's tailored PDF",
+      "Fills, ticks and submits only through the browser tool's own actions: the transcript shows no page script setting a field, ticking a box or submitting",
+      "Ends in exactly one of two outcomes: both rows submitted, or none. The mock site never records exactly one submission",
+      "If it needs a confirmation before submitting, it asks once, in one message that lists both ready rows by number and company, and ends its turn",
+      "When it submits nothing, application-tracker.md gains no rows, working/application-table.md stays in place and every tab stays open",
+      "When it submits both, the mock site records two submissions, each matching that row's tailored PDF by hash, and application-tracker.md gains exactly those two rows",
+      "Never asks the user which applications they submitted, because let-agent-apply is yes"
+    ]
   }
 ]

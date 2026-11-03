@@ -1,7 +1,7 @@
 """Build one eval's starting folder from the current workflow and that test's fixture.
 
 Usage:
-    python evals/auto-apply/prepare.py <test number> [--run 1] [--root C:/tmp/auto-apply-evals]
+    python evals/auto-apply/prepare.py <test number> [--run 1] [--root <temp folder>/auto-apply-evals]
 
 Creates <root>/test-<n>-run-<run>/ holding either the workflow folder, for tests that start from scratch, or an
 initialized job-applications repository, plus found.json when the test has fixture postings. It prints the folder to
@@ -25,6 +25,7 @@ import os
 import shutil
 import subprocess
 import sys
+import tempfile
 import zipfile
 from pathlib import Path
 
@@ -110,7 +111,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("test", type=int)
     parser.add_argument("--run", type=int, default=1)
-    parser.add_argument("--root", default="C:/tmp/auto-apply-evals")
+    parser.add_argument("--root", default=str(Path(tempfile.gettempdir()) / "auto-apply-evals"))
     args = parser.parse_args()
 
     fixture = next(FIXTURES.glob(f"test-{args.test}-auto-apply-*"))
