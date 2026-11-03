@@ -12,5 +12,5 @@
 __pycache__/
 *.pyc
 
-# Run logs hold your profile answers and full posting text
-find-jobs-run-*.json
+# Run logs and per-job records hold your profile answers and full posting text
+/logs/
