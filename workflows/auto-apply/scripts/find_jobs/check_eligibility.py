@@ -85,8 +85,10 @@ def check_age(req: list[str], values: dict) -> dict:
     for s in req:
         for pat in pats:
             m = re.search(pat, s, re.I)
-            if m and 14 <= int(m.group(1)) <= 25:
+            if m and 14 <= int(m.group(1)) <= 70:
                 minimum = int(m.group(1))
+                if age < minimum and minimum > 25:   # above 25 the number can describe the company ("30+ years old"), so a person decides
+                    return _check("age", "review", s, f"posting mentions an age of {minimum}+ and candidate is {age}; decide whether it is a requirement")
                 if age < minimum:
                     return _check("age", "fail", s, f"posting requires age {minimum}+, candidate is {age}")
                 return _check("age", "pass", s, f"posting requires age {minimum}+")
@@ -194,7 +196,7 @@ NO_CLEARANCE = re.compile(r"\b(no|not|without)\b[^.]{0,25}\bclearance", re.I)
 NO_SPONSOR = re.compile(r"\b(not|no|unable to|cannot|can't|won't|will not|does not|do not|without)\b[^.]{0,60}\bsponsor", re.I)
 FUTURE = re.compile(r"(now|currently) (or|and|and/or) (in the future|at any point)|at any time|future sponsorship", re.I)
 SPONSOR_YES = re.compile(r"\b(will|can|able to|happy to|do) sponsor\b|\bsponsorship (is )?(available|provided|offered)\b|\bvisa sponsorship: yes\b", re.I)
-# Job sites (Jobright) add the company's H1B history to every page; it is not the employer's sponsorship rule.
+# Some pages add the company's H-1B history or a general disclaimer; neither is the employer's sponsorship rule.
 H1B_NOTE = re.compile(r"track record of offering H-?1B|does not guarantee sponsorship", re.I)
 
 

@@ -66,7 +66,7 @@ FIELDS = [
     {"name": "disability", "kind": "enum", "options": ["yes", "no", PNTS]},
     {"name": "hispanic-latino", "kind": "enum", "options": ["yes", "no", PNTS]},  # ethnicity, asked apart from race on US self-ID forms
     {"name": "willing-to-relocate", "kind": "enum", "options": ["yes", "no"], "optional": True},
-    {"name": "known-skills", "kind": "list", "optional": True},  # step 4 swaps in only skills listed here or on the master resume
+    {"name": "known-skills", "kind": "list", "optional": True},  # no longer used; kept so candidate.md files that still have the line stay valid
     # Answers: the user's own answers to common application questions, so step 5 never has to invent them.
     {"name": "how-did-you-hear", "kind": "text", "optional": True},
     {"name": "start-date", "kind": "text", "optional": True},

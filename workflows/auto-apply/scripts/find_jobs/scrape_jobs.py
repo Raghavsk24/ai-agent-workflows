@@ -208,8 +208,10 @@ def _strip_emoji(text: str) -> str:
 def _pick_link(cell_html: str) -> str | None:
     hrefs = re.findall(r'href="([^"]+)"', cell_html) + re.findall(r"\]\((https?://[^)\s]+)\)", cell_html)
     hrefs = [htmllib.unescape(h) for h in hrefs if h.startswith("http")]
-    direct = [h for h in hrefs if "simplify.jobs" not in h]
-    return (direct or hrefs or [None])[0]
+    # A cell can hold the employer's link and a link to the list's own site. The one labelled "Apply" is the employer's.
+    labelled = re.findall(r'<a\b[^>]*href="(https?://[^"]+)"[^>]*>(?:(?!</a>).)*apply(?:(?!</a>).)*</a>', cell_html, re.S | re.I)
+    labelled += re.findall(r"\[[^\]]*apply[^\]]*\]\((https?://[^)\s]+)\)", cell_html, re.I)
+    return (list(map(htmllib.unescape, labelled)) or hrefs or [None])[0]
 
 
 def _locations_from_cell(cell_html: str) -> list[str]:
@@ -238,12 +240,12 @@ def _map_columns(headers: list[str]) -> dict[str, int]:
                 mapping[key] = idx
                 break
     if "link" not in mapping and "role" in mapping:
-        mapping["link"] = mapping["role"]  # some lists (Jobright) link the job title instead of an Apply column
+        mapping["link"] = mapping["role"]  # some lists link the job title instead of having an Apply column
     return mapping
 
 
 def parse_readme_tables(text: str) -> list[dict]:
-    """Rows from HTML tables (SimplifyJobs style) and markdown pipe tables in a GitHub job list."""
+    """Rows from HTML tables and markdown pipe tables in a GitHub job list."""
     rows: list[dict] = []
     title = re.search(r"^\s*#\s+(.+)$", text, re.M)
     title_text = title.group(1) if title else ""
@@ -432,48 +434,6 @@ def scrape_generic(url: str) -> list[dict]:
     return rows
 
 
-NEWSLETTER_POSTS = 5   # shortcut: the newest 5 posts, about a week of daily drops; raise it if users want older ones
-APPLY_LABEL = re.compile(r"Apply to\s+(.+?)\s*(?:\(([^)]+)\))?\s*→?", re.I)
-
-
-def scrape_newsletter(url: str) -> list[dict]:
-    """A Direct Consideration archive: each newest post's "Apply to <Company> (<place>) →" links, titled by the heading above "Cohort:"."""
-    parts = urlparse(url)
-    archive = http_get(url)
-    rows = []
-    for slug in list(dict.fromkeys(re.findall(r'"(/p/[\w-]+)"', archive)))[:NEWSLETTER_POSTS]:   # the archive lists newest first
-        page = http_get(f"{parts.scheme}://{parts.netloc}{slug}")
-        posted = re.search(r'"datePublished":"(\d{4}-\d{2}-\d{2})', page)
-        body = re.sub(r"<(script|style)\b.*?</\1>", "", page, flags=re.S | re.I)
-        body = re.sub(r'<a[^>]+href="(https?://[^"]+)"[^>]*>(.*?)</a>',
-                      lambda m: f"<br>@@{m.group(1)}@@{re.sub(r'<[^>]+>', '', m.group(2))}<br>", body, flags=re.S | re.I)
-        lines = [l for l in (normalize_ws(htmllib.unescape(x)) for x in re.split(r"<[^>]+>", body)) if l]
-        for i, line in enumerate(lines):
-            link = re.fullmatch(r"@@(\S+)@@(.+)", line)
-            label = APPLY_LABEL.fullmatch(link.group(2).strip()) if link else None
-            if not label:
-                continue
-            # A section is a heading, an optional "Cohort:" line and a description, then one or more Apply links.
-            j, block = i - 1, []
-            while j >= 0 and lines[j].startswith("@@"):
-                j -= 1
-            while j >= 0 and not lines[j].startswith("@@") and len(block) < 3:
-                block.insert(0, lines[j])
-                j -= 1
-            block = [l for l in block if not l.startswith("Cohort:")]
-            if not block:
-                continue
-            heading, desc, name = block[0], block[-1], label.group(1)
-            if name.lower() in heading.lower():
-                company, role = name, heading
-            else:  # the label names a team or role ("Apply to Software Engineer, Audio"); the description names the company
-                subject = re.match(r"(.+?)\s+(?:posted|reposted|has|is|opened)\b", desc)
-                company, role = (subject.group(1) if subject else name), f"{heading} - {name}"
-            rows.append({"company": company, "role": role, "locations": [label.group(2)] if label.group(2) else [],
-                         "url": htmllib.unescape(link.group(1)), "posted_date": posted.group(1) if posted else None})
-    return rows
-
-
 def detect_source(url: str) -> tuple[str, str]:
     host = urlparse(url).netloc.lower()
     path = [s for s in urlparse(url).path.split("/") if s]
@@ -489,8 +449,6 @@ def detect_source(url: str) -> tuple[str, str]:
         return "ashby", path[0]
     if "myworkdayjobs.com" in host:
         return "workday", ""
-    if host.removeprefix("www.") == "directconsideration.com":
-        return "newsletter", ""
     return "generic", ""
 
 
@@ -508,8 +466,6 @@ def scrape_source(url: str, job_type: str | None) -> tuple[str, list[dict]]:
         return kind, scrape_ashby(key)
     if kind == "workday":
         return kind, scrape_workday(url, "intern" if job_type == "internship" else "")
-    if kind == "newsletter":
-        return kind, scrape_newsletter(url)
     return kind, scrape_generic(url)
 
 
@@ -670,7 +626,7 @@ def title_matches_type(job: dict, job_type: str) -> tuple[bool, str]:
 
 
 def list_flag_verdict(job: dict, values: dict) -> dict | None:
-    """Ineligibility the job list itself declares (SimplifyJobs emoji), so the posting need not be fetched."""
+    """Ineligibility the job list itself declares with its flag emoji, so the posting need not be fetched."""
     flags = set(job.get("list_flags", []))
     visa = values.get("US visa status")
     edu = values.get("education")

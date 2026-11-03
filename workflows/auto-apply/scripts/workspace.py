@@ -40,15 +40,18 @@ BASE = ROOT / "base"
 TAILORED = ROOT / "tailored"
 ARCHIVE = ROOT / "archive"
 WORKING = ROOT / "working"
+LOGS = ROOT / "logs"                 # run logs and per-job records; gitignored, and the only place the workflow keeps them
+APPLICATIONS = LOGS / "applications"
 TRACKER = ROOT / "application-tracker.md"
 TABLE = WORKING / "application-table.md"
 RUN_FILE = WORKING / "run.json"
 
-REPO_FOLDERS = ("master", "base", "tailored", "archive")
+REPO_FOLDERS = ("master", "base", "tailored", "archive", "logs")
 WORKFLOW_ITEMS = ("WORKFLOW.md", "INSTRUCTIONS.md", "requirements.txt", "inputs", "references", "scripts", "templates")
 PLACEHOLDER_MARKERS = ("you@example.com", "lorem ipsum", "jake@su.edu")   # sample emails and filler text; jake@su.edu is the stock Jake's Resume
 REQUIRED_MODULES = ("bs4", "pdfplumber", "pymupdf", "pypdf", "requests", "wordllama")   # what requirements.txt provides
-MIN_PAGE_FILL = 0.85   # how far down its last page a master resume must reach; both templates reach 0.94
+MIN_PAGE_FILL = 0.85   # a one-page master resume must reach this far down its page (a full page measures 0.94); longer ones are not checked
+OPTIONAL_YES_NO = ("placeholder-mode", "link-fallback", "auto-check-boxes")   # blank means no
 TRACKER_HEADER = "| Date Applied | Company | Role | Location | Base Resume | Resume Folder | Application Link |"
 TABLE_HEADER = "| Company | Role | Location | Age | Application Link | Base Resume | Folder |"
 ILLEGAL_NAME = re.compile(r'[<>:"/\\|?*\x00-\x1f]')   # every character Windows, macOS or Linux forbids in a name
@@ -126,6 +129,35 @@ def setting(name: str) -> str | None:
     return value if value and "|" not in value else None
 
 
+def base_rules() -> list[tuple[str, list[str]]]:
+    """(base resume, role title terms) for each row of the base resume table in settings.md. A term of * covers every role."""
+    if not SETTINGS.exists():
+        return []
+    rules = []
+    for line in re.sub(r"<!--.*?-->", "", SETTINGS.read_text(encoding="utf-8"), flags=re.S).splitlines():
+        if not line.strip().startswith("|"):
+            continue
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) < 2 or cells[0].lower() == "base resume" or set(cells[0]) <= set(":- "):
+            continue
+        rules.append((cells[0], [t.strip().lower() for t in cells[1].split(";") if t.strip()]))
+    return rules
+
+
+def route_base(role: str) -> str | None:
+    """The base resume the settings.md table picks for `role`: the first row with a term in the title as a whole word."""
+    title = role.lower()
+    for resume, terms in base_rules():
+        if any(t == "*" or re.search(r"(?<![a-z0-9])" + re.escape(t) + r"(?![a-z0-9])", title) for t in terms):
+            return resume
+    return None
+
+
+def base_rule_problems(names: list[str]) -> list[str]:
+    return [f'settings.md: the base resume table names "{resume}", but base/ has no resume with that name. Base resumes: {", ".join(names) or "none"}.'
+            for resume, _ in base_rules() if resume not in names]
+
+
 def base_names(root: Path = ROOT) -> list[str]:
     """Each base resume's name: the file name, shared by its .tex and .pdf, without the extension."""
     folder = root / "base"
@@ -140,6 +172,13 @@ def settings_problems() -> list[str]:
             problems.append(f"settings.md: set {name} to yes or no.")
         elif value not in ("yes", "no"):
             problems.append(f'settings.md: {name} is "{value}". Use yes or no.')
+    for name in OPTIONAL_YES_NO:
+        value = setting(name)
+        if value is not None and value not in ("yes", "no"):
+            problems.append(f'settings.md: {name} is "{value}". Use yes or no, or leave it blank for no.')
+    for resume, terms in base_rules():
+        if not terms:
+            problems.append(f'settings.md: the base resume table row for "{resume}" has no role title terms. Write a term, or * for every other role.')
     link, access = setting("spreadsheet-tracker"), setting("spreadsheet-tracker-access")
     if link and not link.startswith(("http://", "https://")):
         problems.append(f'settings.md: spreadsheet-tracker is "{link}". Use a full link starting with https://.')
@@ -228,10 +267,19 @@ def read_table() -> tuple[list[dict], list[str]]:
     return rows, problems
 
 
+def application_record(folder: str, day: dt.date) -> Path:
+    return APPLICATIONS / folder_date(day) / f"{folder}.json"
+
+
 def save_application(row: dict) -> None:
-    """Keep a row's details in its folder, because `track --folder` needs them after the table is deleted."""
+    """Keep a row's details in logs/applications/<date>/, because `track --folder` needs them after the table is deleted.
+
+    They live outside tailored/ so a job's folder holds only its resume.
+    """
     details = {k: row[k] for k in ("company", "role", "location", "url", "base", "folder")}
-    (TAILORED / row["folder"] / "application.json").write_text(json.dumps(details, indent=2, ensure_ascii=False), encoding="utf-8")
+    record = application_record(row["folder"], run_date())
+    record.parent.mkdir(parents=True, exist_ok=True)
+    record.write_text(json.dumps(details, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
 def write_table(rows: list[dict]) -> None:
@@ -242,12 +290,85 @@ def write_table(rows: list[dict]) -> None:
 
 
 # ---------------------------------------------------------------------------
+# Role titles
+# ---------------------------------------------------------------------------
+
+SEASON = r"(?:spring|summer|fall|autumn|winter)"
+YEAR = r"20\d\d"
+US_STATES = ("al ak az ar ca co ct de fl ga hi id il in ia ks ky la me md ma mi mn ms mo mt ne nv nh nj nm ny nc nd oh ok or pa ri sc sd tn tx ut vt va wa wv wi wy dc").split()
+NOISE_WORDS = {"remote", "hybrid", "onsite", "on-site", "in-person", "usa", "us", "united", "states", "america", "canada", "uk", "undergrad", "undergraduate",
+               "undergraduates", "graduate", "bs", "ms", "phd", "full-time", "part-time", "fulltime", "parttime", "start", "starting", "and", "or", "the", "of", "a", "for"}
+PROGRAM_SEGMENT = re.compile(rf"(?:(?:{SEASON}|{YEAR}|internship|intern|early career|university|campus|student|students)\s+)*programs?", re.I)
+
+
+def _noise_tokens(text: str, extra: set[str]) -> bool:
+    """True when every word of `text` is a season, year, place, work setting or other word that says nothing about the role."""
+    tokens = [t for t in re.split(r"[^a-z0-9-]+", text.lower()) if t]
+    return bool(tokens) and all(
+        t in NOISE_WORDS or t in US_STATES or t in extra or re.fullmatch(SEASON, t) or re.fullmatch(YEAR, t) or re.fullmatch(r"(?:req|jr|r)?\d{4,}", t)
+        for t in tokens)
+
+
+def _city_state(text: str) -> bool:
+    """"Philadelphia, PA" or "Redmond, WA, USA": a city and a US state."""
+    m = re.fullmatch(r"[A-Za-z .'-]+,\s*([A-Za-z]{2})(?:,\s*[A-Za-z ]+)?", text.strip())
+    return bool(m) and m.group(1).lower() in US_STATES
+
+
+def generic_role(role: str, company: str = "", locations: list[str] | tuple[str, ...] = ()) -> str:
+    """The role as a short, generic title: "Summer 2027 - Software Engineering Intern - Philadelphia, PA" becomes
+    "Software Engineering Intern". Drops the season and year, the company's name, the location, the work setting,
+    requisition numbers and program words ("Program", "Opportunities"). Keeps the original when nothing would be left.
+
+    shortcut: rules, not understanding. A title that still carries words that do not describe the role gets
+    fixed by the agent with `report.py table --retitle`.
+    """
+    original = " ".join(role.split())
+    title = original
+    place = {t for loc in locations for t in re.split(r"[^a-z0-9]+", loc.lower()) if len(t) > 1}
+    org = re.sub(r"[,.]?\s+(?:inc|llc|corp|corporation|ltd|co|plc)\.?$", "", " ".join(company.split()), flags=re.I)
+    first_word = org.split()[0] if org.split() else ""
+
+    # 1. Brackets that hold only noise: (Summer 2027), [Remote], (Req 12345).
+    title = re.sub(r"[(\[]([^)\]]*)[)\]]", lambda m: " " if _noise_tokens(m.group(1), place) else m.group(0), title)
+    # 2. Dashed or piped segments that hold only noise, a place, the company or a program name.
+    segments = re.split(r"\s+[-–—|]\s+", title)
+    kept = []
+    for seg in segments:
+        s = re.sub(rf"\b{re.escape(org)}\b", " ", seg, flags=re.I) if org else seg
+        if not s.strip(" ,'s") or _noise_tokens(s, place) or PROGRAM_SEGMENT.fullmatch(s.strip()) or _city_state(seg):
+            continue
+        kept.append(seg)
+    title = " - ".join(kept) if kept else title
+    # 3. The company's name when the title starts with it, or as a possessive ("Acme's Software Engineer Internships").
+    if org:
+        title = re.sub(rf"^{re.escape(org)}\b\s*", "", title, flags=re.I)
+    if first_word:
+        title = re.sub(rf"\b{re.escape(first_word)}'s\s+", "", title, flags=re.I)
+    # 4. Season and year, requisition numbers, program words.
+    title = re.sub(rf"\b{SEASON}(?:\s*[/&]\s*{SEASON})*\s+{YEAR}\b", " ", title, flags=re.I)
+    title = re.sub(rf"\b{YEAR}\s+(?:{SEASON}|start(?:ing)?)\b", " ", title, flags=re.I)
+    title = re.sub(rf"\b{SEASON}\s+(?=intern|internship|associate|analyst|co-?op|student)", " ", title, flags=re.I)
+    title = re.sub(rf"\b{YEAR}\b", " ", title)
+    title = re.sub(r"\b(?:req|jr|r)[-_ ]?\d{4,}\b|#\s?\d{3,}|\b\d{5,}\b", " ", title, flags=re.I)
+    title = re.sub(r"\binternship\s+programs?\b", "Internship", title, flags=re.I)
+    title = re.sub(r"\b(?:early career|university|campus)\s+programs?\b", " ", title, flags=re.I)
+    title = re.sub(r"\b(?:opportunit(?:y|ies)|now hiring|apply now)\b", " ", title, flags=re.I)
+    title = re.sub(r"\b(?:first|second|third|fourth)[- ]year(?:\s+students?)?\b|\bundergrad(?:uate)?s?\b", " ", title, flags=re.I)
+    # 5. "Internship" as the last word is the role itself: Intern.
+    title = re.sub(r"\b(?:internships?|interns)\s*$", "Intern", title, flags=re.I)
+    title = re.sub(r"\s+", " ", re.sub(r"\(\s*\)|\[\s*\]", " ", title)).strip(" -–—|,:/&")
+    return title if re.search(r"[A-Za-z]{3}", title) else original
+
+
+# ---------------------------------------------------------------------------
 # Tracker
 # ---------------------------------------------------------------------------
 
-def tracker_key(company: str, role: str) -> tuple[str, str]:
-    """Exact company and role, ignoring only letter case and extra spaces."""
-    return " ".join(company.split()).casefold(), " ".join(role.split()).casefold()
+def tracker_key(company: str, role: str, locations: list[str] | tuple[str, ...] = ()) -> tuple[str, str]:
+    """Company and role, ignoring letter case, extra spaces and the words generic_role strips, so a raw
+    posting title matches the shorter title the tracker holds."""
+    return " ".join(company.split()).casefold(), generic_role(role, company, locations).casefold()
 
 
 def tracked_jobs() -> set[tuple[str, str]]:
@@ -363,6 +484,17 @@ def target_problems(target: Path | None) -> list[str]:
     return []
 
 
+def ensure_logs_ignored(root: Path) -> None:
+    """Logs hold the user's profile answers and full posting text, so every repository ignores logs/, old ones included."""
+    ignore = root / ".gitignore"
+    if not ignore.exists():
+        return
+    text = ignore.read_text(encoding="utf-8")
+    if "/logs/" not in text.splitlines():
+        gap = "" if not text or text.endswith("\n") else "\n"
+        ignore.write_text(text + gap + "\n# Run logs and per-job records\n/logs/\n", encoding="utf-8")
+
+
 def restore(root: Path) -> list[str]:
     """Create whatever the layout is missing, leaving every existing file alone. Returns errors."""
     for folder in REPO_FOLDERS:
@@ -371,6 +503,7 @@ def restore(root: Path) -> list[str]:
         shutil.copyfile(root / "templates" / "preamble.tex", root / "preamble.tex")
     if not (root / ".gitignore").exists():
         shutil.copyfile(root / "templates" / "gitignore", root / ".gitignore")
+    ensure_logs_ignored(root)
     if not (root / "application-tracker.md").exists():
         (root / "application-tracker.md").write_text(
             f"# Application Tracker\n\n{TRACKER_HEADER}\n|---|---|---|---|---|---|---|\n", encoding="utf-8")
@@ -444,6 +577,9 @@ def cmd_preflight(_args) -> int:
         "dependencies_missing": missing_packages,
         "browser_access": setting("browser-access"),
         "let_agent_apply": setting("let-agent-apply"),
+        "placeholder_mode": setting("placeholder-mode") == "yes",
+        "link_fallback": setting("link-fallback") == "yes",
+        "auto_check_boxes": setting("auto-check-boxes") == "yes",
         "spreadsheet_tracker": setting("spreadsheet-tracker"),
         "spreadsheet_tracker_access": setting("spreadsheet-tracker-access"),
         "python": str(venv_python(ROOT)) if venv_python(ROOT).exists() else sys.executable,
@@ -512,6 +648,8 @@ def cmd_start(_args) -> int:
     day = today()
     moved = archive_earlier(day)
     WORKING.mkdir(exist_ok=True)
+    LOGS.mkdir(exist_ok=True)
+    ensure_logs_ignored(ROOT)
     for item in WORKING.iterdir():
         if dt.date.fromtimestamp(item.stat().st_mtime) < day:
             shutil.rmtree(item) if item.is_dir() else item.unlink()
@@ -545,11 +683,14 @@ def cmd_check(_args) -> int:
         problems.append(f"master/ must hold exactly one resume PDF; found {len(master)}.")
     if master:
         inspect(master[0])
-        fill = validate_inputs.last_page_fill(master[0]) if master[0].exists() and resumes[-1]["status"] == "ok" else 1
-        if fill < MIN_PAGE_FILL:
-            resumes[-1].update(status="partial_page", pages=round(validate_inputs.page_count(master[0]) - 1 + fill, 1))
+        # The last page may stop anywhere, but a master resume is at least one page long.
+        if master[0].exists() and resumes[-1]["status"] == "ok" and validate_inputs.page_count(master[0]) == 1:
+            fill = validate_inputs.last_page_fill(master[0])
+            if fill < MIN_PAGE_FILL:
+                resumes[-1].update(status="too_short", pages=round(fill, 1))
     if not base_names():
         problems.append("base/ has no resumes.")
+    problems += base_rule_problems(base_names())
     for name in base_names():
         inspect(BASE / f"{name}.pdf")
         if resumes[-1]["status"] == "ok" and validate_inputs.page_count(BASE / f"{name}.pdf") != 1:
@@ -560,8 +701,8 @@ def cmd_check(_args) -> int:
         "too_long": "is longer than one page; base resumes must fit on one page",
     }
     for info in resumes:
-        if info["status"] == "partial_page":
-            problems.append(f"{info['path']} is about {info['pages']} pages. A master resume must fill every page it uses.")
+        if info["status"] == "too_short":
+            problems.append(f"{info['path']} is about {info['pages']} of a page. A master resume must be at least one page long.")
         elif info["status"] != "ok":
             problems.append(f"{info['path']} {messages.get(info['status'], info.get('error') or info['status'])}.")
     if candidate["status"] != "ok":
@@ -584,10 +725,12 @@ def cmd_assign(args) -> int:
     for row in rows:
         if row["folder"]:
             continue
-        row["base"] = chosen.get(str(row["row"]), names[0] if len(names) == 1 else "").strip()
+        # --base wins, then the table in settings.md, then the only base resume there is.
+        row["base"] = (chosen.get(str(row["row"])) or route_base(row["role"]) or (names[0] if len(names) == 1 else "")).strip()
     unchosen = [f"{r['row']}. {r['company']} - {r['role']}" for r in rows if not r["folder"] and not r["base"]]
     if unchosen:
-        raise SystemExit(f"Choose a base resume for: {'; '.join(unchosen)}. Base resumes: {', '.join(names)}.")
+        raise SystemExit(f"No base resume rule covers: {'; '.join(unchosen)}. Ask the user which of these to use: {', '.join(names)}. "
+                         "Then add a row to the base resume table in inputs/settings.md (a * row covers every other role) so nobody is asked again.")
     unknown = sorted({r["base"] for r in rows if not r["folder"]} - set(names))
     if unknown:
         raise SystemExit(f"No base resume named {', '.join(unknown)}. Base resumes: {', '.join(names)}.")
@@ -622,9 +765,14 @@ def cmd_status(_args) -> int:
 
 def cmd_track(args) -> int:
     if args.folder:
-        details = ROOT / args.folder / "application.json"
+        parts = Path(args.folder).parts
+        try:   # archive/<MM-DD-YYYY>/<name> is dated by its archive folder; tailored/<name> by the run
+            day = dt.datetime.strptime(parts[1], "%m-%d-%Y").date() if parts[0] == "archive" else run_date()
+        except (IndexError, ValueError):
+            day = run_date()
+        details = application_record(parts[-1] if parts else "", day)
         if not details.exists():
-            raise SystemExit(f"No application.json in {args.folder}. Pass a folder such as tailored/<name> or archive/<date>/<name>.")
+            raise SystemExit(f"No record of {args.folder} in logs/applications/. Pass a folder such as tailored/<name> or archive/<date>/<name>.")
         added = add_to_tracker([json.loads(details.read_text(encoding="utf-8"))], today())
         print(f"Added {len(added)} application(s) to application-tracker.md.")
         return 0
@@ -672,7 +820,7 @@ def main() -> int:
     commands = {"preflight": cmd_preflight, "setup": cmd_setup, "install": cmd_install, "start": cmd_start, "check": cmd_check,
                 "assign": cmd_assign, "status": cmd_status, "track": cmd_track, "compile": cmd_compile, "finish": cmd_finish}
     parsers = {name: sub.add_parser(name) for name in commands}
-    parsers["assign"].add_argument("--base", default="", help='each row\'s base resume, for example "1=swe-intern,2=data-science-intern"; not needed with one base resume')
+    parsers["assign"].add_argument("--base", default="", help='each row\'s base resume, for example "1=software-engineering,2=data-analytics"; not needed with one base resume')
     which = parsers["track"].add_mutually_exclusive_group(required=True)
     which.add_argument("--rows", help='table row numbers, for example "1,3,4"')
     which.add_argument("--folder", help="a job's folder, such as tailored/<name> or archive/<date>/<name>")

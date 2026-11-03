@@ -168,7 +168,7 @@ HEADING_KINDS = [
     ("preferred", r"(preferred|nice[- ]to[- ]have|bonus|pluses|plus if|desired|desirable|additional qualifications|ideal(ly)?|extra credit|it would be great|we'?d love|stand out|even better)"),
     ("required", r"(minimum|basic|required|requirements|qualifications|what you('ll)? (need|bring)|what we('re)? looking for|who you are|you (have|bring|are|might be)|must[- ]haves?|skills|about you|your background|ideal candidate|we('re)? looking for|eligibility|what you need)"),
     ("responsibilities", r"(responsibilities|what you('ll)? do|the role|your role|day[- ]to[- ]day|you will|job description|duties|what you('ll)? work on|projects)"),
-    ("benefits", r"(benefits|perks|compensation|salary|pay range|pay transparency|what we offer|why join|job information)"),
+    ("benefits", r"(benefits|perks|compensation|salary|pay range|pay transparency|what we offer|why join|job information|total rewards|starting rate|regulatory information|additional information|leadership expectations|travel (benefits|privileges))"),
     ("eeo", r"(equal (employment )?opportunity|eeo|diversity|accommodation|privacy|disclaimer)"),
     ("about", r"(about (us|the company|the team|[A-Z])|who we are|our mission|company overview|the team)"),
 ]
@@ -259,7 +259,7 @@ def _explode(lines: list[str]) -> list[str]:
 
 LEAD_IN = re.compile(
     r"^(?:(?:technical |required |preferred )?(?:skills|tools|technologies|languages|tech stack)\s*:|"
-    r"(?:(?:hands-on|strong|solid|working|basic|some|prior|demonstrated)\s+)?"
+    r"(?:(?:hands-on|strong|solid|working|basic|some|prior|demonstrated|foundational|fundamental|general|practical|proven)\s+)?"
     r"(?:experience|familiarity|proficiency|knowledge|expertise|understanding|skills?|background|exposure|fluency|comfort)"
     r"\s+(?:with|in|of|using|to)|(?:proficient|familiar|fluent|comfortable)\s+(?:with|in))\s+", re.I)
 TRAILER = re.compile(r"\s*,?\s*(?:(?:is|are)\s+)?(?:a\s+(?:big\s+)?plus|preferred|required|desired|a bonus|nice to have)\s*\.?$", re.I)
@@ -273,21 +273,54 @@ ELIGIBILITY_ONLY = re.compile(
     r"(?:19|20)\d\d)\b", re.I)
 
 
+# Pieces of a requirement line that are not skills: sentence fragments and soft skills.
+FRAGMENT_START = re.compile(
+    r"^(?:a|an|the|our|your|their|with|or|and|to|of|in|on|at|by|for|from|as|that|which|who|be|is|are|have|has|can|will|at least|"
+    r"ability|willingness|interest|desire|eagerness|ready|able|comparable|similar|equivalent|related|other|any|all|some|one|more|"
+    r"new|prior|previous|relevant|basic|general)\b", re.I)
+SOFT_SKILL = re.compile(
+    r"\b(communicat\w*|collaborat\w*|curio\w*|attention to detail|reliab\w*|adaptab\w*|critical thinking|problem[- ]solving|"
+    r"leadership|teamwork|team player|self[- ]motivat\w*|motivat\w*|passion\w*|willing\w*|eager\w*|initiative|organi[sz]\w*|"
+    r"multitask\w*|time management|interpersonal|analytical|ownership|mindset|feedback|ambiguity|tenacity|rigor|"
+    r"fast[- ]paced|detail[- ]oriented|positive attitude|work ethic|professional\w*|independent\w*|written|verbal|oral|listening)\b", re.I)
+NOT_A_SKILL = re.compile(r"\b(you|we|our|your|us|they|it|its|please|must|should|would|may|ask|hour|hours)\b|[$%@]|\d{3}|^\d", re.I)
+VERB_START = re.compile(
+    r"^(?:develop|seek|follow|create|work|build|writ|learn|ensure|manag|support|provid|help|tak|mak|us|gain|grow|driv|deliver|tackle|"
+    r"demonstrat|troubleshoot|solv|identif|apply|understand|collaborat|communicat|comfort|experience)(?:e|es|ed|ing|s)?\b", re.I)
+NOT_A_SKILL_WORDS = {"etc", "other", "others", "similar", "education", "experience", "college", "international", "seniors", "juniors",
+                     "junior", "senior", "graduate", "undergraduate", "student", "students", "intern", "interns", "internship",
+                     "additional", "information", "qualifications", "requirements"}
+
+
+def _skill_piece(piece: str) -> bool:
+    words = piece.split()
+    if not words or len(words) > SKILL_MAX_WORDS or not re.search(r"[A-Za-z]", piece):
+        return False
+    if (FRAGMENT_START.match(piece) or VERB_START.match(piece) or SOFT_SKILL.search(piece) or NOT_A_SKILL.search(piece)
+            or piece.lower() in NOT_A_SKILL_WORDS):
+        return False
+    return len(words) > 1 or bool(re.search(r"[A-Z0-9+#./-]", piece))   # a lone lowercase word is a verb or a noun, not a named skill
+
+
 def split_skills(bullet: str) -> list[str]:
-    """Skills a line lists, or [] when it is a sentence rather than a list."""
+    """The skills a line names: its listed items, or the ones after a lead-in such as "Experience with" or "such as".
+
+    Pieces that are sentence fragments or soft skills are dropped one by one, so a long clause no longer costs the line
+    its skills.
+    """
     text = TRAILER.sub("", bullet.strip().rstrip("."))
     stripped = LEAD_IN.sub("", text)
+    named = re.fullmatch(r"(\S[^,;]{0,30}?)\s+(?:experience|proficiency|skills?|knowledge|expertise)", stripped, re.I)
+    if named:   # "SQL Experience", "Tableau experience"
+        stripped = named.group(1)
     if stripped == text and ":" in text:
         head, tail = text.rsplit(":", 1)
         if LIST_INTRO.search(head.split(". ")[-1]):
             stripped = tail
-    pieces = [p.strip(" .:-") for p in LIST_SPLIT.split(stripped)]
-    pieces = [p for p in pieces if p and p.lower() not in ("etc", "other", "others", "similar")]
-    if not pieces or any(len(p.split()) > SKILL_MAX_WORDS for p in pieces):
-        return []
-    if stripped == text and len(pieces) < 3:
-        return []  # with no lead-in, two short pieces are usually a sentence
-    return pieces
+    pieces = [p for p in (p.strip(" .:-") for p in LIST_SPLIT.split(stripped)) if p]
+    if stripped == text and (len(pieces) < 3 or any(len(p.split()) > SKILL_MAX_WORDS for p in pieces)):
+        return []  # with no lead-in, only a short list counts: anything else is a sentence
+    return [p for p in pieces if _skill_piece(p)]
 
 
 def word_pattern(keyword: str) -> re.Pattern:
