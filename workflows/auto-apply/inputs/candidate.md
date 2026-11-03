@@ -36,10 +36,6 @@ disability = yes | no | prefer not to say
 hispanic-latino = yes | no | prefer not to say
 willing-to-relocate = yes | no
 
-<!-- "Optional. Separate skills with semicolons. A tailored resume only gains skills listed here or on your master resume. List skills you have that the master resume leaves out." -->
-
-known-skills =
-
 <!-- "Optional answers to common application questions. The agent uses them exactly as written; a blank one stays unanswered. email is typed only into an application's contact field, never to sign in." -->
 
 how-did-you-hear =

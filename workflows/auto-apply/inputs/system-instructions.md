@@ -12,4 +12,4 @@
 
 ## Custom Instructions
 
-<!-- "Include any specific instructions for the agent to follow when searching for jobs, tailoring your resume or filling out applications. If you have several base resumes, say which one to use for which roles, for example: Use data-science-intern for roles with data in the title and swe-intern for everything else." -->
+<!-- "Include any specific instructions for the agent to follow when searching for jobs, tailoring your resume or filling out applications. Which base resume each role gets belongs in the base resume table in settings.md. Use this section only for rules a table of title words cannot express." -->
