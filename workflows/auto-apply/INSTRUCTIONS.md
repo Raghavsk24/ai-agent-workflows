@@ -70,7 +70,9 @@ Ask your agent:
 
 ## Updating the workflow
 
-To get a newer version, copy `WORKFLOW.md`, `INSTRUCTIONS.md`, `requirements.txt`, `references/`, `scripts/` and `templates/` from the newer `workflows/auto-apply` folder over the ones here. Leave `inputs/` and your resumes as they are.
+To get a newer version, copy `WORKFLOW.md`, `INSTRUCTIONS.md`, `requirements.txt`, `references/`, `scripts/` and `templates/` from the newer `workflows/auto-apply` folder over the ones here. Leave `inputs/` and your resumes as they are. New settings and `candidate.md` fields are optional: copy the ones you want from the newer `inputs/` files.
+
+To use the workflow in a repository you already have, put it in a `workflow/` folder there and keep `master/` and `base/` at the repository's top level. The agent then works on that repository and creates nothing.
 
 ## Credits
 

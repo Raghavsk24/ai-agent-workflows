@@ -29,17 +29,19 @@ import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]   # the folder holding WORKFLOW.md
-INPUTS = ROOT / "inputs"
+WORKFLOW = Path(__file__).resolve().parents[1]   # the folder holding WORKFLOW.md
+# Kept in a `workflow/` folder of a repository that already holds master/ and base/, the workflow works on that repository.
+ROOT = WORKFLOW.parent if (WORKFLOW.parent / "master").is_dir() and (WORKFLOW.parent / "base").is_dir() else WORKFLOW
+INPUTS = WORKFLOW / "inputs"
 CANDIDATE = INPUTS / "candidate.md"
 SETTINGS = INPUTS / "settings.md"
 SYSTEM_INSTRUCTIONS = INPUTS / "system-instructions.md"
-TEMPLATES = ROOT / "templates"
+TEMPLATES = WORKFLOW / "templates"
 MASTER = ROOT / "master"
 BASE = ROOT / "base"
 TAILORED = ROOT / "tailored"
 ARCHIVE = ROOT / "archive"
-WORKING = ROOT / "working"
+WORKING = WORKFLOW / "working"
 LOGS = ROOT / "logs"                 # run logs and per-job records; gitignored, and the only place the workflow keeps them
 APPLICATIONS = LOGS / "applications"
 TRACKER = ROOT / "application-tracker.md"
@@ -59,6 +61,11 @@ RESERVED_NAMES = {"CON", "PRN", "AUX", "NUL", *(f"COM{i}" for i in range(1, 10))
 MAX_NAME = 80        # two 80-character parts keep repo/archive/date/folder/file under Windows' 260-character path limit
 LATEX_TIMEOUT = 180  # seconds; a first MiKTeX run may install packages, a normal compile takes under 5
 INSTALL_LATEX = "Install LaTeX so pdflatex is on your PATH: MiKTeX (Windows), MacTeX (Mac) or TeX Live (Linux)."
+
+
+def workflow_in(root: Path) -> Path:
+    """Where the workflow's own files are: <root>/workflow when the repository keeps them in a subfolder, else <root>."""
+    return root / "workflow" if (root / "workflow" / "WORKFLOW.md").exists() else root
 
 
 def setup_stdout() -> None:
@@ -191,7 +198,7 @@ def settings_problems() -> list[str]:
 
 def candidate_report() -> dict:
     """validate() from fill_application, which holds every candidate.md field."""
-    sys.path.insert(0, str(ROOT / "scripts" / "fill_application"))
+    sys.path.insert(0, str(WORKFLOW / "scripts" / "fill_application"))
     import validate_inputs
 
     return validate_inputs.validate(CANDIDATE)
@@ -385,13 +392,16 @@ def add_to_tracker(rows: list[dict], day: dt.date | None = None) -> list[str]:
     """Append rows not already tracked, dated `day` or the run's date. Returns the ones added."""
     seen = tracked_jobs()
     lines, added = [], []
+    header = next((l for l in (TRACKER.read_text(encoding="utf-8") if TRACKER.exists() else "").splitlines() if l.startswith("| Date Applied")), TRACKER_HEADER)
+    with_folder = "Resume Folder" in header   # a tracker made before that column existed keeps its own columns
     for r in rows:
         key = tracker_key(r["company"], r["role"])
         if key in seen:
             print(f"Already tracked, skipped: {r['company']} - {r['role']}")
             continue
         seen.add(key)
-        lines.append(f"| {folder_date(day or run_date())} | {r['company']} | {r['role']} | {r['location']} | {r['base']} | {r['folder']} | [Apply]({r['url']}) |")
+        cells = [folder_date(day or run_date()), r["company"], r["role"], r["location"], r["base"], *([r["folder"]] if with_folder else []), f"[Apply]({r['url']})"]
+        lines.append("| " + " | ".join(cells) + " |")
         added.append(f"{r['company']} - {r['role']}")
     if lines:
         text = TRACKER.read_text(encoding="utf-8")
@@ -416,7 +426,7 @@ def master_pdf(root: Path = ROOT) -> Path:
 
 def compile_tex(tex: Path, root: Path = ROOT) -> tuple[int, str]:
     """(pages, error) after building tex's PDF next to it. Build files stay in working/, and \\input{preamble} resolves from any folder."""
-    out = root / "working" / "latex"
+    out = workflow_in(root) / "working" / "latex"
     out.mkdir(parents=True, exist_ok=True)
     env = {**os.environ, "TEXINPUTS": f"{root}{os.pathsep}"}
     try:
@@ -440,7 +450,7 @@ def compile_tex(tex: Path, root: Path = ROOT) -> tuple[int, str]:
 def add_placeholder(template: str, target: Path, root: Path) -> list[str]:
     """Create a placeholder resume and its PDF, keeping any file already there."""
     if not target.exists() and not target.with_suffix(".pdf").exists():
-        shutil.copyfile(root / "templates" / template, target)
+        shutil.copyfile(workflow_in(root) / "templates" / template, target)
     if target.exists() and not target.with_suffix(".pdf").exists():
         _, error = compile_tex(target, root)
         return [error] if error else []
@@ -458,7 +468,7 @@ def is_repository(root: Path) -> bool:
 def missing_items(root: Path) -> list[str]:
     """Every part of the repository layout that is not there."""
     wanted = [*WORKFLOW_ITEMS, *REPO_FOLDERS, "preamble.tex", "application-tracker.md", ".gitignore"]
-    missing = [item for item in wanted if not (root / item).exists()]
+    missing = [item for item in wanted if not ((workflow_in(root) if item in WORKFLOW_ITEMS else root) / item).exists()]
     if not list((root / "master").glob("*.tex")) and "master" not in missing:
         missing.append("master resume")
     if not base_names(root) and "base" not in missing:
@@ -500,9 +510,9 @@ def restore(root: Path) -> list[str]:
     for folder in REPO_FOLDERS:
         (root / folder).mkdir(parents=True, exist_ok=True)
     if not (root / "preamble.tex").exists():
-        shutil.copyfile(root / "templates" / "preamble.tex", root / "preamble.tex")
+        shutil.copyfile(workflow_in(root) / "templates" / "preamble.tex", root / "preamble.tex")
     if not (root / ".gitignore").exists():
-        shutil.copyfile(root / "templates" / "gitignore", root / ".gitignore")
+        shutil.copyfile(workflow_in(root) / "templates" / "gitignore", root / ".gitignore")
     ensure_logs_ignored(root)
     if not (root / "application-tracker.md").exists():
         (root / "application-tracker.md").write_text(
@@ -529,11 +539,11 @@ def install_dependencies(root: Path) -> str:
     """Create .venv and install requirements.txt. Returns an error, or "" when done."""
     python = venv_python(root)
     if not python.exists():
-        made = subprocess.run([sys.executable, "-m", "venv", str(root / ".venv")], capture_output=True, text=True)
+        made = subprocess.run([sys.executable, "-m", "venv", str(workflow_in(root) / ".venv")], capture_output=True, text=True)
         if made.returncode:
             return f"Could not create .venv: {made.stderr.strip()[-300:]}"
     done = subprocess.run([str(python), "-m", "pip", "install", "--quiet", "--disable-pip-version-check",
-                           "-r", str(root / "requirements.txt")], capture_output=True, text=True)
+                           "-r", str(workflow_in(root) / "requirements.txt")], capture_output=True, text=True)
     if not done.returncode:
         return ""
     errors = [line for line in done.stderr.splitlines() if line.startswith("ERROR")] or [done.stderr.strip()[-300:]]
@@ -542,7 +552,7 @@ def install_dependencies(root: Path) -> str:
 
 
 def venv_python(root: Path) -> Path:
-    return root / ".venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+    return workflow_in(root) / ".venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
 
 
 def cmd_preflight(_args) -> int:
@@ -602,7 +612,7 @@ def cmd_setup(_args) -> int:
             raise SystemExit(f"The repository already exists. Run WORKFLOW.md from {target}.")
         target.mkdir(parents=True, exist_ok=True)
         for item in WORKFLOW_ITEMS:
-            source = ROOT / item
+            source = WORKFLOW / item
             if source.is_dir():
                 shutil.copytree(source, target / item, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
             else:
@@ -614,7 +624,7 @@ def cmd_setup(_args) -> int:
         print(f"Problem: {error}")
     print(f"Repository ready at {target}" if not errors else f"Repository at {target} is incomplete.")
     if missing_modules(target):
-        print(f"Dependencies are not installed. With the user's permission, run: python \"{target / 'scripts' / 'workspace.py'}\" install")
+        print(f"Dependencies are not installed. With the user's permission, run: python \"{workflow_in(target) / 'scripts' / 'workspace.py'}\" install")
     return 1 if errors else 0
 
 
@@ -771,6 +781,8 @@ def cmd_track(args) -> int:
         except (IndexError, ValueError):
             day = run_date()
         details = application_record(parts[-1] if parts else "", day)
+        if not details.exists():
+            details = ROOT / args.folder / "application.json"   # records made before logs/ existed sit in the job's folder
         if not details.exists():
             raise SystemExit(f"No record of {args.folder} in logs/applications/. Pass a folder such as tailored/<name> or archive/<date>/<name>.")
         added = add_to_tracker([json.loads(details.read_text(encoding="utf-8"))], today())

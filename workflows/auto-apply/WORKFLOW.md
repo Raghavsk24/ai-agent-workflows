@@ -9,6 +9,8 @@ This workflow runs one job-hunt day from start to finish: find new jobs from the
 
 The workflow lives in the `job-applications` repository once that exists, and runs from there. Run every command from the folder holding this file. Below, `python` means the repository's own Python: `.venv/Scripts/python.exe` on Windows, `.venv/bin/python` elsewhere. Before the repository exists, use the system Python.
 
+The workflow can also live in a `workflow/` folder of a repository you already have, as long as that repository holds `master/` and `base/`. Then that repository is the one it works on: `inputs/`, `scripts/`, `references/`, `templates/`, `working/` and `.venv` stay in `workflow/`, and everything else (`master/`, `base/`, `tailored/`, `archive/`, `logs/`, `application-tracker.md`) is in the repository. Preflight finds the repository, so nothing is initialized or created.
+
 ## Files
 
 | File | Purpose |
