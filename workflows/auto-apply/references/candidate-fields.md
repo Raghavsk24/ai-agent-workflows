@@ -43,7 +43,7 @@ Near misses such as `remote`, `Bachelor's`, or `F1` are accepted with a warning 
 
 Ask for every field in one message, grouped so it reads quickly, and offer `prefer not to say` for gender and race. Explain in one sentence why those two are asked: some internships and fellowships are open only to specific groups, and the workflow uses the answer only to skip postings the user cannot apply to and to fill voluntary self-identification forms. Then write `inputs/candidate.md` and run `python scripts/workspace.py check` until the candidate status is `ok`.
 
-For `job-lists`, suggest sources that fit the user's job type. For US tech internships, the SimplifyJobs GitHub list (`https://github.com/SimplifyJobs/Summer2027-Internships`, using the upcoming summer's year) and company boards on Greenhouse, Lever, or Ashby work best because the scripts read them directly. LinkedIn, Indeed, and Handshake need a login, so they only work when the agent has a signed-in browser or a job-search connector.
+For `job-lists`, suggest sources that fit the user's job type. Company career boards on Greenhouse, Lever, Ashby or Workday, and GitHub job lists published as README tables, work best because the scripts read them directly. Ask the user which lists they already follow; do not pick lists for them. Lists that load in the browser, such as embedded Airtable tables, have to be read by the agent by hand, which is slower. LinkedIn, Indeed, and Handshake need a login, so they only work when the agent has a signed-in browser or a job-search connector.
 
 ## How each field decides eligibility
 
@@ -52,7 +52,7 @@ For `job-lists`, suggest sources that fit the user's job type. For US tech inter
 - **age**: Ineligible when the posting sets a minimum age above the user's age ("must be 18 or older").
 - **job-type**: Ineligible when the posting is a different type. Internship titles (intern, co-op, apprentice) are internships. Part-time internships pass for `part-time`.
 - **education**: Levels rank high school < bachelors < masters < PhD. Ineligible when the posting requires a level above the user's. When a posting accepts several levels ("BS, MS, or PhD"), the lowest one counts. "Or equivalent experience" waives the rule. A title limited to a higher level ("Master's Data Science Internship") makes the job ineligible too; the agent marks these right after `queue`.
-- **industry**: Passes when the role, company, or posting names one of the industries in `candidate.md`. Otherwise the job goes to review, and the agent decides whether the role is in or adjacent to the industry. Narrower targets belong in `inputs/system-instructions.md`.
+- **industry**: Never makes a job ineligible or sends it to review. `queue` ranks listings that name the industry higher. Narrower targets belong in `inputs/system-instructions.md`.
 - **gender** and **race**: Only a posting that restricts eligibility to a group triggers these ("open only to students who identify as women"). Equal-opportunity boilerplate and "we encourage X to apply" never do. Explicit restrictions the user is outside of are ineligible. Softer wording ("designed for") and users who chose `prefer not to say` go to review.
 - **citizen**: A US citizenship or security clearance requirement is ineligible for non-US citizens. Any other country's citizenship requirement passes when it matches the user's countries and otherwise goes to review.
 - **US visa status**:
@@ -70,7 +70,6 @@ For `job-lists`, suggest sources that fit the user's job type. For US tech inter
 
 Read the evidence the script printed, and open the posting text in the log when the evidence is not enough. Decide with a one-sentence reason the user would accept:
 
-- Industry: eligible if a reasonable person would call the role part of, or adjacent to, the user's industry.
 - Citizenship or location: eligible when the place the posting names includes one of the user's (Texas includes Austin, TX; Canadian means Canada). For a job outside the US, ignore US visa rules unless the posting applies them.
 - F1 with "will not sponsor": eligible unless the posting rules out CPT/OPT or future sponsorship.
 - Graduation or class standing: compare with Additional User Information. If it has no graduation date or class, mark eligible and say the date could not be checked.
@@ -91,7 +90,7 @@ US visa status = US citizen
 veteran = no
 location = Chicago, IL, USA; Austin, TX, USA
 work-setting = both
-job-lists = https://github.com/SimplifyJobs/Summer2027-Internships; https://jobs.lever.co/example
+job-lists = https://github.com/example/internships-2027; https://jobs.lever.co/example
 ```
 
 ## Allowed values for every field
@@ -110,6 +109,7 @@ job-lists = https://github.com/SimplifyJobs/Summer2027-Internships; https://jobs
 | `job-lists` | Optional. `https://` links step 3 reads |
 | `first-name`, `last-name`, `school`, `degree`, `major` | Free text, required |
 | `preferred-name`, `address` | Free text, optional |
+| `email` | Optional. A full address such as `you@school.edu`. Typed only into an application's contact field, never to sign in |
 | `phone` | 7 to 15 digits, with optional `+`, spaces, dashes or parentheses |
 | `gpa` | Optional number such as `3.85` |
 | `graduation-date` | `MM/YYYY` |
@@ -120,4 +120,5 @@ job-lists = https://github.com/SimplifyJobs/Summer2027-Internships; https://jobs
 | `willing-to-relocate` | Optional. `yes`, `no` |
 
 Enum fields take exactly one option; delete the others.
-| `known-skills` | Optional. Skills separated by semicolons. Step 4 only adds these to a tailored resume |
+| `how-did-you-hear`, `start-date`, `salary-expectation` | Optional free text, used exactly as written. Blank leaves the question unanswered |
+| `sms-consent` | Optional. `yes`, `no`. Answers "may we text you?" questions and SMS opt-in boxes |

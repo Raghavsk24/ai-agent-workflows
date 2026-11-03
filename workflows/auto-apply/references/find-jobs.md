@@ -1,6 +1,6 @@
 # Step 3: Find jobs
 
-How to carry out step 3 of [WORKFLOW.md](../WORKFLOW.md). Every script output and every decision goes into one JSON log per day, `tailored/find-jobs-run-MM-DD-YYYY.json`.
+How to carry out step 3 of [WORKFLOW.md](../WORKFLOW.md). Every script output and every decision goes into one JSON log per day, `logs/find-jobs-run-MM-DD-YYYY.json`.
 
 **Contents:** read the instructions, collect listings, queue and fetch postings, check eligibility, score against the resume, build the table, scoring algorithm, table format, run log, scripts.
 
@@ -32,13 +32,14 @@ python scripts/find_jobs/scrape_jobs.py listings
 
 | Source | How it is read |
 |---|---|
-| GitHub job lists (SimplifyJobs-style tables) | Raw README; role flags such as 🛂 🇺🇸 🎓 🔒 are kept |
+| GitHub job lists (README tables) | Raw README; role flags such as 🛂 🇺🇸 🎓 🔒 are kept |
 | Greenhouse, Lever, Ashby boards | Public APIs, which include full posting text |
 | Workday career sites | Workday's JSON API |
+| Lists embedded from Airtable or loaded by JavaScript | Not readable by the script; open them with your own web tool |
 | Other career pages | JSON-LD job data, or links that look like postings |
 | LinkedIn, Indeed, Handshake, Glassdoor | Login required, so the script cannot read them |
 
-The script lists every source it could not read. Open each one with your own web tool, collect the postings, and add them. When `job-lists` is blank, the script says so: run a web search instead. Build queries from the job type, industry, target roles, locations, and the current season and year, and prefer direct postings on `boards.greenhouse.io`, `jobs.lever.co`, `jobs.ashbyhq.com`, and `myworkdayjobs.com`. A job-search connector (for example `Indeed:search_jobs`) is a good extra source when one is available. Save what you find as JSON and add it:
+The script lists every source it could not read. Open each one with your own web tool, collect the postings, and add them. When `job-lists` is blank, the script says so: run a web search instead. Build queries from the job type, industry, target roles, locations, and the current season and year, and prefer direct postings on `boards.greenhouse.io`, `jobs.lever.co`, `jobs.ashbyhq.com`, and `myworkdayjobs.com`. A job-search connector or tool, when you have one, is a good extra source. Save what you find as JSON in `working/found.json` and add it:
 
 ```json
 [{"company": "Acme Robotics", "role": "Robotics Software Intern", "location": "Boston, MA",
@@ -46,7 +47,7 @@ The script lists every source it could not read. Open each one with your own web
 ```
 
 ```bash
-python scripts/find_jobs/scrape_jobs.py add --file found.json
+python scripts/find_jobs/scrape_jobs.py add --file working/found.json
 ```
 
 `posted_date` (`YYYY-MM-DD`) can replace `age_days`, and `text` can carry the posting text if you already have it.
@@ -62,7 +63,7 @@ python scripts/find_jobs/scrape_jobs.py fetch
 
 Before running `fetch`, read the queued list and mark two kinds of job `ineligible` in one `decide --file` call (see 3.4), so no fetch is wasted:
 
-- **Duplicates.** One role often appears on several job lists, or twice on one, with slightly different titles (Visa's "Data Science Intern - Data and AI Team" and "Data Science Intern, Data and AI Team – Summer 2027"). Across everything collected in this run, keep the copy ranked highest and mark each other copy with the reason `duplicate of <job id>`.
+- **Duplicates.** One role often appears on several job lists, or twice on one, with slightly different titles ("Data Science Intern - Platform Team" and "Data Science Intern, Platform Team - Summer 2027"). Across everything collected in this run, keep the copy ranked highest and mark each other copy with the reason `duplicate of <job id>`.
 - **Education above the candidate's.** `education` in `inputs/candidate.md` is the candidate's level. A title limited to a higher level is ineligible: "Master's Data Science Internship", "Graduate Intern" or "PhD Research Intern" for a `bachelors` candidate. Use the reason `title limits the role to <level> students; candidate education is <education>`.
 
 `fetch` downloads posting text where it can and prints the jobs you must fetch yourself. Sandboxed environments usually block job sites for scripts, so expect to fetch most postings with your web tool. Prefer a browser tool that returns page text. With a fetch tool that summarizes, use this prompt so nothing needed for eligibility or scoring is lost:
@@ -84,10 +85,10 @@ Mark a job failed only after a real attempt. Unreadable jobs never reach the tab
 python scripts/find_jobs/check_eligibility.py run
 ```
 
-Each posting is checked against all 11 profile fields plus graduation date. A failed check makes the job ineligible and it is skipped. A job with only review flags is printed with the evidence. Decide each one as eligible or ineligible with a one-sentence reason, using "Deciding review items" in [references/candidate-fields.md](references/candidate-fields.md), and record them in one call:
+Each posting is checked against 10 profile fields plus graduation date. `industry` is not an eligibility check: `queue` uses it to rank listings. A failed check makes the job ineligible and it is skipped. A job with only review flags is printed with the evidence. Decide each one as eligible or ineligible with a one-sentence reason, using "Deciding review items" in [references/candidate-fields.md](references/candidate-fields.md), and record them in one call:
 
 ```bash
-python scripts/find_jobs/check_eligibility.py decide --file decisions.json
+python scripts/find_jobs/check_eligibility.py decide --file working/decisions.json
 ```
 
 ```json
@@ -107,7 +108,7 @@ The scoring algorithm is below. The script prints each score with its points and
 ### 3.6 Build the table and report
 
 ```bash
-python scripts/find_jobs/report.py table
+python scripts/find_jobs/report.py table [--retitle "<job id>=<title>; <job id>=<title>"]
 ```
 
 This also writes `working/application-table.md`, which step 4 reads. Post the table exactly as printed. When there are fewer than 20 rows or none, say so plainly ("Only 6 eligible new jobs today." or "No eligible new jobs today.") with the main reason from the run summary. Name any sources or postings that could not be read.
@@ -138,16 +139,16 @@ Exactly these five columns at this stage, sorted by score (newest first on ties)
 | Age | Days since posting as `0d`, `1d`, `12d`; `N/A` when unknown |
 | Application Link | `[Apply](url)` to the application page, tracking parameters removed |
 
-`report.py table` applies these rules, so post its output unchanged.
+`report.py table` applies these rules, so post its output unchanged. It also shortens each role to a generic title: no season, year, company name, location, work setting, requisition number or program words ("Summer 2027 - Software Engineering Intern - Philadelphia, PA" becomes "Software Engineering Intern"), with "Internship" at the end written as "Intern". The log keeps the posting's own title. That short title is the one used everywhere after this: the table, the folder and file names, and the tracker. When a title still holds words that do not describe the role, run `report.py table --retitle` again with the job ids and the generic title you want, such as `"3f2a9c1b7e=Engineering Intern"`, before you post it.
 
 ## Run log
 
-`tailored/find-jobs-run-MM-DD-YYYY.json` holds the inputs, settings, every source scraped, a chronological `steps` list with each script's output, `agent_notes` (settings, contradictions), and one record per job with its listing data, posting text, eligibility checks with evidence, your decisions, the full scoring breakdown, and its final status. Running the skill again on the same day continues the same log rather than starting over. Later runs read earlier logs from `archive/` to skip jobs already shown or rejected.
+`logs/find-jobs-run-MM-DD-YYYY.json` holds the inputs, settings, every source scraped, a chronological `steps` list with each script's output, `agent_notes` (settings, contradictions), and one record per job with its listing data, posting text, eligibility checks with evidence, your decisions, the full scoring breakdown, and its final status. Running the skill again on the same day continues the same log rather than starting over. Later runs read earlier logs from `archive/` to skip jobs already shown or rejected.
 
-Change the log only by running the scripts; never edit the JSON yourself. When you find a better application link or location than the listing gave (an employer page in place of a jobright.ai link), record it as a note and mention it in your final message:
+Change the log only by running the scripts; never edit the JSON yourself. When you find a better application link or location than the listing gave (an employer page in place of a link to a job aggregator), record it as a note and mention it in your final message:
 
 ```bash
-python scripts/find_jobs/report.py note --kind source "3f2a9c1b7e: apply at https://job-boards.greenhouse.io/figma/jobs/6178857004; location San Francisco, CA"
+python scripts/find_jobs/report.py note --kind source "3f2a9c1b7e: apply at https://jobs.lever.co/acme/1234; location Boston, MA"
 ```
 
 ## Scripts

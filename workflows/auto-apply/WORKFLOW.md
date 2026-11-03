@@ -137,7 +137,7 @@ python scripts/workspace.py assign [--base "1=software-engineering,2=data-analyt
 
 For each row, this creates `tailored/<Company>_<Role>/` (with `_2` when that folder already exists), copies the base resume's TEX and PDF into it under the row's file name, and adds the choices to the table. Every row now has a resume, even if tailoring it fails below.
 
-Then follow [references/tailor-resume.md](references/tailor-resume.md) to swap keywords. Every swap goes into the PDF and the TEX together: `apply` rejects any pair it cannot write to both, so never edit a tailored file by hand. A row whose posting cannot be read keeps its base resume unchanged. Say so in the report.
+Then follow [references/tailor-resume.md](references/tailor-resume.md) to swap keywords. Every swap goes into the PDF and the TEX together: `apply` drops any swap it cannot write to both or that would break the Skills layout (a wrapped line, blank space), so never edit a tailored file by hand. Before the swaps, review each row's keywords as the reference describes: drop what is not a skill and add the skills the script missed. A row whose posting cannot be read keeps its base resume unchanged. Say so in the report.
 
 ### Step 5: Fill applications
 

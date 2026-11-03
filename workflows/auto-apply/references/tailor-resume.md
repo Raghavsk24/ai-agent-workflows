@@ -1,14 +1,14 @@
 # Step 4: Tailor resumes
 
-How to carry out step 4 of [WORKFLOW.md](../WORKFLOW.md), after `workspace.py assign`. For each posting, one script extracts a ranked array of keywords. A second script proposes swaps: a keyword on the resume that the posting never asks for comes out, and a closely related keyword the posting does ask for goes in. You review each proposed swap before the script writes the new PDF and TEX.
+How to carry out step 4 of [WORKFLOW.md](../WORKFLOW.md), after `workspace.py assign`. Step 3 has already judged each posting a good match for the candidate, so the tailored resume takes the posting's own keywords: a keyword on the resume that the posting never asks for comes out of the Skills section, and a keyword the posting does ask for goes in. The two keywords do not have to be related. The goal is that the resume contains the posting's keywords.
 
-A swap changes one keyword and nothing else. Sentences, phrasing, bullets, section order and layout stay exactly as the user wrote them.
+A swap changes one keyword and nothing else. Sentences, phrasing, bullets, section order and layout stay exactly as the user wrote them. The only thing checked is the structure of the Skills section: after a swap its lines must not wrap, run past the right edge or end with blank space, and the resume must stay on its page.
 
-**Contents:** read the instructions, extract keywords, plan the swaps, review every swap, write the tailored resumes, report, scripts.
+**Contents:** read the instructions, extract keywords, review the keywords, plan the swaps, write the tailored resumes, report, scripts.
 
 ### 4.1 Read the instructions
 
-Read `inputs/system-instructions.md`. It can add to the defaults: swap in more sections ("also swap keywords in Projects"), never touch certain keywords ("keep Excel"), or prefer some keywords. It cannot override the swap rules below. When it asks for something they forbid (rewriting bullets, adding a skill without removing one, swapping unrelated keywords), follow this file and tell the user in your final message what you ignored and why.
+Read `inputs/system-instructions.md`. It can add to the defaults: swap in more sections ("also swap keywords in Projects"), never touch certain keywords ("keep Excel"), or prefer some keywords. It cannot override the rules in this file. When it asks for something they forbid (rewriting bullets, adding a skill without removing one), follow this file and tell the user in your final message what you ignored and why.
 
 Turn it into settings: `--sections "Skills; Projects"` when it names extra sections, `--keep "Excel; SQL"` for keywords it says never to remove. By default, swaps touch the Skills section only and nothing is kept.
 
@@ -18,23 +18,35 @@ Turn it into settings: `--sections "Skills; Projects"` when it names extra secti
 python scripts/tailor_resume/extract_keywords.py
 ```
 
-For each row the script fetches the posting (Greenhouse, Lever, Ashby and Workday postings through their public APIs, other sites from the page), extracts its keywords and saves them as `working/tailor-resume/<row id>/keywords.json`. It prints the rows whose posting it could not read. Open each of those URLs with your web tool, save the full posting text as `working/tailor-resume/<row id>/posting.txt`, and run the script again. It skips rows already done. With a fetch tool that summarizes, use this prompt so no keyword is lost:
+For each row the script fetches the posting (Greenhouse, Lever, Ashby and Workday postings through their public APIs, other sites from the page), extracts a first draft of its keywords and saves them as `working/tailor-resume/<row id>/keywords.json`. It prints the rows whose posting it could not read. Open each of those URLs with your web tool, save the full posting text as `working/tailor-resume/<row id>/posting.txt`, and run the script again. With a fetch tool that summarizes, use this prompt so no keyword is lost:
 
 > Give the full text of this job posting: title, responsibilities, required qualifications, preferred qualifications. Keep every skill, tool, library, language and method name exactly as written. Do not summarize.
 
 A row whose posting cannot be read keeps its base resume unchanged. Say so in the report.
 
-**How the keyword array is built.** The process matches step 3's skill array:
+**How the first draft is built.**
 
-1. Split the posting into required, preferred and other sections by heading.
-2. A line that lists things ("Experience with Python, pandas and SQL is a plus") becomes one keyword per item, with lead-ins and trailers removed. Lines that only state eligibility (graduation date, work authorization) are skipped.
+1. Split the posting into required, preferred and other sections by heading. Benefits and company text are left out.
+2. A line that lists things ("Experience with Python, pandas and SQL is a plus") becomes one keyword per item, with lead-ins and trailers removed. Pieces of a line that are sentence fragments or soft skills are dropped one by one. Lines that only state eligibility (graduation date, work authorization) are skipped.
 3. Any keyword already on the resume that the posting mentions is added too, so a keyword the posting wants is never swapped out.
-4. Rank by relevance: keywords from required lines come before preferred ones, and within each group, keywords mentioned more often in the posting come first.
-5. De-duplicate and cap at 100. Most postings yield fewer, and that is fine.
+4. Rank: required first, then the keywords you add, then preferred, then resume-only mentions. Within a group, keywords mentioned more often come first.
+5. De-duplicate and cap at 100.
 
-The most relevant keyword is first in the array and the least relevant is last.
+### 4.3 Review the keywords
 
-### 4.3 Plan the swaps
+The first draft is not the final list: you finish it. For every row, read the posting and `keywords.json` side by side:
+
+- **Drop** every entry that is not a skill: a sentence fragment, a degree or diploma, a soft skill (communication, curiosity), a company or product name, a phrase such as "strong technical aptitude". Anything left in the list gets written into the resume.
+- **Add** every skill the script missed. Look in the whole posting, including the introduction and the responsibilities, for languages, libraries, frameworks, tools, platforms, methods, certifications and domain skills (Python, PowerPoint, Tableau, Agile, market research). Write each as the posting writes it, in one to three words.
+
+```bash
+python scripts/tailor_resume/extract_keywords.py drop --row <row id> "Education; Strong technical aptitude"
+python scripts/tailor_resume/extract_keywords.py add --row <row id> "PowerPoint; Agile; Dashboard Development"
+```
+
+Both commands take several keywords separated by `;`, rewrite `keywords.json`, and keep your edits in `agent-keywords.json`, so running the extraction again does not lose them. A keyword that is already on the resume cannot be dropped: the posting asks for it, so it stays protected from being swapped out.
+
+### 4.4 Plan the swaps
 
 ```bash
 python scripts/tailor_resume/swap_keywords.py plan --sections "Skills" --keep ""
@@ -42,38 +54,16 @@ python scripts/tailor_resume/swap_keywords.py plan --sections "Skills" --keep ""
 
 `--sections` and `--keep` take several values separated by `;`. A section matches a resume heading by name ("Skills" also matches "Technical Skills"). When none matches, the script prints the headings it found; pick from those.
 
-For each row the script reads the keywords in the chosen sections of that row's base resume and pairs them with the posting's array:
+For each row the script reads the keywords in the chosen sections of that row's base resume and pairs them with the posting's keywords:
 
 - **Resume keywords** come from list lines only: `Languages: Python, Java, SQL` or `Project Name | Python, pandas`. Sentences in bullets are never touched.
-- **Candidates to add** are posting keywords that are not anywhere on the resume, taken in array order, so the most relevant ones get placed first. When `known-skills` in `candidate.md` is filled, only keywords listed there qualify, and that limit holds for pairs you add yourself.
-- **Candidates to remove** are resume keywords in the chosen sections that the posting never mentions, are not in `--keep`, and appear only once on the whole resume. A keyword that another section also uses (Kafka in Skills and in a project bullet) is never removed.
-- Each keyword to add is paired with the remaining remove candidate it is most similar to (wordllama cosine similarity). A pair is proposed only at a similarity of 0.2 or more. Each keyword is added or removed at most once.
+- **Keywords to add** are the posting's keywords that are not anywhere on the resume, in ranked order, so the most relevant ones get placed first.
+- **Keywords to remove** are resume keywords in the chosen sections that the posting never mentions, are not in `--keep`, and appear only once on the whole resume. A keyword that another section also uses (Kafka in Skills and in a project bullet) is never removed.
+- Each keyword to add is paired with the removable keyword whose swap best keeps the line's width. The new line must not run past the page's right edge and must not end more than a short word's width short of where it ended before. Whether the two keywords are related is not considered. Each keyword is added or removed at most once.
 
-The plan is saved as `working/tailor-resume/<row id>/plan.json` with `"approved": null` on every pair, and the script prints each pair with its similarity score.
+The plan is saved as `working/tailor-resume/<row id>/plan.json`: each pair with its estimated change in width and up to three alternative keywords to remove. The script lists the posting keywords it found no room for.
 
-### 4.4 Review every swap
-
-Cosine similarity finds candidates but cannot judge relevance on its own: SQL and GraphQL can clear the threshold, yet they are different skills. Set `"approved": true` on each pair that passes these rules and `"approved": false` on each that fails one. `apply` skips any pair still at `null`.
-
-| Allowed | Example |
-|---|---|
-| A library or framework for the other keyword's language | Python to pandas, Python to Matplotlib |
-| A competing tool that does the same job | TensorFlow to PyTorch, MySQL to PostgreSQL |
-| A broader or narrower form of the same skill | Statistical Analysis to Data Analysis, Financial Analysis to Quantitative Financial Analysis |
-| A neighboring step in the same process | Data Validation to Data Cleaning |
-
-| Never allowed | Example |
-|---|---|
-| Unrelated fields | Java to Financial Analysis |
-| Two different programming languages | Python to C++, Java to Go |
-| A technical skill for a soft skill, or the other way around | SQL to Communication |
-| A keyword that the resume's other sections depend on | Removing Kafka from Skills when a project bullet says "built with Kafka" |
-| A generic category in place of a named skill | JavaScript to scripting, MongoDB to databases, GraphQL to APIs, Data Validation to data analysis |
-| A phrase in place of a keyword | Linux to "Unix environment", Excel to "Strong Excel skills", OrCAD to "Experience working with KiCAD" |
-
-The keyword you add must be a specific name an ATS would match and a recruiter would list in a Skills section: a language, library, tool, platform, method or certification. "A broader form" means a broader named skill (Statistical Analysis for Data Analysis), never a category word such as databases, scripting, APIs or experimentation. When the script proposes a phrase, swap in the keyword inside it if it passes these rules (Linux to Unix, OrCAD to KiCAD), as a pair you add.
-
-When in doubt, reject the pair. A smaller tailored resume beats a misleading one. You may add a pair the script missed if it passes these rules, for example in a section the system prompt names. Add it to `pairs` in `plan.json` as `{"remove": "Redis", "add": "MongoDB", "approved": true, "reason": "..."}`. `apply` swaps the first whole-word match of `remove` on the resume.
+Every planned pair is applied. To veto one, set `"approved": false` on it in `plan.json`. You may add a pair the script missed, for example in a section the system instructions name, as `{"remove": "Redis", "add": "MongoDB"}` in `pairs`. `apply` swaps the first whole-word match of `remove` on the resume.
 
 ### 4.5 Write the tailored resumes
 
@@ -81,29 +71,30 @@ When in doubt, reject the pair. A smaller tailored resume beats a misleading one
 python scripts/tailor_resume/swap_keywords.py apply
 ```
 
-For each row, the script checks every approved pair again: the keyword to remove is still on the resume and in the base TEX, the keyword to add is not on the resume, and the swap is one-for-one. Then it writes the row's TEX in `tailored/<Company>_<Role>/` and compiles its PDF from that TEX, so both hold the same swaps.
+For each row, the script rebuilds the resume from its base TEX one swap at a time. It writes the row's TEX in `tailored/<Company>_<Role>/` and compiles its PDF from that TEX, so both hold the same swaps. After each swap it checks the layout of the compiled PDF. A swap is rejected, and the next-best keyword to remove is tried, when:
 
-The script rejects and reports a pair when:
+- **The new keyword would wrap its line, add a page or run past the right edge.**
+- **It would leave blank space at the end of a line.**
 
-- **The new keyword would wrap its line or add a page.** Pick a shorter keyword for that spot, or drop the pair.
-- **The keyword is not at its recorded spot, or the base resume changed since the plan.** Rerun `plan`.
-- **The keyword is not in the base `.tex`.** The base PDF and TEX differ. Drop the pair, and tell the user to rebuild that base resume with `workspace.py compile`.
-- **The keyword is not in `known-skills`.** Drop the pair.
+A swap that fits with none of the alternatives is skipped and reported. Other reasons a pair is skipped:
 
-A `WARNING` means a written keyword cannot be read back from the PDF text; tell the user that row's resume may not pass ATS for that keyword.
+- **The keyword to add is already on the resume.**
+- **The keyword to remove is not in the base `.tex`.** The base PDF and TEX differ. Tell the user to rebuild that base resume with `workspace.py compile`.
+- **The base resume changed since the plan.** Rerun `plan`.
 
-Fix the plan and rerun `apply` until every approved pair is written. Rerunning is safe: each output is rebuilt from the base resume, and the result is recorded under `result` in `plan.json`.
+A `WARNING` means a written keyword cannot be read back from the PDF text; tell the user that row's resume may not pass ATS for that keyword. A `NOTE` lists keywords that were added although they are not on the user's master resume. Rerunning is safe: each output is rebuilt from the base resume, and the result is recorded under `result` in `plan.json`.
 
 ### 4.6 Report
 
-For each row, give one line: the company and role, which base resume it used, how many keywords were swapped, and the output folder. Then add at most two more lines covering anything the user must know: postings that could not be read, and system-prompt instructions you ignored. Do not list every swap unless the user asks; they are in each row's `plan.json`.
+For each row, give one line: the company and role, which base resume it used, how many keywords were swapped, and the output folder. Then add at most two more lines covering anything the user must know: postings that could not be read, instructions you ignored, and the keywords that were swapped in although the user's master resume does not list them, so the user can check each one before applying.
 
 ## Scripts
 
 | Command | Output |
 |---|---|
 | `python scripts/tailor_resume/extract_keywords.py [--row ID]` | Per row: keyword count and top keywords, or the URL you must fetch yourself |
-| `python scripts/tailor_resume/swap_keywords.py plan [--sections S] [--keep K] [--row ID]` | Proposed pairs with similarity scores, saved to `plan.json` |
-| `python scripts/tailor_resume/swap_keywords.py apply [--row ID]` | Swaps written, rejected pairs with the reason, output path |
+| `python scripts/tailor_resume/extract_keywords.py add\|drop --row ID "a; b"` | Edits that row's keyword list and keeps the edit |
+| `python scripts/tailor_resume/swap_keywords.py plan [--sections S] [--keep K] [--row ID]` | Planned pairs with the change in width each makes, saved to `plan.json` |
+| `python scripts/tailor_resume/swap_keywords.py apply [--row ID]` | Swaps written, swaps skipped with the reason, keywords not on the master resume, output path |
 
 The row id is a short hash of the row's URL, printed by both scripts. Run the scripts; you do not need to read them.
