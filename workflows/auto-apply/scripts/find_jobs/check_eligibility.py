@@ -3,7 +3,7 @@
 Usage:
     python scripts/find_jobs/check_eligibility.py run
     python scripts/find_jobs/check_eligibility.py decide --job <id> --verdict eligible|ineligible --reason "..."
-    python scripts/find_jobs/check_eligibility.py decide --file decisions.json   # [{"job": id, "verdict": ..., "reason": ...}]
+    python scripts/find_jobs/check_eligibility.py decide --file working/decisions.json   # [{"job": id, "verdict": ..., "reason": ...}]
 
 Each check returns pass, fail, review or n/a with the sentence that triggered it. Any fail makes the
 job ineligible (skipped). Any review without a fail sends the job to the agent, which reads the
@@ -34,7 +34,7 @@ from common import (
     workspace,
 )
 from validate_inputs import EDUCATION_LEVEL, PNTS, load_valid
-from scrape_jobs import INTERN_TITLE, industry_terms, keyword_hits
+from scrape_jobs import INTERN_TITLE
 RESTRICT = re.compile(r"\b(only|exclusively|limited to|restricted to|must (self-)?identify|must be|eligib\w+|open to|available to|designed for|reserved for|program for|intended for)\b", re.I)
 STRONG_RESTRICT = re.compile(r"\b(only|exclusively|limited to|restricted to|must (self-)?identify|must be|reserved for)\b", re.I)
 
@@ -152,14 +152,6 @@ def check_education(req: list[str], job: dict, values: dict) -> dict:
     if have < need:
         return _check("education", "fail", sentence, f"posting requires {names[need]} level or higher, candidate is {values['education']}")
     return _check("education", "pass", sentence, f"posting requires {names[need]} level")
-
-
-def check_industry(job: dict, text: str, values: dict) -> dict:
-    terms = industry_terms(values["industry"])
-    head = f"{job['role']} {job['company']} {job.get('category') or ''}"
-    if keyword_hits(terms, head) or keyword_hits(terms, text[:4000]):
-        return _check("industry", "pass", head, f"mentions {values['industry']}")
-    return _check("industry", "review", head, f"posting never names {values['industry']}; decide whether this role is in or adjacent to that industry")
 
 
 HARDWARE_GENDER = re.compile(r"\b(male|female)\b[^.]{0,25}\b(connectors?|plugs?|headers?|pins?|threads?|adapters?|ends?|jacks?|sockets?)\b", re.I)
@@ -375,7 +367,7 @@ def _month_index(word: str) -> int:
 
 
 def candidate_graduation(extra_info: str) -> tuple[int, int] | None:
-    """(year, month) of graduation from Additional User Information, e.g. 'graduating May 2029' or 'Class of 2028'."""
+    """(year, month) of graduation from Additional User Information, e.g. 'graduating May 2027' or 'Class of 2028'."""
     if not extra_info:
         return None
     m = re.search(r"\bgraduat\w*[^.]{0,30}?" + MONTH_YEAR.pattern, extra_info, re.I)
@@ -415,7 +407,6 @@ def evaluate(job: dict, values: dict, grad: tuple[int, int] | None = None) -> di
         check_age(req, values),
         check_job_type(job, text, values),
         check_education(req, job, values),
-        check_industry(job, text, values),
         check_group("gender", allsent, values, GENDER_GROUPS),
         check_group("race", allsent, values, RACE_GROUPS, extra=URM),
         check_citizen(allsent, job, values),

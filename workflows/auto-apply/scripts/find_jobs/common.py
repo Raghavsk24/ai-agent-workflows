@@ -22,7 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # scripts/, for wo
 import workspace
 
 SKILL_DIR = workspace.ROOT
-LOGS_DIR = workspace.TAILORED   # today's log sits with today's resumes and is archived with them
+LOGS_DIR = workspace.LOGS   # logs never sit in tailored/ or archive/, which hold resumes only
 CANDIDATE_PATH = workspace.CANDIDATE
 RESUME_PATH = workspace.master_pdf()
 SYSTEM_INSTRUCTIONS = workspace.SYSTEM_INSTRUCTIONS
@@ -126,7 +126,7 @@ def previous_logs(day: dt.date | None = None) -> list[dict]:
     """Logs from earlier days within HISTORY_DAYS, newest first."""
     day = day or run_date()
     out = []
-    for path in workspace.ARCHIVE.glob("*/find-jobs-run-*.json"):
+    for path in [*LOGS_DIR.glob("find-jobs-run-*.json"), *workspace.ARCHIVE.glob("*/find-jobs-run-*.json")]:   # archive/ holds logs from before logs/ existed
         m = re.match(r"find-jobs-run-(\d{2})-(\d{2})-(\d{4})\.json$", path.name)
         if not m:
             continue

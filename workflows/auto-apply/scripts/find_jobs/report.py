@@ -2,10 +2,11 @@
 
 Usage:
     python scripts/find_jobs/report.py note --kind contradiction "system-instructions.md asks for 50 rows; the table caps at 20"
-    python scripts/find_jobs/report.py table
+    python scripts/find_jobs/report.py table [--retitle "3f2a9c1b7e=Software Engineer Intern; 8d1c0a44b2=Data Analyst Intern"]
 
 note   Adds a setting, contradiction, source, decision or note to the log's agent_notes.
-table  Prints the top 20 scored jobs as Company | Role | Location | Age | Application Link with a one-line
+table  Prints the top 20 scored jobs as Company | Role | Location | Age | Application Link, with each role shortened to
+       a generic title (workspace.generic_role; --retitle sets one by job id), with a one-line
        summary, marks those jobs as shown so later runs skip them, writes the table and run summary into
        today's log and the table into working/application-table.md, and deletes the agent's scratch folder.
 """
@@ -21,7 +22,7 @@ def cell(text: str) -> str:
     return (text or "").replace("|", "/").replace("\n", " ").strip()
 
 
-def cmd_table() -> None:
+def cmd_table(retitle: dict[str, str]) -> None:
     log = load_log(create=False)
     jobs = list(log["jobs"].values())
     scored = [j for j in jobs if j["status"] == "scored" and j.get("match")]
@@ -31,10 +32,11 @@ def cmd_table() -> None:
     rows = []
     lines = ["| Company | Role | Location | Age | Application Link |", "|---|---|---|---|---|"]
     for job in top:
+        role = retitle.get(job["id"]) or workspace.generic_role(job["role"], job["company"], job.get("locations") or [])
         location = job["location"]  # formatted by scrape_jobs.upsert_job
         age = f"{job['age_days']}d" if job.get("age_days") is not None else "N/A"
-        lines.append(f"| {cell(job['company'])} | {cell(job['role'])} | {location} | {age} | [Apply]({job['url']}) |")
-        rows.append({"id": job["id"], "company": job["company"], "role": job["role"], "location": location, "age": age,
+        lines.append(f"| {cell(job['company'])} | {cell(role)} | {location} | {age} | [Apply]({job['url']}) |")
+        rows.append({"id": job["id"], "company": job["company"], "role": role, "location": location, "age": age,
                      "url": job["url"], "score": job["match"]["score"], "carryover_from": job.get("carryover_from")})
         set_status(job, "shown", f"table row {len(rows)}")
 
@@ -97,12 +99,13 @@ def main() -> None:
     p = sub.add_parser("note")
     p.add_argument("text")
     p.add_argument("--kind", default="note", choices=["contradiction", "setting", "source", "decision", "note"])
-    sub.add_parser("table")
+    p = sub.add_parser("table")
+    p.add_argument("--retitle", default="", help='"id=Title; id=Title": the generic title to use for those jobs instead of the automatic one')
     args = parser.parse_args()
     if args.cmd == "note":
         cmd_note(args.kind, args.text)
     else:
-        cmd_table()
+        cmd_table({k.strip(): v.strip() for k, v in (pair.split("=", 1) for pair in args.retitle.split(";") if "=" in pair)})
 
 
 if __name__ == "__main__":

@@ -54,7 +54,8 @@ FIELD_NAMES = [f["name"] for f in FIELDS]
 # candidate.md is shared with step 5, which reads these. fill_application/validate_inputs.py validates them.
 APPLICATION_FIELDS = {"first-name", "last-name", "preferred-name", "phone", "address", "school", "degree", "major", "gpa",
                       "graduation-date", "linkedin", "github", "website", "work-authorization-US", "sponsorship-now",
-                      "sponsorship-future", "disability", "hispanic-latino", "willing-to-relocate", "known-skills"}
+                      "sponsorship-future", "disability", "hispanic-latino", "willing-to-relocate", "known-skills", "email",
+                      "how-did-you-hear", "start-date", "salary-expectation", "sms-consent"}
 EDUCATION_LEVEL = {"high school": 0, "bachelors": 1, "masters": 2, "PhD": 3}
 
 # Common near-misses mapped to the enum value the user meant.

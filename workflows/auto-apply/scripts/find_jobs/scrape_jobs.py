@@ -10,7 +10,7 @@ Subcommands (run in this order):
 
 Examples:
     python scripts/find_jobs/scrape_jobs.py listings
-    python scripts/find_jobs/scrape_jobs.py add --file found.json
+    python scripts/find_jobs/scrape_jobs.py add --file working/found.json
     python scripts/find_jobs/scrape_jobs.py queue --max-age 30 --max-postings 40 --target-roles "software engineer; machine learning"
     python scripts/find_jobs/scrape_jobs.py fetch
     python scripts/find_jobs/scrape_jobs.py ingest --dir <work dir printed by fetch>
@@ -62,7 +62,7 @@ CLOSED_PAGE = re.compile(r"job is (currently )?(unposted|no longer available|clo
 WORKDAY_MAX_LISTINGS = 200           # Workday pages 20 at a time; 200 covers a large company's open intern roles
 
 FLAG_EMOJI = {"🛂": "no_sponsorship", "🇺🇸": "us_citizenship_required", "🎓": "advanced_degree_required", "🔒": "closed"}
-INTERN_TITLE = re.compile(r"\b(intern|interns|internship|co-?op|apprentice(ship)?|summer (analyst|associate|student)|student (researcher|engineer|developer))\b|\bsummer 20\d\d\b", re.I)
+INTERN_TITLE = re.compile(r"\b(intern|interns|internships?|co-?op|apprentice(ship)?|summer (analyst|associate|student)|student (researcher|engineer|developer))\b|\bsummer 20\d\d\b", re.I)
 PARTTIME_TITLE = re.compile(r"\bpart[- ]time\b", re.I)
 SENIOR_TITLE = re.compile(r"\b(senior|sr\.?|staff|principal|lead|manager|director|head of|vp|new grad|graduate program|ii|iii|iv)\b", re.I)
 
@@ -432,6 +432,48 @@ def scrape_generic(url: str) -> list[dict]:
     return rows
 
 
+NEWSLETTER_POSTS = 5   # shortcut: the newest 5 posts, about a week of daily drops; raise it if users want older ones
+APPLY_LABEL = re.compile(r"Apply to\s+(.+?)\s*(?:\(([^)]+)\))?\s*→?", re.I)
+
+
+def scrape_newsletter(url: str) -> list[dict]:
+    """A Direct Consideration archive: each newest post's "Apply to <Company> (<place>) →" links, titled by the heading above "Cohort:"."""
+    parts = urlparse(url)
+    archive = http_get(url)
+    rows = []
+    for slug in list(dict.fromkeys(re.findall(r'"(/p/[\w-]+)"', archive)))[:NEWSLETTER_POSTS]:   # the archive lists newest first
+        page = http_get(f"{parts.scheme}://{parts.netloc}{slug}")
+        posted = re.search(r'"datePublished":"(\d{4}-\d{2}-\d{2})', page)
+        body = re.sub(r"<(script|style)\b.*?</\1>", "", page, flags=re.S | re.I)
+        body = re.sub(r'<a[^>]+href="(https?://[^"]+)"[^>]*>(.*?)</a>',
+                      lambda m: f"<br>@@{m.group(1)}@@{re.sub(r'<[^>]+>', '', m.group(2))}<br>", body, flags=re.S | re.I)
+        lines = [l for l in (normalize_ws(htmllib.unescape(x)) for x in re.split(r"<[^>]+>", body)) if l]
+        for i, line in enumerate(lines):
+            link = re.fullmatch(r"@@(\S+)@@(.+)", line)
+            label = APPLY_LABEL.fullmatch(link.group(2).strip()) if link else None
+            if not label:
+                continue
+            # A section is a heading, an optional "Cohort:" line and a description, then one or more Apply links.
+            j, block = i - 1, []
+            while j >= 0 and lines[j].startswith("@@"):
+                j -= 1
+            while j >= 0 and not lines[j].startswith("@@") and len(block) < 3:
+                block.insert(0, lines[j])
+                j -= 1
+            block = [l for l in block if not l.startswith("Cohort:")]
+            if not block:
+                continue
+            heading, desc, name = block[0], block[-1], label.group(1)
+            if name.lower() in heading.lower():
+                company, role = name, heading
+            else:  # the label names a team or role ("Apply to Software Engineer, Audio"); the description names the company
+                subject = re.match(r"(.+?)\s+(?:posted|reposted|has|is|opened)\b", desc)
+                company, role = (subject.group(1) if subject else name), f"{heading} - {name}"
+            rows.append({"company": company, "role": role, "locations": [label.group(2)] if label.group(2) else [],
+                         "url": htmllib.unescape(link.group(1)), "posted_date": posted.group(1) if posted else None})
+    return rows
+
+
 def detect_source(url: str) -> tuple[str, str]:
     host = urlparse(url).netloc.lower()
     path = [s for s in urlparse(url).path.split("/") if s]
@@ -447,6 +489,8 @@ def detect_source(url: str) -> tuple[str, str]:
         return "ashby", path[0]
     if "myworkdayjobs.com" in host:
         return "workday", ""
+    if host.removeprefix("www.") == "directconsideration.com":
+        return "newsletter", ""
     return "generic", ""
 
 
@@ -464,6 +508,8 @@ def scrape_source(url: str, job_type: str | None) -> tuple[str, list[dict]]:
         return kind, scrape_ashby(key)
     if kind == "workday":
         return kind, scrape_workday(url, "intern" if job_type == "internship" else "")
+    if kind == "newsletter":
+        return kind, scrape_newsletter(url)
     return kind, scrape_generic(url)
 
 
@@ -526,7 +572,7 @@ def cmd_listings(args: argparse.Namespace) -> None:
         add_step(log, "scrape_listings", sources=[], note="job-lists is blank; the agent must run a web search and use `add`.")
         save_log(log)
         print("job-lists is blank in inputs/candidate.md. Run a web search for postings and add them with:")
-        print("  python scripts/find_jobs/scrape_jobs.py add --file found.json")
+        print("  python scripts/find_jobs/scrape_jobs.py add --file working/found.json")
         return
     needs_agent = []
     for url in sources:
@@ -556,7 +602,7 @@ def cmd_listings(args: argparse.Namespace) -> None:
     if needs_agent:
         print("\nThe script could not read these sources. Open each with your own web tool, collect the postings")
         print("(company, role, location, url, age_days or posted_date, and text if you have it), save them as a JSON")
-        print("list, and run: python scripts/find_jobs/scrape_jobs.py add --file found.json")
+        print("list, and run: python scripts/find_jobs/scrape_jobs.py add --file working/found.json")
         for url in needs_agent:
             print(f"  - {url}")
 
@@ -664,7 +710,7 @@ def cmd_queue(args: argparse.Namespace) -> None:
             continue
         if job.get("posted_date"):
             job["age_days"] = (day - dt.date.fromisoformat(job["posted_date"])).days
-        if workspace.tracker_key(job["company"], job["role"]) in tracked:
+        if workspace.tracker_key(job["company"], job["role"], job.get("locations") or []) in tracked:
             set_status(job, "filtered_out", "this company and role are already in application-tracker.md")
             counts["filtered_out"] += 1
             continue
