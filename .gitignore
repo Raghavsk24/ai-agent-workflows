@@ -24,3 +24,7 @@ skills/resume/fill-application/**/*.pyc
 # auto-apply
 workflows/**/__pycache__/
 workflows/**/*.pyc
+
+# deep-summary
+skills/general/deep-summary/**/__pycache__/
+skills/general/deep-summary/**/*.pyc
