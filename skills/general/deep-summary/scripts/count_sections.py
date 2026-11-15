@@ -8,7 +8,8 @@ import re
 import sys
 
 RATIO = 1 / 3      # summary length relative to the source, per the skill's spec
-OVER = 1.20        # up to 20% over budget is allowed to explain jargon; never under
+SHORT = 5000      # below this the document is not the skill's target; summarize anyway with a notice
+MAX = 0.53         # cap: one third plus 20 points of the source, room to explain jargon; never under one third
 HEADING = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
 
 
@@ -55,11 +56,11 @@ def check(src, draft):
         lo = round(s * RATIO)
         if lo == 0:
             continue
-        hi = round(lo * OVER)
+        hi = round(s * MAX)
         tag = "ok  " if lo <= d <= hi else "FAIL"
         lines.append(f"{tag} {h}: {d} chars, budget {lo}-{hi} ({d / lo:.0%})")
     lo = round(total_s * RATIO)
-    hi = round(lo * OVER)
+    hi = round(total_s * MAX)
     tag = "ok  " if lo <= total_d <= hi else "FAIL"
     lines.append(f"{tag} TOTAL: {total_d} chars, budget {lo}-{hi} ({total_d / lo:.0%})")
     return lines
@@ -75,9 +76,11 @@ def main():
     if not a.draft:
         total = sum(c for _, c in src)
         for h, c in src:
-            print(f"{h}: {c} chars -> budget {round(c * RATIO)}-{round(c * RATIO * OVER)}")
-        print(f"TOTAL: {total} chars -> budget {round(total * RATIO)}-{round(total * RATIO * OVER)}"
+            print(f"{h}: {c} chars -> budget {round(c * RATIO)}-{round(c * MAX)}")
+        print(f"TOTAL: {total} chars -> budget {round(total * RATIO)}-{round(total * MAX)}"
               f" (about {total // 1250} min to read)")  # ~250 words/min at ~5 chars/word
+        if total < SHORT:
+            print(f"SHORT: under {SHORT:,} characters; write the summary and open the reply with the short-document notice")
         return
     report = check(src, sections(a.draft))
     print("\n".join(report))
