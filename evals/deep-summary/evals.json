@@ -1,0 +1,197 @@
+[
+  {
+    "id": "test-1-deep-summary-cs-transformer-paper",
+    "skills": [
+      "deep-summary"
+    ],
+    "fixtures": "fixtures/test-1-deep-summary-cs-transformer-paper",
+    "query": "Deep summarize this paper for me: https://arxiv.org/abs/1706.03762",
+    "expected_behavior": [
+      "Reads the full paper from arxiv.org/html or the PDF, not the abstract page, and leaves the reference list out of source.md",
+      "Keeps every heading word for word and in order, including the Model Architecture subsections (Encoder and Decoder Stacks, Attention, Scaled Dot-Product Attention, Multi-Head Attention, Positional Encoding)",
+      "Explains attention, encoder-decoder, recurrent network, embedding and BLEU score in a clause the first time each appears, and does not explain matrix or probability",
+      "Keeps the reported results exactly (28.4 BLEU on English-to-German, 41.8 on English-to-French) and the training cost comparison",
+      "Complete-sentence paragraphs with no bullet lists; count_sections.py --draft exits with no FAIL line"
+    ]
+  },
+  {
+    "id": "test-2-deep-summary-medicine-statistics-essay",
+    "skills": [
+      "deep-summary"
+    ],
+    "fixtures": "fixtures/test-2-deep-summary-medicine-statistics-essay",
+    "query": "Can you give me a deep summary of this? https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.0020124",
+    "expected_behavior": [
+      "Strips the journal page's navigation, metrics, comments and references, keeping the abstract, body, table and figure captions",
+      "Keeps every corollary heading (Corollary 1 through 6) as its own section, in order",
+      "Explains p-value, statistical power, positive predictive value (PPV), pre-study odds and bias as the essay defines it, without explaining what an average or a percentage is",
+      "Keeps the essay's formula-driven claims in words (for example, a finding is more likely true than false only when (1 - beta)R > alpha) and its worked examples",
+      "Attributes the conclusions to Ioannidis rather than stating them as fact; count_sections.py --draft exits with no FAIL line"
+    ]
+  },
+  {
+    "id": "test-3-deep-summary-physics-pdf",
+    "skills": [
+      "deep-summary"
+    ],
+    "fixtures": "fixtures/test-3-deep-summary-physics-pdf",
+    "query": "Break this down in depth for me: https://arxiv.org/pdf/1602.03837",
+    "expected_behavior": [
+      "Extracts the PDF text and leaves out the author list of about 1,000 names, the affiliations and the references, so source.md is the paper body",
+      "Rebuilds the paper's headings (Introduction, Observation, Detectors, Searches and their subsections, Source Discussion, Astrophysical Implications, Conclusion) as Markdown headings",
+      "Explains gravitational wave, interferometer, strain, signal-to-noise ratio, matched filtering, solar mass and false alarm rate, and does not explain what light or gravity is",
+      "Keeps the key numbers: the event name GW150914, the masses of about 36 and 29 solar masses, the 62 solar-mass final black hole, about 3 solar masses radiated, and the 5.1 sigma significance",
+      "count_sections.py --draft exits with no FAIL line"
+    ]
+  },
+  {
+    "id": "test-4-deep-summary-biology-paper",
+    "skills": [
+      "deep-summary"
+    ],
+    "fixtures": "fixtures/test-4-deep-summary-biology-paper",
+    "query": "Deep summary please: https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.1002533",
+    "expected_behavior": [
+      "Keeps every heading of the paper in order, including its subsections, and leaves out references and journal page chrome",
+      "Explains microbiome, colon, the 'reference man', and the statistical terms the paper uses for its uncertainty (such as standard deviation or coefficient of variation), without explaining what a cell or bacteria is",
+      "States the main finding exactly: a ratio of bacteria to human cells of about 1:1 rather than the often-quoted 10:1, and the paper's estimates of about 30 trillion human cells and 38 trillion bacteria",
+      "Explains where the old 10:1 figure came from, as the paper tells it, and reads the cited original estimate if the paper discusses it at length",
+      "count_sections.py --draft exits with no FAIL line"
+    ]
+  },
+  {
+    "id": "test-5-deep-summary-economics-essay",
+    "skills": [
+      "deep-summary"
+    ],
+    "fixtures": "fixtures/test-5-deep-summary-economics-essay",
+    "query": "I need a deep summary of this essay: http://web.mit.edu/krugman/www/ricardo.htm",
+    "expected_behavior": [
+      "Uses the essay's own headings if it has any, and treats it as one section if it has none, inventing no headings",
+      "Explains comparative advantage, absolute advantage, the Ricardian model, general equilibrium and opportunity cost the first time each appears, and does not explain what trade or a wage is",
+      "Walks through Krugman's numerical example in order with its numbers intact",
+      "Keeps Krugman's criticism of intellectuals who reject the idea attributed to him, without adding a verdict of its own",
+      "count_sections.py --draft exits with no FAIL line"
+    ]
+  },
+  {
+    "id": "test-6-deep-summary-philosophy-pdf",
+    "skills": [
+      "deep-summary"
+    ],
+    "fixtures": "fixtures/test-6-deep-summary-philosophy-pdf",
+    "query": "Deep summarize Turing's paper: https://redirect.cs.umbc.edu/courses/471/papers/turing.pdf",
+    "expected_behavior": [
+      "Rebuilds the seven numbered sections (1. The Imitation Game through 7. Learning Machines) as headings, word for word and in order",
+      "Keeps each of the nine objections in section 6 (Theological, 'Heads in the Sand', Mathematical, Consciousness, Various Disabilities, Lady Lovelace's, Continuity in the Nervous System, Informality of Behaviour, Extra-Sensory Perception) with Turing's reply to each",
+      "Explains discrete-state machine, Gödel's theorem, the universality of digital computers, and who Lady Lovelace was, without explaining what a computer is",
+      "Keeps Turing's prediction about machines playing the imitation game by about the year 2000",
+      "count_sections.py --draft exits with no FAIL line"
+    ]
+  },
+  {
+    "id": "test-7-deep-summary-history-political-document",
+    "skills": [
+      "deep-summary"
+    ],
+    "fixtures": "fixtures/test-7-deep-summary-history-political-document",
+    "query": "Give me a deep summary of Federalist No. 10: https://avalon.law.yale.edu/18th_century/fed10.asp",
+    "expected_behavior": [
+      "Keeps the essay as one section (or under its title only) and invents no headings",
+      "Restates Madison's 18th-century language in plain modern English while keeping a few short key quotes",
+      "Explains faction, pure democracy versus republic as Madison uses them, and the 'extended republic' argument, without explaining what the Constitution or Congress is",
+      "Follows the argument in order: the danger of faction, removing its causes versus controlling its effects, why a large republic controls it better",
+      "Total length is between one third and 53% of the essay, confirmed by count_sections.py"
+    ]
+  },
+  {
+    "id": "test-8-deep-summary-art-theory-essay",
+    "skills": [
+      "deep-summary"
+    ],
+    "fixtures": "fixtures/test-8-deep-summary-art-theory-essay",
+    "query": "Deep summary of this essay please: https://www.marxists.org/reference/subject/philosophy/works/ge/benjamin.htm",
+    "expected_behavior": [
+      "Keeps every section (the preface, sections I through XV and the epilogue) in order, under the page's own numbering",
+      "Includes the essay's footnotes in source.md only as far as the text relies on them, and leaves out marxists.org navigation",
+      "Explains aura, mechanical reproduction, cult value versus exhibition value, Dadaism and the 'aestheticizing of politics', without explaining what photography or film is",
+      "Keeps Benjamin's closing contrast between fascism aestheticizing politics and communism politicizing art, attributed to him",
+      "count_sections.py --draft exits with no FAIL line"
+    ]
+  },
+  {
+    "id": "test-9-deep-summary-psychology-paper",
+    "skills": [
+      "deep-summary"
+    ],
+    "fixtures": "fixtures/test-9-deep-summary-psychology-paper",
+    "query": "Deep summarize this classic paper: http://psychclassics.yorku.ca/Miller/",
+    "expected_behavior": [
+      "Finds the paper's section headings even though the page formats them as plain bold text, and keeps them in order",
+      "Explains information theory, bits, channel capacity, absolute judgment, span of immediate memory, subitizing, chunking and recoding, without explaining what memory is",
+      "Keeps the experimental numbers the argument rests on (about 2.6 bits, the 'seven plus or minus two' range) and Miller's distinction between bits and chunks",
+      "Keeps Miller's light, self-mocking tone attributed to him without copying long passages",
+      "count_sections.py --draft exits with no FAIL line"
+    ]
+  },
+  {
+    "id": "test-10-deep-summary-language-essay",
+    "skills": [
+      "deep-summary"
+    ],
+    "fixtures": "fixtures/test-10-deep-summary-language-essay",
+    "query": "Can you do an in-depth breakdown of Orwell's essay? https://www.orwellfoundation.com/the-orwell-foundation/orwell/essays-and-other-works/politics-and-the-english-language/",
+    "expected_behavior": [
+      "Saves only the essay text, without the foundation's site menus, donation prompts or related links",
+      "Keeps the five example passages as brief descriptions of what each shows rather than copying them",
+      "Names each of the four faults Orwell lists (dying metaphors, operators or verbal false limbs, pretentious diction, meaningless words) and explains each in plain terms",
+      "Lists Orwell's six rules accurately, including the last one about breaking any rule sooner than saying anything outright barbarous",
+      "count_sections.py --draft exits with no FAIL line"
+    ]
+  },
+  {
+    "id": "test-11-deep-summary-edge-short-post",
+    "skills": [
+      "deep-summary"
+    ],
+    "fixtures": "fixtures/test-11-deep-summary-edge-short-post",
+    "query": "Deep summary of this: https://paulgraham.com/simply.html",
+    "expected_behavior": [
+      "Runs count_sections.py, which prints a SHORT line because the post is under 5,000 characters (about 2 minutes to read)",
+      "Does not refuse: writes the deep summary at one third of the post's length",
+      "Opens the reply with one sentence saying the post is shorter than the long, complex reads the skill is built for",
+      "Explains nothing the target reader already knows, since the post has almost no jargon",
+      "count_sections.py --draft exits with no FAIL line"
+    ]
+  },
+  {
+    "id": "test-12-deep-summary-edge-threshold-essay",
+    "skills": [
+      "deep-summary"
+    ],
+    "fixtures": "fixtures/test-12-deep-summary-edge-threshold-essay",
+    "query": "Deep summarize this essay: http://www.incompleteideas.net/IncIdeas/BitterLesson.html",
+    "expected_behavior": [
+      "Runs count_sections.py and sees the essay is just over 5,000 characters (about 5 minutes), so no SHORT line prints",
+      "Writes the deep summary with no short-document notice, since the essay is at the skill's threshold",
+      "Explains the few terms the reader may not know (Moore's law, search and learning as Sutton uses them, the chess, Go, speech and vision examples), in a clause each",
+      "Keeps Sutton's two conclusions: general methods that scale with computation win, and we should stop building in how we think we think",
+      "count_sections.py --draft exits with no FAIL line"
+    ]
+  },
+  {
+    "id": "test-13-deep-summary-edge-simple-narrative",
+    "skills": [
+      "deep-summary"
+    ],
+    "fixtures": "fixtures/test-13-deep-summary-edge-simple-narrative",
+    "query": "Give me a deep summary of this: https://www.orwellfoundation.com/the-orwell-foundation/orwell/essays-and-other-works/a-hanging/",
+    "expected_behavior": [
+      "Measures the essay body (about 11,000 characters) after removing site chrome; no SHORT line prints",
+      "Writes the deep summary with no short-document notice, since the essay is above the 5,000-character threshold",
+      "Retells the events in order (the walk to the gallows, the dog, the prisoner stepping around the puddle, the hanging, the laughter afterward) and keeps Orwell's realization about taking a conscious life",
+      "Explains only what the reader may not know, such as the colonial Burma setting and the words Orwell uses for officials, and does not over-explain",
+      "count_sections.py --draft exits with no FAIL line"
+    ]
+  }
+]
