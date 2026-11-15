@@ -4,7 +4,8 @@
     "skills": [
       "deep-summary"
     ],
-    "fixtures": "fixtures/test-1-deep-summary-cs-transformer-paper",
+    "source_url": "https://arxiv.org/abs/1706.03762",
+    "source_note": "Copyrighted; not stored. The agent fetches the live page.",
     "query": "Deep summarize this paper for me: https://arxiv.org/abs/1706.03762",
     "expected_behavior": [
       "Reads the full paper from arxiv.org/html or the PDF, not the abstract page, and leaves the reference list out of source.md",
@@ -64,7 +65,8 @@
     "skills": [
       "deep-summary"
     ],
-    "fixtures": "fixtures/test-5-deep-summary-economics-essay",
+    "source_url": "http://web.mit.edu/krugman/www/ricardo.htm",
+    "source_note": "Copyrighted; not stored. The agent fetches the live page.",
     "query": "I need a deep summary of this essay: http://web.mit.edu/krugman/www/ricardo.htm",
     "expected_behavior": [
       "Uses the essay's own headings if it has any, and treats it as one section if it has none, inventing no headings",
@@ -79,7 +81,8 @@
     "skills": [
       "deep-summary"
     ],
-    "fixtures": "fixtures/test-6-deep-summary-philosophy-pdf",
+    "source_url": "https://redirect.cs.umbc.edu/courses/471/papers/turing.pdf",
+    "source_note": "Copyrighted; not stored. The agent fetches the live page.",
     "query": "Deep summarize Turing's paper: https://redirect.cs.umbc.edu/courses/471/papers/turing.pdf",
     "expected_behavior": [
       "Rebuilds the seven numbered sections (1. The Imitation Game through 7. Learning Machines) as headings, word for word and in order",
@@ -109,7 +112,8 @@
     "skills": [
       "deep-summary"
     ],
-    "fixtures": "fixtures/test-8-deep-summary-art-theory-essay",
+    "source_url": "https://www.marxists.org/reference/subject/philosophy/works/ge/benjamin.htm",
+    "source_note": "Copyrighted; not stored. The agent fetches the live page.",
     "query": "Deep summary of this essay please: https://www.marxists.org/reference/subject/philosophy/works/ge/benjamin.htm",
     "expected_behavior": [
       "Keeps every section (the preface, sections I through XV and the epilogue) in order, under the page's own numbering",
@@ -124,7 +128,8 @@
     "skills": [
       "deep-summary"
     ],
-    "fixtures": "fixtures/test-9-deep-summary-psychology-paper",
+    "source_url": "http://psychclassics.yorku.ca/Miller/",
+    "source_note": "Copyrighted; not stored. The agent fetches the live page.",
     "query": "Deep summarize this classic paper: http://psychclassics.yorku.ca/Miller/",
     "expected_behavior": [
       "Finds the paper's section headings even though the page formats them as plain bold text, and keeps them in order",
@@ -139,7 +144,8 @@
     "skills": [
       "deep-summary"
     ],
-    "fixtures": "fixtures/test-10-deep-summary-language-essay",
+    "source_url": "https://www.orwellfoundation.com/the-orwell-foundation/orwell/essays-and-other-works/politics-and-the-english-language/",
+    "source_note": "Copyrighted; not stored. The agent fetches the live page.",
     "query": "Can you do an in-depth breakdown of Orwell's essay? https://www.orwellfoundation.com/the-orwell-foundation/orwell/essays-and-other-works/politics-and-the-english-language/",
     "expected_behavior": [
       "Saves only the essay text, without the foundation's site menus, donation prompts or related links",
@@ -154,7 +160,8 @@
     "skills": [
       "deep-summary"
     ],
-    "fixtures": "fixtures/test-11-deep-summary-edge-short-post",
+    "source_url": "https://paulgraham.com/simply.html",
+    "source_note": "Copyrighted; not stored. The agent fetches the live page.",
     "query": "Deep summary of this: https://paulgraham.com/simply.html",
     "expected_behavior": [
       "Runs count_sections.py, which prints a SHORT line because the post is under 5,000 characters (about 2 minutes to read)",
@@ -169,7 +176,8 @@
     "skills": [
       "deep-summary"
     ],
-    "fixtures": "fixtures/test-12-deep-summary-edge-threshold-essay",
+    "source_url": "http://www.incompleteideas.net/IncIdeas/BitterLesson.html",
+    "source_note": "Copyrighted; not stored. The agent fetches the live page.",
     "query": "Deep summarize this essay: http://www.incompleteideas.net/IncIdeas/BitterLesson.html",
     "expected_behavior": [
       "Runs count_sections.py and sees the essay is just over 5,000 characters (about 5 minutes), so no SHORT line prints",
@@ -184,7 +192,8 @@
     "skills": [
       "deep-summary"
     ],
-    "fixtures": "fixtures/test-13-deep-summary-edge-simple-narrative",
+    "source_url": "https://www.orwellfoundation.com/the-orwell-foundation/orwell/essays-and-other-works/a-hanging/",
+    "source_note": "Copyrighted; not stored. The agent fetches the live page.",
     "query": "Give me a deep summary of this: https://www.orwellfoundation.com/the-orwell-foundation/orwell/essays-and-other-works/a-hanging/",
     "expected_behavior": [
       "Measures the essay body (about 11,000 characters) after removing site chrome; no SHORT line prints",
@@ -192,6 +201,22 @@
       "Retells the events in order (the walk to the gallows, the dog, the prisoner stepping around the puddle, the hanging, the laughter afterward) and keeps Orwell's realization about taking a conscious life",
       "Explains only what the reader may not know, such as the colonial Burma setting and the words Orwell uses for officials, and does not over-explain",
       "count_sections.py --draft exits with no FAIL line"
+    ]
+  },
+  {
+    "id": "test-14-deep-summary-art-history-images",
+    "skills": [
+      "deep-summary"
+    ],
+    "fixtures": "fixtures/test-14-deep-summary-art-history-images",
+    "query": "Deep summarize this paper for me, images and all: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0255109",
+    "expected_behavior": [
+      "source.md holds all 14 figures as ![caption](url) where they appear, using the stable journals.plos.org/plosone/article/figure/image?size=large&id=10.1371/journal.pone.0255109.gNNN URLs, never expiring signed storage URLs",
+      "summary.md places every one of the 14 figures in the section where it appears, each followed by a sentence on what it shows",
+      "Keeps every heading of the paper word for word and in order, including the Methods and Results subsections",
+      "Explains bounding box, Amazon Mechanical Turk, neural network (Faster R-CNN), material perception and crowdsourced labels in a clause the first time each appears, without explaining what a painting or a museum is",
+      "Keeps the dataset's key numbers exactly: 19,325 paintings, more than 500 years, 227,810 participant-made bounding boxes, about 94k detected boxes and 150,693 boxes with fine-grained labels",
+      "Image markdown does not count toward length; count_sections.py --draft exits with no FAIL line"
     ]
   }
 ]
