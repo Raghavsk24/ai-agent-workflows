@@ -19,7 +19,8 @@ HEADER_FILL = PatternFill("solid", fgColor="F9CB9C")  # Google Sheets "light ora
 BORDER = Border(*(Side(style="thin"),) * 4)
 # Pastel fills for dropdown categories; none is orange, so none matches the header.
 PALETTE = ["D9EAD3", "CFE2F3", "FFF2CC", "EAD1DC", "D9D2E9", "D0E0E3", "F4CCCC", "C9DAF8"]
-FORMATS = {"currency": "$#,##0.00", "percent": "0.0%", "date": "yyyy-mm-dd", "number": "General"}
+# currency shows negatives (debts) in parentheses
+FORMATS = {"currency": "$#,##0.00;($#,##0.00)", "percent": "0.0%", "date": "yyyy-mm-dd", "number": "General"}
 MIN_W, MAX_W = 10, 60  # narrower than 10 looks cramped; wider than 60 is unreadable on screen
 TYPED_MIN_W = 12  # dates ("2026-11-17") and currency ("$12,345.00") show #### below this
 EMPTY_TEXT_W = 18  # with no data rows yet, text columns need room for what will be typed
@@ -61,7 +62,7 @@ def row_formula(col, col_idx, r):
 
 
 def check_options(col):
-    opts = col["options"]
+    opts = list(col["options"])  # options is a list, or {value: hex color} to pick the colors
     bad = [o for o in opts if "," in o]
     if bad:
         sys.exit(f"Dropdown '{col['header']}': option {bad[0]!r} contains a comma; rename it (e.g. use '-').")
@@ -87,7 +88,8 @@ def build_sheet(wb, spec, first):
     for i, col in enumerate(cols, 1):
         letter = L(i)
         typed = col.get("type") in ("date", "currency", "percent") or "formula" in col
-        floor = TYPED_MIN_W if typed else (MIN_W if rows else EMPTY_TEXT_W)
+        has_data = len(lengths[i - 1]) > 1  # an all-empty column (e.g. Notes) still needs room to type
+        floor = TYPED_MIN_W if typed else (MIN_W if has_data else EMPTY_TEXT_W)
         ws.column_dimensions[letter].width = col.get("width") or max(floor, min(MAX_W, max(lengths[i - 1]) + 2))
         clip = col.get("clip", False)  # clip is for URLs; everything else wraps
         fmt = col.get("format") or FORMATS.get(col.get("type"))
@@ -103,12 +105,12 @@ def build_sheet(wb, spec, first):
             check_options(col)
             dv = DataValidation(type="list", formula1='"' + ",".join(options) + '"', allow_blank=True)
             ws.add_data_validation(dv)
-            dv.add(f"{letter}2:{letter}{last}")
+            dv.add(f"{letter}2:{letter}{LAST_ROW}")  # past the blank rows, so a growing log keeps its dropdown
             for k, opt in enumerate(options):
-                color = PALETTE[k % len(PALETTE)]
+                color = options[opt] if isinstance(options, dict) else PALETTE[k % len(PALETTE)]
                 fill = PatternFill(fill_type="solid", start_color=color, end_color=color)
                 ws.conditional_formatting.add(
-                    f"{letter}2:{letter}{last}", CellIsRule(operator="equal", formula=[f'"{opt}"'], fill=fill)
+                    f"{letter}2:{letter}{LAST_ROW}", CellIsRule(operator="equal", formula=[f'"{opt}"'], fill=fill)
                 )
     style_table(ws, 1, 1, last, len(cols))
     ws.freeze_panes = "A2"
@@ -144,12 +146,21 @@ def add_summary(ws, summary, cols, col_idx, left, top):
             kind = s.get("type")
         else:
             col = L(col_idx[s["column"]])
-            expr = f"{FUNCS[s['fn']]}({col}2:{col}{LAST_ROW})"
-            if s["fn"] in ("average", "min", "max"):
-                expr = f'IFERROR({expr},"")'  # no data yet -> blank instead of #DIV/0!
+            rng = f"{col}2:{col}{LAST_ROW}"
+            if s["fn"] == "last":  # latest non-blank value, e.g. most recent weigh-in
+                expr = f'IFERROR(LOOKUP(2,1/({rng}<>""),{rng}),"")'
+            elif "where" in s:  # one condition: {"Stage": "Closed Won"}; "<>Closed Lost" also works
+                wcol, wval = next(iter(s["where"].items()))
+                wrng = f"{L(col_idx[wcol])}2:{L(col_idx[wcol])}{LAST_ROW}"
+                expr = {"sum": f'SUMIF({wrng},"{wval}",{rng})', "count": f'COUNTIF({wrng},"{wval}")',
+                        "average": f'IFERROR(AVERAGEIF({wrng},"{wval}",{rng}),"")'}[s["fn"]]
+            else:
+                expr = f"{FUNCS[s['fn']]}({rng})"
+                if s["fn"] in ("average", "min", "max"):
+                    expr = f'IFERROR({expr},"")'  # no data yet -> blank instead of #DIV/0!
             cell.value = "=" + expr
             kind = s.get("type") or (None if s["fn"] == "count" else cols[col_idx[s["column"]] - 1].get("type"))
-        cell.number_format = FORMATS.get(kind, "General")
+        cell.number_format = s.get("format") or FORMATS.get(kind, "General")
     style_table(ws, top, left, len(summary) + 1, 2)
     ws.column_dimensions[L(left)].width = max(MIN_W, max(len(s["label"]) for s in summary) + 2)
     ws.column_dimensions[L(left + 1)].width = 16
