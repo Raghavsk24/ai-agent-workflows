@@ -65,6 +65,7 @@ Use exactly this structure:
 - A takeaway with no specific datum from the document is not allowed. Replace it with the evidence that supports it, or drop it.
 - Use as many takeaways as fit the word range. Order them by importance, not by position in the document.
 - Keep numbers, names, and quotes exactly as the document gives them.
+- The evidence must support the big idea and the claim exactly as the document does. Don't strengthen the document's wording (a "key source of failure" is not "most failures"), don't hang a result on a label the document doesn't tie it to (a worked example about low prior odds is not evidence about small studies), and don't quote a line against its meaning (if the document is being ironic or hedging, say so or pick another quote). A thought experiment or assumed scenario stays hypothetical ("if 60 nutrients were all claimed to...", not "60 nutrients were tested and...").
 
 Example, for a blog post about a team's database migration:
 
