@@ -1,11 +1,8 @@
-This essay argues that most published research findings are probably false. It models when a claimed finding is true, then tests how bias, competing teams, and field traits change those odds.
+This essay uses a statistical model to argue that most published research findings are false. The chance that a claimed finding is true depends on a field's study size, bias, the number of teams testing the same question, and the ratio of true to false relationships being tested. Simulations show a false claim is more likely than a true one in most settings. The author concludes that claimed findings in many fields may simply measure prevailing bias, so a single significant result should be judged against pre-study odds and the totality of evidence.
 
 **Key takeaways**
 
-1. **Significance alone is weak proof**: A single study crossing p < 0.05 does not make a finding conclusive. Whether it is true depends on prior odds, study power, and the significance threshold.
-2. **Bias erodes truth**: Selective reporting, data dredging, and flexible analysis turn null results into positive ones. Rising bias lowers the odds a claim is true.
-3. **Many teams inflate false positives**: When dozens of teams probe the same question, one will likely reach significance by chance. The full body of evidence matters most.
-4. **Small studies mislead**: Small samples and small effects reduce power, making true findings less likely. Simulations show that for most designs a claim is more likely false than true.
-5. **Hot fields are riskier**: Intense competition rewards flashy positives and rapid reversals, as seen in molecular genetics.
-6. **Big effects can signal bias**: In fields with few true relationships, the strongest effects may reflect bias and need scrutiny.
-7. **Fixes exist**: Favor large studies, register trials in advance, and judge findings by the totality of evidence.
+1. **Most designs fail**: In the simulations, a well-powered randomized trial with 50% pre-study odds yields a true positive finding about 85% of the time. An underpowered exploratory epidemiological study scores 0.12, and discovery research with massive testing scores 0.0010.
+2. **Low pre-study odds**: In the essay's worked example, 100,000 gene variants are tested for schizophrenia and about ten are truly linked. A barely significant result is still only 12 × 10^−4 likely to be true, and with bias of u = 0.10 it falls to 4.4 × 10^−4.
+3. **Many teams**: In that example, even with no bias, if one of ten independent teams finds a significant association, the chance it is true is only 1.5 × 10^−4.
+4. **Bias as the signal**: If 60 nutrients were all claimed to affect a tumor's risk, with relative risks of 1.2 to 1.4, in a field where none truly does, those effects would measure only net bias.

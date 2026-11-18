@@ -1,7 +1,8 @@
-Agnes Repplier's 1894 paper asks what a "pastel" really is. Critics apply the term loosely to short prose poems, long tales, criticism, and even verse. Her point is that if the label fits everything, it means nothing.
+This short 1894 essay by Agnes Repplier asks what the literary term "pastel" means. Critics apply it to almost everything: prose poems, allegories, novel-length tales, reviews, and verse. Repplier tests each example and finds the word's boundaries have dissolved. A term fitting every kind of story, she argues, "has no real meaning at all."
 
 **Key takeaways**
 
-1. **Dictionaries miss the point**: They define a pastel as a colored crayon, ignoring its literary sense of a brief, vivid sketch that shows a single scene.
-2. **The label stretches too far**: Long allegories, a drawn-out tale of a widow's four lovers, and critical essays are all called pastels, though they differ in form and purpose.
-3. **Verse gets the same treatment**: Vague couplets and strained rhymes are labeled pastels too, so the name offers no clue to their meaning.
+1. **Criticism called pastels**: Gosse's reviews of Stevenson and Kipling "do not differ in any way from other critical studies of equal length and merit."
+2. **Long tale called a pastel**: Bourget's "Pastels of Men" includes a tale about a rich young widow who "cannot make up her mind in less than a hundred pages."
+3. **Masterpiece called a pastel**: Guérin's "Centaur" is "a masterpiece of breadth and virility," and calling it a pastel is "as absurd as to call 'Endymion' an etching."
+4. **Sketches called pastels**: Miss Wilkins's "labored sketches" are "pen pictures perhaps, albeit a trifle stiff in execution," yet she calls them pastels.

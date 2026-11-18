@@ -3,12 +3,13 @@ import json
 from pathlib import Path
 
 COMMON = [
-    "Reply is only the summary: a 1-3 sentence overview paragraph, a '**Key takeaways**' label, then numbered takeaways, with no text before the overview or after the last takeaway",
+    "Reply is only the summary: a 3-5 sentence overview paragraph, a '**Key takeaways**' label, then numbered takeaways, with no text before the overview or after the last takeaway",
     "Each takeaway is '**big idea**: detail' (big idea at most 6 words, colon, detail at most 3 sentences)",
-    "Word count is inside the range check_summary.py allows for this source (100-200, scaled to source length)",
-    "Overview states the correct main idea and every takeaway is accurate against the source, with exact numbers and names",
+    "Every takeaway is grounded in a specific piece of evidence from the source (a number, comparison, named result, quote or concrete example), not a general claim",
+    "Word count is inside the range check_summary.py allows for this source (150-250, scaled to source length)",
+    "Overview covers the whole document (what it is, what it takes on, what it finds or argues, why it matters) and every takeaway is accurate against the source, with exact numbers and names",
 ]
-IMG = "Any embedded image is an <img> tag whose URL appears in the source, at most two, indented directly under the takeaway it supports"
+IMG = "Any embedded image is a centered <p align=\"center\"><img> block whose URL appears in the source, at most two, indented under the takeaway it supports, with a blank line before and after"
 NOIMG = "Embeds no image (the source has none)"
 
 # id, source url, license, kind, source has usable images, main idea, extra checks
@@ -47,7 +48,7 @@ DOCS = [
      ["Keeps the $300 budget alert vs $1,484 next morning, the 30-second timeout loop, CloudWatch per-region alarms, Shield Standard not activating"]),
     ("test-10-short-essay-pastels", "https://en.wikisource.org/wiki/In_the_dozy_hours,_and_other_papers/Pastels:_A_Query", "Public domain (1894)", "Short essay, about 900 words", False,
      "Agnes Repplier's essay asks what a literary 'pastel' is, arguing the label has been stretched over so many forms that it no longer means anything",
-     ["Covers the stretch to long tales, criticism and verse; the summary stays near 100-110 words for this short source"]),
+     ["Covers the stretch to long tales, criticism and verse; the summary stays near 150-165 words for this short source"]),
 ]
 
 # No fixture is stored for these; the entry carries only the URL.

@@ -19,7 +19,8 @@ spec.loader.exec_module(cw)
 
 ABBREV = r"\b(e\.g|i\.e|vs|etc|Dr|Mr|Mrs|Ms|St|U\.S|No|Fig|al|approx)\."
 TAKEAWAY = re.compile(r"^(\d+)\. \*\*([^*]+)\*\*: (\S.*)$")
-IMG = re.compile(r'^ {3}<img src="([^"]+)" alt="([^"]+)"[^>]*>$')
+IMG = re.compile(r'^ {3}<p align="center"><img src="([^"]+)" alt="([^"]+)"[^>]*></p>$')
+EVIDENCE = re.compile(r'\d|["“”]')  # a number or a quote; qualitative evidence is left to the judge
 PREAMBLE = re.compile(r"^(here('s| is)|sure|certainly|of course|executive summary|summary:)", re.I)
 
 
@@ -51,10 +52,11 @@ def main(src_path, sum_path):
     rule(bool(overview) and "\n\n" not in overview, "overview is one non-empty paragraph")
     rule(not PREAMBLE.match(overview), "no preamble before the overview")
     n = len(sentences(overview))
-    rule(1 <= n <= 3, f"overview has {n} sentence(s) (want 1-3)")
+    rule(3 <= n <= 5, f"overview has {n} sentence(s) (want 3-5)")
 
     items, imgs, expect = [], [], None
-    for l in lines[marks[0] + 1:]:
+    body = lines[marks[0] + 1:]
+    for k, l in enumerate(body):
         if not l.strip():
             continue
         m, im = TAKEAWAY.match(l), IMG.match(l)
@@ -65,6 +67,9 @@ def main(src_path, sum_path):
         elif im and expect and not has_img:
             imgs.append(html.unescape(im.group(1)))  # &amp; in an attribute is the same URL
             has_img = True
+            before = body[k - 1].strip() == "" if k else False
+            after = k + 1 >= len(body) or body[k + 1].strip() == ""
+            rule(before and after, f"image {len(imgs)} has a blank line before and after")
         else:
             rule(False, f"extra text after label: {l[:70]!r}")
     rule(len(items) >= 2, f"{len(items)} takeaways (want 2+)")
@@ -72,6 +77,8 @@ def main(src_path, sum_path):
     for m in items:
         k, idea = len(sentences(m.group(3))), len(m.group(2).split())
         rule(k <= 3 and idea <= 6, f"takeaway {m.group(1)}: {k} sentence(s), big idea {idea} word(s)")
+        if not EVIDENCE.search(m.group(3)):
+            rule(False, f"takeaway {m.group(1)} has no number or quote (judge: qualitative evidence?)", "WARN")
 
     n_src, n_sum = cw.words(src), cw.words(text)
     t = cw.target(n_src)

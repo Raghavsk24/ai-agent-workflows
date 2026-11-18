@@ -1,10 +1,9 @@
-Cloudflare explains why it replaced NGINX with Pingora, a new Rust-based HTTP proxy it built in-house, and how the switch paid off in production.
+This is a 2022 Cloudflare engineering blog post by Yuchen Wu and Andrew Hauck. It explains why Cloudflare replaced NGINX, its main proxy service, with Pingora, a new HTTP proxy built in-house in Rust. It covers the NGINX limits behind the rewrite, Pingora's design, and its results. Pingora now serves over 1 trillion requests a day while using about a third of the CPU and memory of the old infrastructure.
 
 **Key takeaways**
 
-1. **Connection reuse**: NGINX pools connections per worker, so adding workers means fewer reused connections. Pingora shares them across all threads, lifting one major customer's reuse ratio from 87.1% to 99.92%.
-2. **Speed**: Median time to first byte drops 5 ms, and the 95th percentile drops 80 ms.
-3. **Efficiency**: Pingora uses about 70% less CPU and 67% less memory than the old service under the same traffic.
-4. **Safety**: Rust prevents memory-safety bugs, and Pingora's service code has never caused a crash across a few hundred trillion requests.
-5. **Flexibility**: Its NGINX-like programming model made adding HTTP/2 upstream support quick, which enabled gRPC.
-6. **Why not patch NGINX**: It was hard to extend, C is memory-unsafe, and Lua was slower, so Cloudflare built from scratch.
+1. **Better connection reuse**: NGINX keeps a separate connection pool per worker, so adding workers scattered connections. For one major customer, connection reuse rose from 87.1% to 99.92%, cutting new connections to its origins by 160x.
+2. **Lower resource use**: In production, Pingora consumes about 70% less CPU and 67% less memory than the old service under the same traffic load.
+3. **Faster responses**: Traffic shows a 5 ms reduction in median time-to-first-byte and an 80 ms reduction at the 95th percentile.
+4. **Safer code**: NGINX is written in C, which is not memory safe by design. Pingora has served a few hundred trillion requests without a crash from its service code.
+5. **Faster feature delivery**: HTTP/2 upstream support was added to Pingora without major hurdles, which let Cloudflare offer gRPC to customers shortly afterward.
