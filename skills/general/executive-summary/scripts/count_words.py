@@ -7,7 +7,7 @@ import argparse
 import re
 import sys
 
-MIN, MAX = 100, 200   # hard bounds from the skill's spec
+MIN, MAX = 150, 250   # hard bounds from the skill's spec
 SHORT, LONG = 500, 5000  # source words at which the target reaches MIN and MAX
 TOLERANCE = 15           # a draft may miss its target by this many words
 

@@ -1,11 +1,11 @@
 ---
 name: executive-summary
-description: Writes a 100-200 word executive summary of a document (research paper, article, essay, blog post, social media post) from a link or uploaded file - a 1-3 sentence overview plus bolded key takeaways - so a busy reader can grasp it fast and decide whether to read it. Use when the user shares a document and asks for an executive summary, a quick summary, a TL;DR, or whether it is worth reading.
+description: Writes a 150-250 word executive summary of a document (research paper, article, essay, blog post, social media post) from a link or uploaded file - a 3-5 sentence overview plus key takeaways, each grounded in a specific piece of evidence from the document - so a busy reader can grasp it fast and decide whether to read it. Use when the user shares a document and asks for an executive summary, a quick summary, a TL;DR, or whether it is worth reading.
 ---
 
 # Executive summary
 
-The user gives a link or a file. The output is a 100-200 word snapshot: what the document is, then its key takeaways. Longer documents get summaries near 200 words, shorter ones near 100.
+The user gives a link or a file. The output is a 150-250 word snapshot: an overview of the whole document, then its key takeaways, each backed by evidence from the document. Longer documents get summaries near 250 words, shorter ones near 150.
 
 ## Workflow
 
@@ -29,7 +29,7 @@ Executive Summary Progress:
 python scripts/count_words.py source.md
 ```
 
-It prints the source's word count and the target summary length: 100 words for a source of 500 words or fewer, 200 for 5,000 or more, scaling linearly between.
+It prints the source's word count and the target summary length: 150 words for a source of 500 words or fewer, 250 for 5,000 or more, scaling linearly between.
 
 **Step 3: Draft** to a temp file (`draft.md`) in the [format](#format) below.
 
@@ -48,27 +48,41 @@ A `FAIL` line means the draft is outside its allowed range. Cut or add content (
 Use exactly this structure:
 
 ```markdown
-<Overview: 1-3 sentences saying what the document is, what it covers, and its main idea, in your own words.>
+<Overview: 3-5 sentences summarizing the whole document in your own words.>
 
 **Key takeaways**
 
-1. **<Big idea>**: <One to three sentences with the detail.>
+1. **<Big idea>**: <One to three sentences stating the evidence.>
 2. **<Big idea>**: <...>
 ```
 
-- The **big idea** is a word or short phrase, bolded, followed by a colon and then the explanation. One idea per takeaway; never more than three sentences.
+**Overview.** One paragraph of 3 to 5 sentences covering the whole document: what it is (kind of document and, if it matters, who wrote it), the question or problem it takes on, how it goes about it, what it finds or argues, and why that matters. A reader who stops here should still know what the document is about and where it lands.
+
+**Key takeaways.** Each takeaway is one piece of key evidence from the document, not a general claim.
+
+- The **big idea** is a word or short phrase, bolded, followed by a colon. It names what the evidence shows.
+- The detail after the colon states the evidence itself, in one to three sentences. Evidence is a specific datum from the document: a number, measurement, comparison, named result, date, direct quote, or a concrete example or case the document gives. Quantitative evidence is preferred when the document has it; use qualitative evidence (a quote, a named example) when it doesn't.
+- A takeaway with no specific datum from the document is not allowed. Replace it with the evidence that supports it, or drop it.
 - Use as many takeaways as fit the word range. Order them by importance, not by position in the document.
-- Keep exact numbers, names, and results that carry a takeaway.
-- Write for a reader skimming on the go: plain words, no jargon left unexplained, no filler ("the author discusses...").
-- Report what the document says, not your opinion. A reader should be able to tell from the summary alone whether the document is worth their time.
+- Keep numbers, names, and quotes exactly as the document gives them.
+
+Example, for a blog post about a team's database migration:
+
+- Weak: `**Faster queries**: The migration made the product noticeably faster.`
+- Grounded: `**Faster queries**: After the move, the slowest 1% of search queries dropped from 2.4 seconds to 310 milliseconds, and the support tickets about timeouts stopped.`
+
+Write for a reader skimming on the go: plain words, no jargon left unexplained, no filler ("the author discusses..."). Report what the document says, not your opinion. A reader should be able to tell from the summary alone whether the document is worth their time.
 
 ## Images
 
-If the document has an image, chart, or diagram that carries a takeaway, embed it as HTML on its own line directly under that takeaway, indented to stay inside the list item:
+If the document has an image, chart, or diagram that shows a takeaway's evidence, embed it as HTML, centered, directly under that takeaway. Put a blank line before the image and a blank line after it, and indent it 3 spaces so it stays inside the list item:
 
 ```markdown
 2. **Accuracy gain**: The new model beats the baseline by 8 points on every benchmark.
-   <img src="https://example.com/fig3.png" alt="Accuracy by benchmark, new model vs. baseline" width="480">
+
+   <p align="center"><img src="https://example.com/fig3.png" alt="Accuracy by benchmark, new model vs. baseline" width="480"></p>
+
+3. **Cost**: ...
 ```
 
 - Use the image's absolute URL. Skip any image with no usable URL, and skip decorative images.
