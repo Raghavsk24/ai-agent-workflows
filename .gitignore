@@ -28,3 +28,6 @@ workflows/**/*.pyc
 # deep-summary
 skills/general/deep-summary/**/__pycache__/
 skills/general/deep-summary/**/*.pyc
+
+# executive-summary
+evals/executive-summary/expected/
