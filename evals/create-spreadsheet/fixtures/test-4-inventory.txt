@@ -1,0 +1,16 @@
+My shop's current stock (I sell handmade and curated gifts online). SKU, item, qty on hand, unit cost I pay, reorder level, supplier:
+MUG-001, Ceramic mug, white, 48, $3.20, 20, Clayworks
+MUG-002, Ceramic mug, blue, 12, $3.40, 20, Clayworks
+TEA-101, Earl Grey tea 100g, 30, $4.10, 15, Leaf & Co
+TEA-102, Green tea 100g, 8, $3.90, 15, Leaf & Co
+TEA-103, Chamomile 50g, 0, $2.80, 10, Leaf & Co
+CND-201, Soy candle, lavender, 22, $5.50, 10, Wickford
+CND-202, Soy candle, cedar, 5, $5.50, 10, Wickford
+BAG-301, Canvas tote bag, 60, $2.90, 25, StitchWorks
+BAG-302, Mini pouch, 14, $1.70, 20, StitchWorks
+NTB-401, Dotted notebook A5, 75, $2.20, 30, Paperly
+NTB-402, Lined notebook A6, 9, $1.60, 25, Paperly
+PEN-501, Gel pen 3-pack, 100, $1.10, 40, Paperly
+STK-601, Sticker sheet, florals, 150, $0.45, 50, Dot Press
+STK-602, Sticker sheet, space, 3, $0.45, 50, Dot Press
+GFT-701, Gift box, small, 18, $1.95, 10, BoxCo

@@ -1,0 +1,484 @@
+{
+ "sheets": [
+  {
+   "name": "Q4 Pipeline",
+   "columns": [
+    {
+     "header": "Deal"
+    },
+    {
+     "header": "Company"
+    },
+    {
+     "header": "Owner",
+     "options": [
+      "Maya Chen",
+      "Tom Becker",
+      "Luis Ortega",
+      "Priya Nair"
+     ]
+    },
+    {
+     "header": "Stage",
+     "options": [
+      "Prospecting",
+      "Qualified",
+      "Proposal",
+      "Negotiation",
+      "Closed Won",
+      "Closed Lost"
+     ]
+    },
+    {
+     "header": "Deal value (USD)",
+     "type": "currency"
+    },
+    {
+     "header": "Win probability",
+     "type": "percent"
+    },
+    {
+     "header": "Expected close",
+     "type": "date"
+    },
+    {
+     "header": "Next step",
+     "options": [
+      "Security questionnaire",
+      "Schedule demo",
+      "Send proposal",
+      "Follow up Friday",
+      "Legal review",
+      "Awaiting signature",
+      "Intro call with CFO"
+     ]
+    }
+   ],
+   "rows": [
+    [
+     "D-1001",
+     "Pied Piper",
+     "Maya Chen",
+     "Proposal",
+     22000,
+     0.5,
+     "2026-10-20",
+     "Security questionnaire"
+    ],
+    [
+     "D-1002",
+     "Vandelay",
+     "Maya Chen",
+     "Closed Won",
+     133000,
+     1.0,
+     "2026-10-13",
+     "Schedule demo"
+    ],
+    [
+     "D-1003",
+     "Dunder Mifflin",
+     "Tom Becker",
+     "Prospecting",
+     21000,
+     0.1,
+     "2026-10-12",
+     "Schedule demo"
+    ],
+    [
+     "D-1004",
+     "Dunder Mifflin",
+     "Maya Chen",
+     "Prospecting",
+     148000,
+     0.1,
+     "2026-12-10",
+     "Send proposal"
+    ],
+    [
+     "D-1005",
+     "Gringotts",
+     "Maya Chen",
+     "Qualified",
+     151000,
+     0.25,
+     "2026-12-20",
+     "Follow up Friday"
+    ],
+    [
+     "D-1006",
+     "Wonka Foods",
+     "Maya Chen",
+     "Negotiation",
+     146000,
+     0.75,
+     "2026-10-07",
+     "Security questionnaire"
+    ],
+    [
+     "D-1007",
+     "Dunder Mifflin",
+     "Luis Ortega",
+     "Qualified",
+     142000,
+     0.25,
+     "2026-11-07",
+     "Send proposal"
+    ],
+    [
+     "D-1008",
+     "Black Mesa",
+     "Luis Ortega",
+     "Closed Won",
+     30000,
+     1.0,
+     "2026-11-09",
+     "Follow up Friday"
+    ],
+    [
+     "D-1009",
+     "Wayne Enterprises",
+     "Priya Nair",
+     "Closed Won",
+     28000,
+     1.0,
+     "2026-12-21",
+     "Follow up Friday"
+    ],
+    [
+     "D-1010",
+     "Gringotts",
+     "Maya Chen",
+     "Closed Lost",
+     162000,
+     0.0,
+     "2026-10-09",
+     "Schedule demo"
+    ],
+    [
+     "D-1011",
+     "Black Mesa",
+     "Tom Becker",
+     "Negotiation",
+     84000,
+     0.75,
+     "2026-12-27",
+     "Awaiting signature"
+    ],
+    [
+     "D-1012",
+     "Vandelay",
+     "Priya Nair",
+     "Closed Won",
+     67000,
+     1.0,
+     "2026-11-28",
+     "Security questionnaire"
+    ],
+    [
+     "D-1013",
+     "Wonka Foods",
+     "Maya Chen",
+     "Qualified",
+     151000,
+     0.25,
+     "2026-12-29",
+     "Legal review"
+    ],
+    [
+     "D-1014",
+     "Tyrell Corp",
+     "Tom Becker",
+     "Closed Won",
+     77000,
+     1.0,
+     "2026-12-03",
+     "Follow up Friday"
+    ],
+    [
+     "D-1015",
+     "Aperture",
+     "Tom Becker",
+     "Prospecting",
+     46000,
+     0.1,
+     "2026-10-16",
+     "Security questionnaire"
+    ],
+    [
+     "D-1016",
+     "Massive Dynamic",
+     "Tom Becker",
+     "Proposal",
+     14000,
+     0.5,
+     "2026-10-20",
+     "Intro call with CFO"
+    ],
+    [
+     "D-1017",
+     "Gringotts",
+     "Priya Nair",
+     "Prospecting",
+     91000,
+     0.1,
+     "2026-12-11",
+     "Intro call with CFO"
+    ],
+    [
+     "D-1018",
+     "Massive Dynamic",
+     "Tom Becker",
+     "Proposal",
+     21000,
+     0.5,
+     "2026-12-16",
+     "Security questionnaire"
+    ],
+    [
+     "D-1019",
+     "Massive Dynamic",
+     "Maya Chen",
+     "Prospecting",
+     19000,
+     0.1,
+     "2026-11-04",
+     "Intro call with CFO"
+    ],
+    [
+     "D-1020",
+     "Gringotts",
+     "Tom Becker",
+     "Closed Lost",
+     76000,
+     0.0,
+     "2026-11-09",
+     "Intro call with CFO"
+    ],
+    [
+     "D-1021",
+     "Vandelay",
+     "Maya Chen",
+     "Negotiation",
+     122000,
+     0.75,
+     "2026-12-25",
+     "Legal review"
+    ],
+    [
+     "D-1022",
+     "Umbrella Ltd",
+     "Tom Becker",
+     "Qualified",
+     19000,
+     0.25,
+     "2026-12-18",
+     "Schedule demo"
+    ],
+    [
+     "D-1023",
+     "Wonka Foods",
+     "Tom Becker",
+     "Proposal",
+     104000,
+     0.5,
+     "2026-10-17",
+     "Security questionnaire"
+    ],
+    [
+     "D-1024",
+     "Stark Industries",
+     "Tom Becker",
+     "Negotiation",
+     106000,
+     0.75,
+     "2026-10-11",
+     "Follow up Friday"
+    ],
+    [
+     "D-1025",
+     "Dunder Mifflin",
+     "Priya Nair",
+     "Proposal",
+     110000,
+     0.5,
+     "2026-10-18",
+     "Legal review"
+    ],
+    [
+     "D-1026",
+     "Wonka Foods",
+     "Luis Ortega",
+     "Closed Lost",
+     25000,
+     0.0,
+     "2026-11-18",
+     "Schedule demo"
+    ],
+    [
+     "D-1027",
+     "Wonka Foods",
+     "Maya Chen",
+     "Qualified",
+     128000,
+     0.25,
+     "2026-10-30",
+     "Security questionnaire"
+    ],
+    [
+     "D-1028",
+     "Soylent",
+     "Priya Nair",
+     "Closed Won",
+     5000,
+     1.0,
+     "2026-10-24",
+     "Schedule demo"
+    ],
+    [
+     "D-1029",
+     "Vandelay",
+     "Priya Nair",
+     "Negotiation",
+     36000,
+     0.75,
+     "2026-12-08",
+     "Intro call with CFO"
+    ],
+    [
+     "D-1030",
+     "Globex",
+     "Tom Becker",
+     "Closed Won",
+     178000,
+     1.0,
+     "2026-12-19",
+     "Security questionnaire"
+    ],
+    [
+     "D-1031",
+     "Pied Piper",
+     "Tom Becker",
+     "Closed Won",
+     104000,
+     1.0,
+     "2026-11-20",
+     "Send proposal"
+    ],
+    [
+     "D-1032",
+     "Pied Piper",
+     "Maya Chen",
+     "Negotiation",
+     52000,
+     0.75,
+     "2026-12-21",
+     "Send proposal"
+    ],
+    [
+     "D-1033",
+     "Stark Industries",
+     "Maya Chen",
+     "Qualified",
+     91000,
+     0.25,
+     "2026-11-26",
+     "Follow up Friday"
+    ],
+    [
+     "D-1034",
+     "Acme Corp",
+     "Luis Ortega",
+     "Prospecting",
+     141000,
+     0.1,
+     "2026-10-14",
+     "Send proposal"
+    ],
+    [
+     "D-1035",
+     "Acme Corp",
+     "Maya Chen",
+     "Proposal",
+     57000,
+     0.5,
+     "2026-12-18",
+     "Follow up Friday"
+    ],
+    [
+     "D-1036",
+     "Soylent",
+     "Priya Nair",
+     "Negotiation",
+     158000,
+     0.75,
+     "2026-10-20",
+     "Legal review"
+    ],
+    [
+     "D-1037",
+     "Umbrella Ltd",
+     "Tom Becker",
+     "Negotiation",
+     123000,
+     0.75,
+     "2026-10-16",
+     "Awaiting signature"
+    ],
+    [
+     "D-1038",
+     "Initech",
+     "Luis Ortega",
+     "Negotiation",
+     30000,
+     0.75,
+     "2026-11-09",
+     "Intro call with CFO"
+    ],
+    [
+     "D-1039",
+     "Massive Dynamic",
+     "Luis Ortega",
+     "Proposal",
+     136000,
+     0.5,
+     "2026-11-03",
+     "Send proposal"
+    ],
+    [
+     "D-1040",
+     "Vandelay",
+     "Luis Ortega",
+     "Qualified",
+     180000,
+     0.25,
+     "2026-12-07",
+     "Follow up Friday"
+    ]
+   ],
+   "summary": [
+    {
+     "label": "Total pipeline",
+     "fn": "sum",
+     "column": "Deal value (USD)"
+    },
+    {
+     "label": "Average deal",
+     "fn": "average",
+     "column": "Deal value (USD)"
+    },
+    {
+     "label": "Number of deals",
+     "fn": "count",
+     "column": "Deal"
+    }
+   ],
+   "chart": {
+    "type": "bar",
+    "title": "Deal value by stage",
+    "group_by": "Stage",
+    "value": "Deal value (USD)"
+   }
+  }
+ ]
+}

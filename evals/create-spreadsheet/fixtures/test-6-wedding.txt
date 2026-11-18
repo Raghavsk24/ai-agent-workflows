@@ -1,0 +1,48 @@
+Wedding is April 24, 2027. Vendors - name, total quote, amount paid so far, balance due date:
+Venue - Rosewood Estate, $8500, $2000, due 2027-04-01
+Catering - Bella Tavola, $6200, $1500, due 2027-03-15
+Photographer - Jen Ortiz, $3200, $800, due 2027-02-01
+Florist - Petal and Stem, $1800, $400, due 2027-03-20
+DJ - SoundWave, $1200, $300, due 2027-03-01
+Cake - Sweet Layers, $650, $150, due 2027-04-10
+Dress, $2400, $2400, due paid in full
+Suit and alterations, $900, $450, due 2027-03-30
+Officiant, $300, $0, due 2027-04-15
+Invitations, $420, $420, due paid in full
+Hair and makeup, $550, $100, due 2027-04-12
+Transportation - vintage car, $700, $200, due 2027-04-05
+Honeymoon flights, $2100, $2100, due paid in full
+Rings, $3200, $3200, due paid in full
+Favors, $360, $0, due 2027-04-01
+
+Guests - name, group, party size, RSVP, dietary/notes:
+Dana Whitfield, Bride's side, 2, Yes, vegetarian
+Marcus Whitfield, Bride's side, 1, Yes, 
+Aunt Carol, Bride's side, 1, Maybe, needs wheelchair access
+Priya Shah, Friends, 2, Yes, 
+Tom Becker, Friends, 1, No, out of the country
+Lena Fischer, Groom's side, 3, Yes, gluten-free (one guest)
+Uncle Ray, Groom's side, 2, Yes, 
+Grandma Elsie, Groom's side, 1, Yes, vegetarian
+Jordan Lee, Friends, 2, Pending, 
+Sam Okafor, Friends, 1, Yes, nut allergy
+Hannah Brooks, Coworkers, 1, Pending, 
+Victor Alvarez, Coworkers, 2, Yes, 
+Nina Petrov, Coworkers, 1, No, 
+Cousin Mike, Bride's side, 4, Yes, 2 kids' meals
+Rachel Green, Friends, 2, Yes, vegan
+Ben Cho, Friends, 1, Pending, 
+Aisha Khan, Bride's side, 2, Yes, 
+Leo Martin, Groom's side, 1, Maybe, 
+Olivia Reed, Coworkers, 2, Pending, 
+Noah Kim, Friends, 1, Yes, 
+Mia Rossi, Groom's side, 2, Yes, vegetarian
+Eli Grant, Friends, 1, Yes, 
+Zoe Park, Coworkers, 1, Pending, 
+Henry Walsh, Groom's side, 2, No, 
+Ivy Moreno, Bride's side, 3, Yes, gluten-free
+Kai Tanaka, Friends, 2, Yes, 
+Ruth Adler, Groom's side, 1, Yes, 
+Omar Haddad, Friends, 2, Pending, 
+Clara Nolan, Bride's side, 1, Yes, 
+Finn Murphy, Coworkers, 1, Maybe,

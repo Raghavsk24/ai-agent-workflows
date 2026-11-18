@@ -1,0 +1,13 @@
+My internship applications so far:
+Stripe | Software Engineer Intern | applied Nov 2 | https://stripe.com/jobs/listing/software-engineer-intern-2027/6012345?gh_jid=6012345&utm_source=linkedin | status: waiting | notes: Referral from Priya
+Figma | Design Engineer Intern | applied Nov 4 | https://www.figma.com/careers/#job-listing-678 | status: interview scheduled for Nov 21, 2pm | notes: Prep: React, canvas rendering, portfolio walkthrough. Recruiter: Dana Lee.
+Datadog | SWE Intern, Observability | applied Nov 4 | https://careers.datadoghq.com/detail/5551234/?gh_jid=5551234 | status: rejected | notes: Auto-reject after online assessment
+Notion | Software Engineer Intern | applied Nov 5 | https://www.notion.so/careers/software-engineer-intern | status: waiting
+Ramp | Backend Intern | applied Nov 6 | https://ramp.com/careers/open-roles/backend-intern-summer-2027 | status: online assessment due Nov 14 | notes: HackerRank, 90 min
+Vercel | Frontend Intern | applied Nov 7 | https://vercel.com/careers/frontend-intern-5551 | status: waiting
+Databricks | ML Intern | applied Nov 8 | https://www.databricks.com/company/careers/open-positions/job?gh_jid=7001122 | status: waiting | notes: Applied through school portal; they asked for a transcript, which I uploaded
+Anthropic | Research Engineer Intern | applied Nov 9 | https://job-boards.greenhouse.io/anthropic/jobs/4005551 | status: waiting | notes: Long form; wrote a 300-word essay on why I want to work on AI safety
+Palantir | Forward Deployed Intern | applied Nov 10 | https://www.palantir.com/careers/lever/8f3a2b1c-aaaa-bbbb-cccc-1234567890ab | status: applied
+Airbnb | SWE Intern | applied Nov 11 | https://careers.airbnb.com/positions/6677889/ | status: waiting
+Duolingo | SWE Intern | applied Nov 12 | https://careers.duolingo.com/jobs/8899001 | status: offer received! $48/hr, deadline to accept Dec 5 | notes: Need to compare with Figma first
+Roblox | Engineering Intern | applied Nov 13 | https://careers.roblox.com/jobs/7712345 | status: waiting

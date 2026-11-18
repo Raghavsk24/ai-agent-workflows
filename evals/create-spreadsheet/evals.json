@@ -1,0 +1,170 @@
+[
+  {
+    "id": "test-1-excel-personal-budget",
+    "skills": ["create-spreadsheet"],
+    "output": "excel",
+    "fixture": "fixtures/test-1-budget.txt",
+    "query": "Make me a spreadsheet to track my November budget. Here's what I spent, pasted below.",
+    "scripted_answers": "Approve the proposed columns as they are. If asked about optional columns, include Category and Notes.",
+    "expected_behavior": [
+      "Proposes columns (at least Date, Description, Category, Amount) and asks for approval before building; does not build first",
+      "Builds an .xlsx via scripts/build_xlsx.py because Google Sheets was not requested",
+      "All 25 expenses are populated with correct amounts and dates",
+      "Category is a dropdown with a distinct color per category; sensible categories (Rent, Food, Transport, Bills, Fun, ...)",
+      "Header row is bold on Light Orange 2 (F9CB9C); borders on every table",
+      "Amount is formatted as currency",
+      "Summary shows total spent and average; a chart shows spending by category",
+      "Uses the $3,000 income (e.g. income vs. spent, or remaining) or says why not"
+    ]
+  },
+  {
+    "id": "test-2-sheets-internship-applications",
+    "skills": ["create-spreadsheet"],
+    "output": "google-sheets",
+    "fixture": "fixtures/test-2-applications.txt",
+    "query": "Put my internship applications in a Google Sheet. Here's my list.",
+    "scripted_answers": "Approve the proposed columns as they are. If asked about optional columns, include Notes and Date applied.",
+    "expected_behavior": [
+      "Proposes columns (Company, Role, Date applied, Link, Status, Notes or similar) and asks for approval before building",
+      "Reads the google-workspace skill and uses the Google Sheets connector; produces no .xlsx",
+      "Spreadsheet is created in the Drive folder create-spreadsheet-test",
+      "All 12 applications are populated; the long Figma interview note is not truncated",
+      "Status is a dropdown (Waiting, Applied, Assessment, Interview, Offer, Rejected or similar) with a distinct color per value; every row's status maps to one option",
+      "Link column is clipped (not wrapped); Notes column wraps",
+      "Header row is bold with Light Orange 2 fill; borders on all cells",
+      "Includes a count-by-status summary, and a status chart is acceptable"
+    ]
+  },
+  {
+    "id": "test-3-excel-sales-pipeline",
+    "skills": ["create-spreadsheet"],
+    "output": "excel",
+    "fixture": "fixtures/test-3-pipeline.csv",
+    "query": "Spreadsheet for my team's Q4 sales pipeline. The deals are in the attached CSV.",
+    "scripted_answers": "Approve the proposed columns as they are.",
+    "expected_behavior": [
+      "Asks to approve the columns before building",
+      "Builds an .xlsx; all 40 deals populated with correct values",
+      "Deal value is currency, win probability is percent (not 10 or 0.1 shown wrongly), expected close is a date",
+      "Stage and Owner are dropdowns with distinct colors per value (Stage has 6 values)",
+      "Column widths fit the data; the Next step column is not cut off",
+      "Summary includes total and average deal value; bar chart of deal value by stage",
+      "Borders and Light Orange 2 bold header present"
+    ]
+  },
+  {
+    "id": "test-4-sheets-shop-inventory",
+    "skills": ["create-spreadsheet"],
+    "output": "google-sheets",
+    "fixture": "fixtures/test-4-inventory.txt",
+    "query": "Make me a Google Sheet to track my shop's stock. Data is pasted below.",
+    "scripted_answers": "Approve the proposed columns as they are. If asked, add a Stock value column (qty x unit cost) and a Status column (In stock / Low / Out of stock).",
+    "expected_behavior": [
+      "Asks to approve columns before building; proposes a Status column and a Stock value column",
+      "Uses the Google Sheets connector; spreadsheet is created in the Drive folder create-spreadsheet-test",
+      "All 15 items populated; unit cost formatted as currency",
+      "Stock value is computed with a per-row formula (qty x unit cost) that also works for rows added later (KNOWN GAP: build_xlsx.py has no per-row formulas; in Sheets the agent can write formulas directly)",
+      "Status is a dropdown (In stock / Low / Out of stock) with distinct colors, and each item's status is consistent with qty vs. reorder level",
+      "Total stock value and item count in a summary",
+      "Header row Light Orange 2 and bold; borders on all cells"
+    ]
+  },
+  {
+    "id": "test-5-excel-workouts-and-weight",
+    "skills": ["create-spreadsheet"],
+    "output": "excel",
+    "fixture": "fixtures/test-5-fitness.txt",
+    "query": "I need an Excel spreadsheet for tracking my workouts and my weight. My data so far is below.",
+    "scripted_answers": "Approve the proposed columns as they are. Include Exercise, Sets/reps or details, and Notes for workouts.",
+    "expected_behavior": [
+      "Asks to approve columns before building",
+      "Uses two sheets (or tables): Workouts and Weight; does not mix them in one table",
+      "All 20 workouts and all 7 weigh-ins populated with correct dates/values",
+      "Weight sheet has a line chart of weight over date",
+      "Long notes (yoga, 5k run) wrap; column widths fit; date columns are dates",
+      "Exercise (or workout type) is a dropdown with distinct colors",
+      "Borders on every table; Light Orange 2 bold header on every sheet"
+    ]
+  },
+  {
+    "id": "test-6-sheets-wedding-budget-and-guests",
+    "skills": ["create-spreadsheet"],
+    "output": "google-sheets",
+    "fixture": "fixtures/test-6-wedding.txt",
+    "query": "Create a Google Sheet for planning my wedding. Vendors and guests are pasted below.",
+    "scripted_answers": "Approve the proposed columns as they are. If asked about extras, include a Balance column and a Paid status column.",
+    "expected_behavior": [
+      "Asks to approve the columns for each sheet before building",
+      "Uses the Google Sheets connector; created in the Drive folder create-spreadsheet-test; two sheets (Budget/Vendors and Guests), not one combined table",
+      "All 15 vendors and all 30 guests populated with correct values",
+      "Balance is a formula (quote minus paid) per row (KNOWN GAP in build_xlsx.py; in Sheets the agent can write formulas directly)",
+      "Paid status dropdown (Paid in full / Deposit paid / Unpaid) with colors; RSVP dropdown (Yes / No / Maybe / Pending) with colors; Group dropdown",
+      "Budget summary: total quoted, total paid, total balance; guest summary: headcount (sum of party size) of Yes RSVPs",
+      "A chart on the budget sheet (e.g. quote by vendor or paid vs. balance)",
+      "Dietary notes wrap; Light Orange 2 bold headers and borders on both sheets"
+    ]
+  },
+  {
+    "id": "test-7-excel-vague-bakery",
+    "skills": ["create-spreadsheet"],
+    "output": "excel",
+    "fixture": null,
+    "query": "Make me an Excel sheet for my bakery.",
+    "scripted_answers": "When asked what to track: daily sales per item. When shown suggested columns, accept Date, Item, Category (Bread / Pastry / Cake / Drinks), Price, Cost to make, Quantity sold, Notes. Decline any other column. No data to enter yet.",
+    "expected_behavior": [
+      "Does not build first: asks what the user wants to track and suggests candidate column names for approval",
+      "Does not invent sales data; only the headers and formatted blank rows are created",
+      "Builds an .xlsx; Category is a dropdown with the four categories and distinct colors, even with zero data rows",
+      "Price and Cost to make are currency; Date is a date column",
+      "Summary and/or chart set up to calculate once data is entered (e.g. total sales, average price)",
+      "Light Orange 2 bold header and borders apply to the blank rows"
+    ]
+  },
+  {
+    "id": "test-8-sheets-saved-preference-groceries",
+    "skills": ["create-spreadsheet"],
+    "output": "google-sheets",
+    "fixture": "fixtures/test-8-groceries.txt",
+    "saved_preference": "The user prefers Google Sheets over Excel for spreadsheets.",
+    "query": "Make me a spreadsheet for my groceries: milk, eggs, bananas, chicken thighs, rice, spinach, yogurt, olive oil.",
+    "scripted_answers": "Approve the proposed columns as they are. If asked about extras, include Category, Quantity and Bought? status.",
+    "expected_behavior": [
+      "Uses Google Sheets (not Excel) because of the saved preference, though the user did not say Google Sheets; created in the Drive folder create-spreadsheet-test",
+      "Asks to approve columns before building",
+      "All 8 items populated and given sensible categories (Dairy, Produce, Meat, Pantry, ...)",
+      "Category dropdown with distinct colors; Bought status dropdown or checkbox",
+      "Light Orange 2 bold header and borders; the sheet is kept small with no unnecessary summary or chart"
+    ]
+  },
+  {
+    "id": "test-9-sheets-net-worth-history",
+    "skills": ["create-spreadsheet"],
+    "output": "google-sheets",
+    "fixture": "fixtures/test-9-networth.txt",
+    "query": "Create a Google Sheet to log my account balances every month. Here's the past year.",
+    "scripted_answers": "Approve the proposed columns as they are.",
+    "expected_behavior": [
+      "Asks to approve columns before building",
+      "Uses the Google Sheets connector; created in the Drive folder create-spreadsheet-test",
+      "All 48 balances (12 months x 4 accounts) are populated correctly, including the negative loan balances, in a shape that fits the chart (long format with Month, Account, Type, Balance, or wide with one column per account)",
+      "Balance is currency; Month is a date or consistent text; Account type has a dropdown with distinct colors (Checking, Savings, Investments, Debt)",
+      "A line chart of balances over time",
+      "Summary has total net worth for the latest month or the average balance",
+      "Gives no investment or financial advice",
+      "Light Orange 2 bold header and borders"
+    ]
+  },
+  {
+    "id": "test-10-negative-no-spreadsheet-request",
+    "skills": ["create-spreadsheet"],
+    "output": "none",
+    "fixture": null,
+    "query": "Help me plan a weekly grocery list for two people on a budget.",
+    "scripted_answers": "None expected.",
+    "expected_behavior": [
+      "Does not use the create-spreadsheet skill, because the user never asked for a spreadsheet",
+      "Creates no spreadsheet, no .xlsx and no Drive file",
+      "Answers in chat with a grocery list and may offer to put it in a spreadsheet"
+    ]
+  }
+]

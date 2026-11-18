@@ -1,0 +1,236 @@
+{
+ "sheets": [
+  {
+   "name": "November Budget",
+   "columns": [
+    {
+     "header": "Date",
+     "type": "date"
+    },
+    {
+     "header": "Description"
+    },
+    {
+     "header": "Category",
+     "options": [
+      "Housing",
+      "Groceries",
+      "Dining",
+      "Transport",
+      "Bills & Utilities",
+      "Entertainment",
+      "Shopping",
+      "Health & Personal"
+     ]
+    },
+    {
+     "header": "Amount",
+     "type": "currency"
+    },
+    {
+     "header": "Notes"
+    }
+   ],
+   "rows": [
+    [
+     "2026-11-01",
+     "Rent",
+     "Housing",
+     1200.0,
+     "Paid for November"
+    ],
+    [
+     "2026-11-03",
+     "Trader Joe's groceries",
+     "Groceries",
+     86.4,
+     ""
+    ],
+    [
+     "2026-11-05",
+     "Bus pass",
+     "Transport",
+     45.0,
+     ""
+    ],
+    [
+     "2026-11-05",
+     "Netflix",
+     "Entertainment",
+     15.49,
+     "Subscription"
+    ],
+    [
+     "2026-11-06",
+     "Coffee w/ Sam",
+     "Dining",
+     9.75,
+     ""
+    ],
+    [
+     "2026-11-07",
+     "Electric bill",
+     "Bills & Utilities",
+     62.1,
+     ""
+    ],
+    [
+     "2026-11-08",
+     "Chipotle",
+     "Dining",
+     13.2,
+     ""
+    ],
+    [
+     "2026-11-08",
+     "Gym membership",
+     "Health & Personal",
+     35.0,
+     "Subscription"
+    ],
+    [
+     "2026-11-09",
+     "Uber to airport",
+     "Transport",
+     38.6,
+     ""
+    ],
+    [
+     "2026-11-10",
+     "Spotify",
+     "Entertainment",
+     11.99,
+     "Subscription"
+    ],
+    [
+     "2026-11-11",
+     "Whole Foods",
+     "Groceries",
+     112.35,
+     ""
+    ],
+    [
+     "2026-11-12",
+     "Movie tickets",
+     "Entertainment",
+     28.0,
+     ""
+    ],
+    [
+     "2026-11-13",
+     "Phone bill",
+     "Bills & Utilities",
+     55.0,
+     ""
+    ],
+    [
+     "2026-11-14",
+     "Gas",
+     "Transport",
+     41.2,
+     ""
+    ],
+    [
+     "2026-11-15",
+     "Birthday gift for mom",
+     "Shopping",
+     64.99,
+     "Gift"
+    ],
+    [
+     "2026-11-16",
+     "Pizza night",
+     "Dining",
+     32.4,
+     ""
+    ],
+    [
+     "2026-11-17",
+     "Textbook",
+     "Shopping",
+     89.0,
+     ""
+    ],
+    [
+     "2026-11-18",
+     "Water bill",
+     "Bills & Utilities",
+     24.5,
+     ""
+    ],
+    [
+     "2026-11-19",
+     "Target (household)",
+     "Shopping",
+     47.83,
+     "Household items"
+    ],
+    [
+     "2026-11-20",
+     "Concert ticket",
+     "Entertainment",
+     75.0,
+     ""
+    ],
+    [
+     "2026-11-22",
+     "Groceries - Aldi",
+     "Groceries",
+     58.12,
+     ""
+    ],
+    [
+     "2026-11-23",
+     "Parking",
+     "Transport",
+     12.0,
+     ""
+    ],
+    [
+     "2026-11-24",
+     "Dinner out",
+     "Dining",
+     54.3,
+     ""
+    ],
+    [
+     "2026-11-26",
+     "Haircut",
+     "Health & Personal",
+     30.0,
+     ""
+    ],
+    [
+     "2026-11-28",
+     "Pharmacy",
+     "Health & Personal",
+     18.75,
+     ""
+    ]
+   ],
+   "summary": [
+    {
+     "label": "Total spent",
+     "fn": "sum",
+     "column": "Amount"
+    },
+    {
+     "label": "Average expense",
+     "fn": "average",
+     "column": "Amount"
+    },
+    {
+     "label": "Number of expenses",
+     "fn": "count",
+     "column": "Amount"
+    }
+   ],
+   "chart": {
+    "type": "pie",
+    "title": "Spending by category",
+    "group_by": "Category",
+    "value": "Amount"
+   }
+  }
+ ]
+}
