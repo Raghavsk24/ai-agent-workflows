@@ -1,0 +1,219 @@
+{
+ "sheets": [
+  {
+   "name": "Workouts",
+   "columns": [
+    {
+     "header": "Date",
+     "type": "date"
+    },
+    {
+     "header": "Exercise"
+    },
+    {
+     "header": "Details"
+    },
+    {
+     "header": "Notes"
+    }
+   ],
+   "rows": [
+    [
+     "2026-10-05",
+     "Bench press",
+     "4x8 @ 60kg",
+     ""
+    ],
+    [
+     "2026-10-07",
+     "Squat",
+     "5x5 @ 80kg",
+     ""
+    ],
+    [
+     "2026-10-09",
+     "Deadlift",
+     "3x5 @ 100kg",
+     ""
+    ],
+    [
+     "2026-10-12",
+     "5k run",
+     "27:40",
+     "Felt strong in the last km"
+    ],
+    [
+     "2026-10-14",
+     "Pull-ups",
+     "4x6 bodyweight",
+     ""
+    ],
+    [
+     "2026-10-16",
+     "Yoga",
+     "45 min",
+     "Hips tight; need more stretching before squats"
+    ],
+    [
+     "2026-10-19",
+     "Overhead press",
+     "4x8 @ 40kg",
+     ""
+    ],
+    [
+     "2026-10-21",
+     "Row",
+     "4x10 @ 50kg",
+     ""
+    ],
+    [
+     "2026-10-23",
+     "Bike",
+     "60 min zone 2",
+     ""
+    ],
+    [
+     "2026-10-26",
+     "Bench press",
+     "4x8 @ 60kg",
+     ""
+    ],
+    [
+     "2026-10-28",
+     "Squat",
+     "5x5 @ 80kg",
+     ""
+    ],
+    [
+     "2026-10-30",
+     "Deadlift",
+     "3x5 @ 100kg",
+     ""
+    ],
+    [
+     "2026-11-02",
+     "5k run",
+     "27:40",
+     "Felt strong in the last km"
+    ],
+    [
+     "2026-11-04",
+     "Pull-ups",
+     "4x6 bodyweight",
+     ""
+    ],
+    [
+     "2026-11-06",
+     "Yoga",
+     "45 min",
+     "Hips tight; need more stretching before squats"
+    ],
+    [
+     "2026-11-09",
+     "Overhead press",
+     "4x8 @ 40kg",
+     ""
+    ],
+    [
+     "2026-11-11",
+     "Row",
+     "4x10 @ 50kg",
+     ""
+    ],
+    [
+     "2026-11-13",
+     "Bike",
+     "60 min zone 2",
+     ""
+    ],
+    [
+     "2026-11-16",
+     "Bench press",
+     "4x8 @ 60kg",
+     ""
+    ],
+    [
+     "2026-11-18",
+     "Squat",
+     "5x5 @ 80kg",
+     ""
+    ]
+   ],
+   "summary": [
+    {
+     "label": "Workouts logged",
+     "fn": "count",
+     "column": "Date"
+    }
+   ]
+  },
+  {
+   "name": "Weight",
+   "columns": [
+    {
+     "header": "Date",
+     "type": "date"
+    },
+    {
+     "header": "Weight (kg)",
+     "format": "0.0"
+    }
+   ],
+   "rows": [
+    [
+     "2026-10-05",
+     72.4
+    ],
+    [
+     "2026-10-12",
+     72.1
+    ],
+    [
+     "2026-10-19",
+     71.8
+    ],
+    [
+     "2026-10-26",
+     71.9
+    ],
+    [
+     "2026-11-02",
+     71.2
+    ],
+    [
+     "2026-11-09",
+     71.0
+    ],
+    [
+     "2026-11-16",
+     70.6
+    ]
+   ],
+   "summary": [
+    {
+     "label": "Average (kg)",
+     "fn": "average",
+     "column": "Weight (kg)",
+     "type": "number",
+     "format": "0.0"
+    },
+    {
+     "label": "Lowest (kg)",
+     "fn": "min",
+     "column": "Weight (kg)"
+    },
+    {
+     "label": "Highest (kg)",
+     "fn": "max",
+     "column": "Weight (kg)"
+    }
+   ],
+   "chart": {
+    "type": "line",
+    "title": "Weight over time",
+    "x": "Date",
+    "y": "Weight (kg)"
+   }
+  }
+ ]
+}

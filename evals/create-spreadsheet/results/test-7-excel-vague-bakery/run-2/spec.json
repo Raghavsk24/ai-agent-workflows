@@ -1,0 +1,24 @@
+{
+  "sheets": [
+    {
+      "name": "Sales",
+      "columns": [
+        {"header": "Date", "type": "date"},
+        {"header": "Item"},
+        {"header": "Category", "options": ["Bread", "Pastry", "Cake", "Drinks"]},
+        {"header": "Price", "type": "currency"},
+        {"header": "Cost to make", "type": "currency"},
+        {"header": "Quantity sold", "type": "number"},
+        {"header": "Notes"}
+      ],
+      "rows": [],
+      "summary": [
+        {"label": "Total quantity sold", "fn": "sum", "column": "Quantity sold", "type": "number"},
+        {"label": "Average price", "fn": "average", "column": "Price", "type": "currency"},
+        {"label": "Average cost to make", "fn": "average", "column": "Cost to make", "type": "currency"},
+        {"label": "Sales rows logged", "fn": "count", "column": "Item"}
+      ],
+      "chart": {"type": "bar", "title": "Quantity sold by category", "group_by": "Category", "value": "Quantity sold"}
+    }
+  ]
+}
