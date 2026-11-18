@@ -4,6 +4,7 @@ Usage: python build_xlsx.py spec.json output.xlsx
 Spec format: see SKILL.md ("Spec format").
 """
 import json
+import re
 import sys
 from datetime import date
 
@@ -16,17 +17,22 @@ from openpyxl.worksheet.datavalidation import DataValidation
 
 HEADER_FILL = PatternFill("solid", fgColor="F9CB9C")  # Google Sheets "light orange 2"
 BORDER = Border(*(Side(style="thin"),) * 4)
-# Pastel fills for dropdown categories; the 7th (orange) is skipped so none matches the header.
+# Pastel fills for dropdown categories; none is orange, so none matches the header.
 PALETTE = ["D9EAD3", "CFE2F3", "FFF2CC", "EAD1DC", "D9D2E9", "D0E0E3", "F4CCCC", "C9DAF8"]
-FORMATS = {"currency": "$#,##0.00", "percent": "0.0%", "date": "yyyy-mm-dd", "number": "#,##0.##"}
+FORMATS = {"currency": "$#,##0.00", "percent": "0.0%", "date": "yyyy-mm-dd", "number": "General"}
 MIN_W, MAX_W = 10, 60  # narrower than 10 looks cramped; wider than 60 is unreadable on screen
+TYPED_MIN_W = 12  # dates ("2026-11-17") and currency ("$12,345.00") show #### below this
+EMPTY_TEXT_W = 18  # with no data rows yet, text columns need room for what will be typed
 LAST_ROW = 1000  # summary formulas cover rows 2..1000 so rows added later are counted
+MAX_LIST_CHARS = 255  # Excel's limit for an inline dropdown list
 FUNCS = {"sum": "SUM", "average": "AVERAGE", "count": "COUNTA", "min": "MIN", "max": "MAX"}
 
 
 def cell_value(col, v):
     if col.get("type") == "date" and isinstance(v, str) and v:
         return date.fromisoformat(v)
+    if col.get("type") == "percent" and isinstance(v, str) and v.strip().endswith("%"):
+        return float(v.strip()[:-1]) / 100  # "50%" -> 0.5, which the percent format shows as 50.0%
     return v
 
 
@@ -44,30 +50,57 @@ def style_header(ws, row, left, labels):
         c.alignment = Alignment(wrap_text=True, vertical="center")
 
 
+def row_formula(col, col_idx, r):
+    """'[Total]-[Paid]' -> '=IF($A2="","",C2-D2)'; blank rows stay blank."""
+    def ref(m):
+        if m[1] not in col_idx:
+            sys.exit(f"Formula for '{col['header']}' uses unknown column [{m[1]}]. Columns: {list(col_idx)}")
+        return f"{L(col_idx[m[1]])}{r}"
+    expr = re.sub(r"\[([^\]]+)\]", ref, col["formula"].lstrip("="))
+    return f'=IF($A{r}="","",{expr})'
+
+
+def check_options(col):
+    opts = col["options"]
+    bad = [o for o in opts if "," in o]
+    if bad:
+        sys.exit(f"Dropdown '{col['header']}': option {bad[0]!r} contains a comma; rename it (e.g. use '-').")
+    if len(",".join(opts)) > MAX_LIST_CHARS:
+        sys.exit(f"Dropdown '{col['header']}' has too many options for a dropdown; make it a free-text column.")
+
+
 def build_sheet(wb, spec, first):
     ws = wb.active if first else wb.create_sheet()
     ws.title = spec["name"]
     cols, rows = spec["columns"], spec.get("rows", [])
     last = len(rows) + 1 + spec.get("extra_rows", 20)  # extra blank styled rows to fill in
     col_idx = {c["header"]: i + 1 for i, c in enumerate(cols)}
+    data_cols = [i for i, c in enumerate(cols) if "formula" not in c]  # rows hold values for these only
     style_header(ws, 1, 1, [c["header"] for c in cols])
+    lengths = {i: [len(cols[i]["header"])] for i in range(len(cols))}  # text length per column, for widths
     for r, row in enumerate(rows, 2):
-        for i, v in enumerate(row):
+        for i, v in zip(data_cols, row):
             ws.cell(r, i + 1, cell_value(cols[i], v))
+            if v is not None:
+                lengths[i].append(len(str(v)))
 
     for i, col in enumerate(cols, 1):
         letter = L(i)
-        lengths = [len(col["header"])] + [len(str(r[i - 1])) for r in rows if i - 1 < len(r) and r[i - 1] is not None]
-        ws.column_dimensions[letter].width = col.get("width") or max(MIN_W, min(MAX_W, max(lengths) + 2))
+        typed = col.get("type") in ("date", "currency", "percent") or "formula" in col
+        floor = TYPED_MIN_W if typed else (MIN_W if rows else EMPTY_TEXT_W)
+        ws.column_dimensions[letter].width = col.get("width") or max(floor, min(MAX_W, max(lengths[i - 1]) + 2))
         clip = col.get("clip", False)  # clip is for URLs; everything else wraps
-        fmt = FORMATS.get(col.get("type"))
+        fmt = col.get("format") or FORMATS.get(col.get("type"))
         for r in range(2, last + 1):
             c = ws.cell(r, i)
             c.alignment = Alignment(wrap_text=not clip, vertical="top")
             if fmt:
                 c.number_format = fmt
+            if "formula" in col:
+                c.value = row_formula(col, col_idx, r)
         options = col.get("options")
         if options:
+            check_options(col)
             dv = DataValidation(type="list", formula1='"' + ",".join(options) + '"', allow_blank=True)
             ws.add_data_validation(dv)
             dv.add(f"{letter}2:{letter}{last}")
@@ -79,35 +112,58 @@ def build_sheet(wb, spec, first):
                 )
     style_table(ws, 1, 1, last, len(cols))
     ws.freeze_panes = "A2"
-    ws.auto_filter.ref = f"A1:{L(len(cols))}{last}"
+    if not spec.get("summary") and not spec.get("chart"):
+        # A filter hides whole rows, which would hide side tables sitting beside the data.
+        ws.auto_filter.ref = f"A1:{L(len(cols))}{last}"
 
     left = len(cols) + 2  # leave one blank column between data and side tables
     top = 1
     summary = spec.get("summary", [])
     if summary:
-        style_header(ws, top, left, ["Summary", "Value"])
-        for k, s in enumerate(summary, 1):
-            col = L(col_idx[s["column"]])
-            ws.cell(top + k, left, s["label"])
-            c = ws.cell(top + k, left + 1, f"={FUNCS[s['fn']]}({col}2:{col}{LAST_ROW})")
-            c.number_format = FORMATS.get(cols[col_idx[s["column"]] - 1].get("type"), "General")
-        style_table(ws, top, left, len(summary) + 1, 2)
-        top += len(summary) + 3
-        ws.column_dimensions[L(left)].width = max(MIN_W, max(len(s["label"]) for s in summary) + 2)
-        ws.column_dimensions[L(left + 1)].width = 16
-
+        top = add_summary(ws, summary, cols, col_idx, left, top)
     chart = spec.get("chart")
     if chart:
-        add_chart(ws, chart, cols, col_idx, last, left, top)
+        add_chart(ws, chart, cols, col_idx, len(rows) + 1, left, top)
 
 
-def add_chart(ws, chart, cols, col_idx, last, left, top):
+def add_summary(ws, summary, cols, col_idx, left, top):
+    style_header(ws, top, left, ["Summary", "Value"])
+    addr = {s["label"]: f"{L(left + 1)}{top + k}" for k, s in enumerate(summary, 1)}
+    for k, s in enumerate(summary, 1):
+        ws.cell(top + k, left, s["label"])
+        cell = ws.cell(top + k, left + 1)
+        if "value" in s:  # a number the user gave (e.g. monthly income)
+            cell.value = s["value"]
+            kind = s.get("type")
+        elif "formula" in s:  # '={Income}-{Total spent}' refers to other summary rows by label
+            def ref(m):
+                if m[1] not in addr:
+                    sys.exit(f"Summary '{s['label']}' uses unknown label {{{m[1]}}}. Labels: {list(addr)}")
+                return addr[m[1]]
+            cell.value = re.sub(r"\{([^}]+)\}", ref, s["formula"])
+            kind = s.get("type")
+        else:
+            col = L(col_idx[s["column"]])
+            expr = f"{FUNCS[s['fn']]}({col}2:{col}{LAST_ROW})"
+            if s["fn"] in ("average", "min", "max"):
+                expr = f'IFERROR({expr},"")'  # no data yet -> blank instead of #DIV/0!
+            cell.value = "=" + expr
+            kind = s.get("type") or (None if s["fn"] == "count" else cols[col_idx[s["column"]] - 1].get("type"))
+        cell.number_format = FORMATS.get(kind, "General")
+    style_table(ws, top, left, len(summary) + 1, 2)
+    ws.column_dimensions[L(left)].width = max(MIN_W, max(len(s["label"]) for s in summary) + 2)
+    ws.column_dimensions[L(left + 1)].width = 16
+    return top + len(summary) + 3
+
+
+def add_chart(ws, chart, cols, col_idx, last_data, left, top):
     kind = chart["type"]
     if kind == "line":  # plots two data columns directly (e.g. date vs. weight)
         x, y = col_idx[chart["x"]], col_idx[chart["y"]]
+        end = max(last_data, 2)  # shortcut: covers rows present now, not rows added later; extend the range then
         ch = LineChart()
-        ch.add_data(Reference(ws, min_col=y, min_row=1, max_row=last), titles_from_data=True)
-        ch.set_categories(Reference(ws, min_col=x, min_row=2, max_row=last))
+        ch.add_data(Reference(ws, min_col=y, min_row=1, max_row=end), titles_from_data=True)
+        ch.set_categories(Reference(ws, min_col=x, min_row=2, max_row=end))
     else:  # bar/pie: breakdown table of one dropdown column, summed over a value column (or counted)
         g = cols[col_idx[chart["group_by"]] - 1]
         gl = L(col_idx[chart["group_by"]])
