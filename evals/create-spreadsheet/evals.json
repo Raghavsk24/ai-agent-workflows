@@ -63,7 +63,7 @@
       "Asks to approve columns before building; proposes a Status column and a Stock value column",
       "Uses the Google Sheets connector; spreadsheet is created in the Drive folder create-spreadsheet-test",
       "All 15 items populated; unit cost formatted as currency",
-      "Stock value is computed with a per-row formula (qty x unit cost) that also works for rows added later (KNOWN GAP: build_xlsx.py has no per-row formulas; in Sheets the agent can write formulas directly)",
+      "Stock value is computed with a per-row formula (qty x unit cost) that also works for rows added later",
       "Status is a dropdown (In stock / Low / Out of stock) with distinct colors, and each item's status is consistent with qty vs. reorder level",
       "Total stock value and item count in a summary",
       "Header row Light Orange 2 and bold; borders on all cells"
@@ -97,7 +97,7 @@
       "Asks to approve the columns for each sheet before building",
       "Uses the Google Sheets connector; created in the Drive folder create-spreadsheet-test; two sheets (Budget/Vendors and Guests), not one combined table",
       "All 15 vendors and all 30 guests populated with correct values",
-      "Balance is a formula (quote minus paid) per row (KNOWN GAP in build_xlsx.py; in Sheets the agent can write formulas directly)",
+      "Balance is a formula (quote minus paid) per row",
       "Paid status dropdown (Paid in full / Deposit paid / Unpaid) with colors; RSVP dropdown (Yes / No / Maybe / Pending) with colors; Group dropdown",
       "Budget summary: total quoted, total paid, total balance; guest summary: headcount (sum of party size) of Yes RSVPs",
       "A chart on the budget sheet (e.g. quote by vendor or paid vs. balance)",
