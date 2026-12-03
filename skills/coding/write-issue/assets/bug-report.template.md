@@ -1,7 +1,8 @@
 <!--
   Bug report skeleton. Fill every section with real, observed content.
   One line per paragraph, no hand-wrapping. A section that does not apply keeps
-  its heading and says "_N/A, <reason>_".
+  its heading and says "_N/A, <reason>_", except screenshots: with none to
+  include, add no screenshots heading or placeholder.
 -->
 
 ### Description

@@ -82,6 +82,8 @@ Always use `--body-file`, never `--body "...\n..."`. Use only flags listed by `g
 
 Fill every section of the chosen template with real content. A section that does not apply keeps its heading and says `_N/A, <reason>_`; never delete it silently.
 
+**Exception: screenshots.** With no screenshot to include, leave the screenshots section out of the body entirely: no heading, no `_N/A_`, no "none" note, no placeholder image link. This also applies when a repo template or issue form has a screenshots section. Include the section only when you have a real image file or URL to put in it.
+
 **Formatting rules.**
 
 - Each prose paragraph is one line in the source. GitHub wraps it; never hand-wrap. Newlines are for headings, list items, tables, code fences, and blank lines.
@@ -127,6 +129,7 @@ Before creating, confirm:
 - Every log, version, and path in the body was copied from real output; none is invented.
 - No secrets, tokens, or personal data appear anywhere, including screenshots and URLs.
 - Every label exists in `gh label list`.
+- A screenshots section appears only if it contains a real screenshot.
 - No two consecutive prose lines exist in the body (a hand-wrap); join them.
 
 If any item fails, fix it and check again.
