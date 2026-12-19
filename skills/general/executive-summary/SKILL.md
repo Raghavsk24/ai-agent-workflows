@@ -41,7 +41,7 @@ python scripts/count_words.py source.md --draft draft.md
 
 A `FAIL` line means the draft is outside its allowed range. Cut or add content (never filler) and rerun. Done when there is no `FAIL`.
 
-**Step 5: Deliver.** Print the summary in chat and save no file. Nothing else: no word counts, no preamble, no offer to go deeper.
+**Step 5: Deliver.** Reply in chat and save no file; write a `.md` file only if the user asked for one. Images are delivered differently in each (see [Images](#images)). Nothing else: no word counts, no preamble, no offer to go deeper.
 
 ## Format
 
@@ -76,7 +76,7 @@ Write for a reader skimming on the go: plain words, no jargon left unexplained, 
 
 ## Images
 
-If the document has an image, chart, or diagram that shows a takeaway's evidence, embed it as HTML, centered, directly under that takeaway. Put a blank line before the image and a blank line after it, and indent it 3 spaces so it stays inside the list item:
+If the document has an image, chart, or diagram that shows a takeaway's evidence, include it with that takeaway. In `draft.md`, write it as centered HTML directly under the takeaway, with a blank line before and after, indented 3 spaces so it stays inside the list item:
 
 ```markdown
 2. **Accuracy gain**: The new model beats the baseline by 8 points on every benchmark.
@@ -89,3 +89,8 @@ If the document has an image, chart, or diagram that shows a takeaway's evidence
 - Use the image's absolute URL. Skip any image with no usable URL, and skip decorative images.
 - At most two images, only where they add real value. Images don't count toward the word limit.
 - With no suitable image, include none.
+
+How the image is delivered depends on the output:
+
+- **Markdown file** (the user asked for a `.md` file): keep the HTML block in the file as written above. This is the only case where the image's code is part of the output.
+- **Chat reply** (the default): the reader sees the picture, never its code. Don't print the `<p>`/`<img>` block. Show the image with whatever the app offers for displaying one, such as a tool that sends or renders a file (download the image to a temp folder first if it needs a local file). Keep it under its takeaway if the app allows: reply up to that takeaway, show the image, then continue. Use `![alt](url)` only if you know this chat renders it as a picture. If the app can't display images, leave the image out, with no code, link, or note in its place.
