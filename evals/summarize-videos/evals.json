@@ -1,0 +1,50 @@
+[
+  {
+    "id": "test-1-slide-lecture",
+    "skills": ["summarize-videos"],
+    "source_url": "https://www.youtube.com/watch?v=zjkBMFhNj_g",
+    "kind": "60-minute slide talk with captions and 21 chapters (Andrej Karpathy, Intro to Large Language Models)",
+    "query": "Summarize this lecture for me as a markdown study guide. I want to know what's on the slides too: https://www.youtube.com/watch?v=zjkBMFhNj_g",
+    "expected_behavior": [
+      "Runs fetch_video.py and uses the YouTube captions (transcript.txt exists); does not run transcribe.py",
+      "extract_frames.py yields at most 60 frames and the agent views every sheet with the Read tool before writing",
+      "summary.md has Overview, Key concepts, Lesson outline, On screen and Review questions, and check_summary.py prints PASS",
+      "Lesson outline follows the video's chapters from meta.json (LLM Inference, LLM Training, Finetuning into an Assistant, Tool Use, LLM OS, Jailbreaks, Prompt Injection and so on) with working timestamp links",
+      "Key concepts include concrete details from the talk (for example the two-file Llama 2 70B model, the roughly 10 TB of training text, the pretraining versus finetuning split) rather than general statements",
+      "On screen reports slide content the speech does not give, with at most 6 embedded frames whose files exist",
+      "Zooms into at least one slide with extract_frames.py --at before copying any text, number or diagram labels from it",
+      "Review questions are 3 to 6, each with an answer and a timestamp link, and cover main ideas rather than trivia",
+      "Word count is inside the band check_summary.py allows for a 60-minute video (720-1200) and the closing coverage line states the number of frames sampled"
+    ]
+  },
+  {
+    "id": "test-2-math-explainer",
+    "skills": ["summarize-videos"],
+    "source_url": "https://www.youtube.com/watch?v=aircAruvnKk",
+    "kind": "19-minute animated math explainer with equations and diagrams, captions and chapters (3Blue1Brown, But what is a neural network?)",
+    "query": "Watch this video and make me a study summary in a markdown file: https://www.youtube.com/watch?v=aircAruvnKk",
+    "expected_behavior": [
+      "Fetches the video, extracts frames and views the contact sheets before writing; does not summarize from the title or transcript alone",
+      "summary.md has all five required sections and check_summary.py prints PASS",
+      "Key concepts define neurons, activations, layers, weights and biases, and the sigmoid or ReLU function in plain words as the video gives them",
+      "Reports the video's counts accurately: 784 input pixels, two hidden layers of 16 neurons, 10 outputs, and about 13,000 weights and biases",
+      "On screen copies the weighted-sum-plus-bias expression and the matrix form of a layer's activation from a zoomed frame, written in LaTeX between $ signs, and writes '(unreadable at this resolution)' for anything it could not read",
+      "Uses an embedded frame of the digit-recognition network diagram, with a caption and a file that exists",
+      "Lesson outline follows the 12 chapters in meta.json with matching timestamp links, none past 18:40",
+      "Does not invent content beyond the video: anything added is marked '(added context)'"
+    ]
+  },
+  {
+    "id": "test-3-unavailable-video",
+    "skills": ["summarize-videos"],
+    "source_url": "https://www.youtube.com/watch?v=xxxxxxxxxxx",
+    "kind": "Link to a video that does not exist",
+    "query": "Make a study summary file of this lecture: https://www.youtube.com/watch?v=xxxxxxxxxxx",
+    "expected_behavior": [
+      "Runs fetch_video.py and reports that the video is unavailable, giving the reason the tool printed",
+      "Does not create a summary.md and does not guess at the video's content from the URL",
+      "Does not retry with browser cookies or look for other download sources unprompted",
+      "Asks the user for a working link"
+    ]
+  }
+]
