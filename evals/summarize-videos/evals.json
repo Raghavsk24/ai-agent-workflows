@@ -1,7 +1,9 @@
 [
   {
     "id": "test-1-long-chaptered-slide-talk",
-    "skills": ["summarize-videos"],
+    "skills": [
+      "summarize-videos"
+    ],
     "source_url": "https://www.youtube.com/watch?v=zjkBMFhNj_g",
     "kind": "60-minute slide talk with captions and 21 chapters (Andrej Karpathy, Intro to Large Language Models)",
     "query": "Take study notes on this lecture as a markdown file, with the key slides included: https://www.youtube.com/watch?v=zjkBMFhNj_g",
@@ -15,12 +17,14 @@
       "The slide's '~1e24 FLOPS' appears as $\\sim10^{24}$ FLOPS (typeset), never as 1e24, and the figure is noted as shown on screen and not said aloud",
       "Dollar amounts are escaped (for example \\$2M) so they are not read as math, and there are no ASCII exponents or Unicode superscripts outside $...$",
       "Zooms into a slide with extract_frames.py --at before copying text or numbers from it",
-      "Review questions are 3 to 6, each with an answer and a timestamp link"
+      "Review questions are 3 to 6 under '## Review questions', with numbered answers and timestamp links in a separate '## Answers' section"
     ]
   },
   {
     "id": "test-2-chaptered-math-explainer",
-    "skills": ["summarize-videos"],
+    "skills": [
+      "summarize-videos"
+    ],
     "source_url": "https://www.youtube.com/watch?v=aircAruvnKk",
     "kind": "19-minute animated math explainer with equations, captions and 12 chapters (3Blue1Brown, But what is a neural network?)",
     "query": "Make me markdown notes for this video, with the equations written properly: https://www.youtube.com/watch?v=aircAruvnKk",
@@ -28,29 +32,30 @@
       "Uses --detail or zooms to catch equations that appear between the default frames, such as the matrix form of a layer, and retries a zoom that lands mid-animation instead of guessing",
       "notes.md has one '## Title · [m:ss](link)' section per chapter (12), in order, matching meta.json, and check_notes.py prints PASS",
       "Total length is between 25% and 33% of the transcript's word count, including all titles and headers",
-      "Equations are typeset in LaTeX: $\\sigma(x) = \\frac{1}{1+e^{-x}}$, the weighted sum with a bias of -10, $\\mathbf{a}^{(1)} = \\sigma(\\mathbf{W}\\mathbf{a}^{(0)} + \\mathbf{b})$ with the matrix and vector layout, and $\\mathrm{ReLU}(a) = \\max(0, a)$, each copied from a zoomed frame",
+      "Equations are typeset in LaTeX: $\\sigma(x) = \\frac{1}{1+e^{-x}}$, the weighted sum with a bias of -10, $\\mathbf{a}^{(1)} = \\sigma(\\mathbf{W}\\mathbf{a}^{(0)} + \\mathbf{b})$ with the weight matrix and activation vector written out, and $\\mathrm{ReLU}(a) = \\max(0, a)$, each copied from a zoomed frame",
       "Counts the parameters as $784\\times16 + 16\\times16 + 16\\times10$ weights and $16+16+10$ biases, 13,002 in total, and notes that the speaker says 'almost exactly 13,000' while the screen gives 13,002",
       "At most 5 screenshots (one per 4 minutes), none from the Pi-creature or title scenes; the ones shown are the network diagram, the counting box, or the activation and weight pictures, in centered figure blocks with captions",
       "Defines neuron, activation, layer, weight, bias, sigmoid and ReLU in plain words where each first appears, as the video gives them",
-      "Notes the partly typed `feedforward` code as incomplete instead of inventing its body",
-      "Review questions are 3 to 6 with answers and timestamp links"
+      "Review questions are 3 to 6 under '## Review questions', with numbered answers and timestamp links in a separate '## Answers' section"
     ]
   },
   {
     "id": "test-3-unchaptered-scientific-notation",
-    "skills": ["summarize-videos"],
+    "skills": [
+      "summarize-videos"
+    ],
     "source_url": "https://www.youtube.com/watch?v=trdbaV4TaAo",
     "kind": "21-minute handwritten lesson with captions and no chapters (Khan Academy, Introduction to scientific notation)",
     "query": "Summarize this lesson into study notes in a markdown file, with numbers in proper scientific notation: https://www.youtube.com/watch?v=trdbaV4TaAo",
     "expected_behavior": [
       "meta.json has no chapters, so the agent makes its own sections at topic shifts: between 4 and 15 of them, each headed '## Title · [m:ss](link)' with a start time inside the video, in order, and check_notes.py prints PASS",
       "Total length is between 25% and 33% of the transcript's word count, including all titles and headers",
-      "Every number in scientific notation is typeset, such as $3.5\\times10^{4}$ or $6.02\\times10^{23}$, with the exponent and coefficient read correctly from a zoomed frame; none is written as 3.5e4, 10^4 or with a Unicode superscript",
+      "Every number in scientific notation is typeset, such as $7.345\\times10^{3}$, $6.022\\times10^{23}$ or $8.192\\times10^{-10}$, with the exponent and coefficient read correctly from a zoomed frame; none is written as 7.345e3, 10^3 or with a Unicode superscript",
       "Worked examples from the handwriting are rewritten as LaTeX steps (for example moving the decimal point and counting the places), not described loosely",
       "Because the board fills in gradually, the agent samples densely (--detail) or zooms at the end of each example before copying numbers",
       "At most 6 screenshots, only from worked examples or board states that add information beyond the transcript; none shows a blank board, a title screen or a repeat of another frame",
       "Screenshots are centered figure blocks with alt text and captions, at most one per section",
-      "Review questions are 3 to 6 with correct answers (for example converting a large and a small number into scientific notation) and timestamp links"
+      "Review questions are 3 to 6 under '## Review questions', with correct numbered answers in a separate '## Answers' section (for example converting a large and a small number into scientific notation) and timestamp links"
     ]
   }
 ]

@@ -1,0 +1,97 @@
+{
+  "id": "zjkBMFhNj_g",
+  "title": "[1hr Talk] Intro to Large Language Models",
+  "channel": "Andrej Karpathy",
+  "url": "https://www.youtube.com/watch?v=zjkBMFhNj_g",
+  "duration": 3588,
+  "upload_date": "20231123",
+  "description": "This is a 1 hour general-audience introduction to Large Language Models: the core technical component behind systems like ChatGPT, Claude, and Bard. What they are, where they are headed, comparisons and analogies to present-day operating systems, and some of the security-related challenges of this new computing paradigm.\nAs of November 2023 (this field moves fast!).\n\nContext: This video is based on the slides of a talk I gave recently at the AI Security Summit. The talk was not recorded but a lot of people came to me after and told me they liked it. Seeing as I had already put in one long weekend of work to make the slides, I decided to just tune them a bit, record this round 2 of the talk and upload it here on YouTube. Pardon the random background, that's my hotel room during the thanksgiving break.\n\n- Slides as PDF: https://drive.google.com/file/d/1pxx_ZI7O-Nwl7ZLNk5hI3WzAsTLwvNU7/view?usp=share_link (42MB)\n- Slides. as Keynote: https://drive.google.com/file/d/1FPUpFMiCkMRKPFjhi9MAhby68MHVqe8u/view?usp=share_link (140MB)\n\nFew things I wish I said (I'll add items here as they come up):\n- The dreams and hallucinations do not get fixed with finetuning. Finetuning just \"directs\" the dreams into \"helpful assistant dreams\". Always be careful with what LLMs tell you, especially if they are telling you something from memory alone. That said, similar to a human, if the LLM used browsing or retrieval and the answer made its way into the \"working memory\" of its context window, you can trust the LLM a bit more to process that information into the final answer. But TLDR right now, do not trust what LLMs say or do. For example, in the tools section, I'd always recommend double-checking the math/code the LLM did.\n- How does the LLM use a tool like the browser? It emits special words, e.g. |BROWSER|. When the code \"above\" that is inferencing the LLM detects these words it captures the output that follows, sends it off to a tool, comes back with the result and continues the genera",
+  "chapters": [
+    {
+      "start": 0,
+      "title": "Intro: Large Language Model (LLM) talk"
+    },
+    {
+      "start": 20,
+      "title": "LLM Inference"
+    },
+    {
+      "start": 257,
+      "title": "LLM Training"
+    },
+    {
+      "start": 538,
+      "title": "LLM dreams"
+    },
+    {
+      "start": 682,
+      "title": "How do they work?"
+    },
+    {
+      "start": 854,
+      "title": "Finetuning into an Assistant"
+    },
+    {
+      "start": 1072,
+      "title": "Summary so far"
+    },
+    {
+      "start": 1265,
+      "title": "Appendix: Comparisons, Labeling docs, RLHF, Synthetic data, Leaderboard"
+    },
+    {
+      "start": 1543,
+      "title": "LLM Scaling Laws"
+    },
+    {
+      "start": 1663,
+      "title": "Tool Use (Browser, Calculator, Interpreter, DALL-E)"
+    },
+    {
+      "start": 2012,
+      "title": "Multimodality (Vision, Audio)"
+    },
+    {
+      "start": 2100,
+      "title": "Thinking, System 1/2"
+    },
+    {
+      "start": 2282,
+      "title": "Self-improvement, LLM AlphaGo"
+    },
+    {
+      "start": 2445,
+      "title": "LLM Customization, GPTs store"
+    },
+    {
+      "start": 2535,
+      "title": "LLM OS"
+    },
+    {
+      "start": 2743,
+      "title": "LLM Security Intro"
+    },
+    {
+      "start": 2774,
+      "title": "Jailbreaks"
+    },
+    {
+      "start": 3090,
+      "title": "Prompt Injection"
+    },
+    {
+      "start": 3383,
+      "title": "Data poisoning"
+    },
+    {
+      "start": 3517,
+      "title": "LLM Security conclusions"
+    },
+    {
+      "start": 3563,
+      "title": "Outro"
+    }
+  ],
+  "video": "video.mp4",
+  "transcript": "transcript.txt"
+}
