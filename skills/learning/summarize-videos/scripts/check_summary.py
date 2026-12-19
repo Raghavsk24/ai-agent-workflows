@@ -17,9 +17,13 @@ TS_LINK = re.compile(r"\[(\d+:\d\d(?::\d\d)?)\]\(")
 
 
 def word_band(minutes):
-    """About 12-30 words per minute of video, never under 250 or over 1,200 words."""
+    """About 12-40 words per minute of video, never under 250 or over 1,500 words.
+
+    The upper rate was 30 until the first eval runs: complete drafts of a 19-minute and a 60-minute
+    lecture (concepts, outline, on-screen formulas, review questions) came out near 40 words a minute.
+    """
     low = max(250, round(12 * minutes))
-    high = min(1200, max(450, round(30 * minutes)))
+    high = min(1500, max(700, round(40 * minutes)))
     return low, high
 
 

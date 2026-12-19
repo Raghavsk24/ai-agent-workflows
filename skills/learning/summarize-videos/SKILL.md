@@ -57,7 +57,7 @@ Local Whisper; a few minutes per 30 minutes of video. Whisper mishears technical
 python scripts/extract_frames.py video-summary/<slug>
 ```
 
-Picks up to 60 frames (scene changes, chapter starts, and a filler wherever 60 seconds would pass with none) and tiles four per sheet in `sheets/`, each labeled with its timestamp. It can take a few minutes on a long video. Use `--detail` (up to 120 frames, at most 15 seconds apart) when the content builds up on screen: handwriting or a whiteboard, live coding, step-by-step derivations. Slide changes are caught by the default.
+Picks up to 60 frames (scene changes, chapter starts, and a filler wherever 60 seconds would pass with none) and tiles four per sheet in `sheets/`, each labeled with its timestamp. It can take a few minutes on a long video. Use `--detail` (up to 120 frames, at most 15 seconds apart) when the content builds up on screen: handwriting or a whiteboard, live coding, step-by-step derivations, and animated math explainers, whose gradual changes trigger few scene cuts. Slide changes are caught by the default.
 
 **Step 4: Read `transcript.txt` in full.** Note what is taught, in what order, with the definitions, claims, numbers, names and examples. Read `meta.json` for the title, channel, duration and chapters. Chapters become the lesson outline's skeleton; with none, split at the topic shifts in the transcript. Read the `description` for resources the video links to.
 
@@ -67,7 +67,7 @@ Picks up to 60 frames (scene changes, chapter starts, and a filler wherever 60 s
 python scripts/extract_frames.py video-summary/<slug> --at 12:34 --at 1:02:05
 ```
 
-Read the printed `zoom_*.jpg` paths. Describe only frames you looked at. If a sheet can't be viewed, say so in the summary instead of guessing.
+Read the printed `zoom_*.jpg` paths. A zoom can land mid-animation, with text half drawn; zoom again a few seconds later instead of guessing. Describe only frames you looked at. If a sheet can't be viewed, say so in the summary instead of guessing.
 
 **Step 6: Write `video-summary/<slug>/summary.md`** using the template and rules below.
 
@@ -124,7 +124,7 @@ def relu(x):
 
 ## Rules
 
-- **Length:** about 12 to 30 words per minute of video, between 250 and 1,200 words. `check_summary.py` enforces the band.
+- **Length:** about 12 to 40 words per minute of video, between 250 and 1,500 words. `check_summary.py` enforces the band.
 - **Key concepts:** 4 to 12, each with a timestamp and a definition in plain words. Define a term the way the video does; if the video uses a term without defining it, give the usage ("the speaker uses X to mean ...").
 - **Lesson outline:** chapter-sized, 5 to 15 entries in video order. Skip intros, outros and sponsor reads, except a one-word entry for a sponsor.
 - **Exactness:** copy formulas, code, numbers and names exactly from a zoomed frame, in LaTeX between `$` signs for math and a fenced block with a language for code. If something is unreadable, write "(unreadable at this resolution)" instead of guessing. If the speaker corrects a slip, use the corrected version.
