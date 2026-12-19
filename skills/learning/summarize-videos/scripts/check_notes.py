@@ -101,7 +101,7 @@ def check(path):
     fails = []
 
     heads = re.findall(r"^##\s+(.*?)\s*$", text, flags=re.M)
-    for need in ("Overview", "Review questions"):
+    for need in ("Overview", "Review questions", "Answers"):
         if need not in heads:
             fails.append(f"missing section '## {need}'")
 
@@ -172,9 +172,13 @@ def check(path):
     if UNICODE_SUPER.search(prose):
         fails.append("Unicode superscripts or subscripts outside math; typeset them in $...$")
 
-    questions = len(re.findall(r"^\s*\*\*Q\d*\.?\*\*", text, flags=re.M))
-    if questions < MIN_QUESTIONS:
-        fails.append(f"{questions} questions; write at least {MIN_QUESTIONS} as '**Q1.** ...' with '**A1.** ...'")
+    parts = {s.splitlines()[0].strip(): s for s in re.split(r"^##\s", text, flags=re.M)[1:]}
+    qs = len(re.findall(r"^\s*\*\*Q\d*\.?\*\*", parts.get("Review questions", ""), flags=re.M))
+    ans = len(re.findall(r"^\s*\*\*A\d*\.?\*\*", parts.get("Answers", ""), flags=re.M))
+    if qs < MIN_QUESTIONS:
+        fails.append(f"{qs} questions under '## Review questions'; write at least {MIN_QUESTIONS} as '**Q1.** ...'")
+    if ans != qs:
+        fails.append(f"{qs} questions but {ans} answers under '## Answers'; give each '**A1.** ...' in the separate Answers section")
 
     print(f"words: {count:,} (band {low:,}-{high:,}), sections: {len(sections)}, screenshots: {len(imgs)}/{cap}")
     for f in dict.fromkeys(fails):
