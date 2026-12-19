@@ -20,8 +20,8 @@ This repository tracks all the skills I've personally created to have my AI agen
     <td><code>create-readme</code>, <code>open-pr</code>, <code>write-commits</code>, <code>write-issue</code></td>
   </tr>
   <tr>
-    <td>Education</td>
-    <td><code>summarize-cs-128-lessons</code></td>
+    <td>Learning</td>
+    <td><code>summarize-cs-128-lessons</code>, <code>summarize-videos</code></td>
   </tr>
   <tr>
     <td>General</td>
