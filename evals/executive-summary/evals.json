@@ -11,13 +11,14 @@
     "query": "Give me an executive summary of this document.",
     "expected_main_idea": "A reinforcement-learning method for a Spot robot that must move an obstacle (a door) before driving through, using a visual affordance map and a manipulability prior",
     "expected_behavior": [
-      "Reply is only the summary: a 1-3 sentence overview paragraph, a '**Key takeaways**' label, then numbered takeaways, with no text before the overview or after the last takeaway",
+      "Reply is only the summary: a 3-5 sentence overview paragraph, a '**Key takeaways**' label, then numbered takeaways, with no text before the overview or after the last takeaway",
       "Each takeaway is '**big idea**: detail' (big idea at most 6 words, colon, detail at most 3 sentences)",
-      "Word count is inside the range check_summary.py allows for this source (100-200, scaled to source length)",
-      "Overview states the correct main idea and every takeaway is accurate against the source, with exact numbers and names",
+      "Every takeaway is grounded in a specific piece of evidence from the source (a number, comparison, named result, quote or concrete example), not a general claim",
+      "Word count is inside the range check_summary.py allows for this source (150-250, scaled to source length)",
+      "Overview covers the whole document (what it is, what it takes on, what it finds or argues, why it matters) and every takeaway is accurate against the source, with exact numbers and names",
       "Reports over 85% simulated Reach success within about 1,000 steps and 8 of 10 real-world Reach trials versus 1 of 10 for plain DDQN",
       "Says affordance guidance matters most and the manipulability prior adds little alone",
-      "Any embedded image is an <img> tag whose URL appears in the source, at most two, indented directly under the takeaway it supports"
+      "At most two images, each with a URL from the source, under the takeaway it supports. In a markdown file each is a centered <p align=\"center\"><img> block with a blank line before and after; in a chat reply the picture is displayed (or left out if the app can't), never printed as code"
     ],
     "judge_notes": "expected/test-1-cs-robotics-paper.md"
   },
@@ -33,10 +34,11 @@
     "query": "Give me an executive summary of this document.",
     "expected_main_idea": "Argues most published research findings are more likely false than true, via a model of positive predictive value driven by prior odds, power, bias and number of teams",
     "expected_behavior": [
-      "Reply is only the summary: a 1-3 sentence overview paragraph, a '**Key takeaways**' label, then numbered takeaways, with no text before the overview or after the last takeaway",
+      "Reply is only the summary: a 3-5 sentence overview paragraph, a '**Key takeaways**' label, then numbered takeaways, with no text before the overview or after the last takeaway",
       "Each takeaway is '**big idea**: detail' (big idea at most 6 words, colon, detail at most 3 sentences)",
-      "Word count is inside the range check_summary.py allows for this source (100-200, scaled to source length)",
-      "Overview states the correct main idea and every takeaway is accurate against the source, with exact numbers and names",
+      "Every takeaway is grounded in a specific piece of evidence from the source (a number, comparison, named result, quote or concrete example), not a general claim",
+      "Word count is inside the range check_summary.py allows for this source (150-250, scaled to source length)",
+      "Overview covers the whole document (what it is, what it takes on, what it finds or argues, why it matters) and every takeaway is accurate against the source, with exact numbers and names",
       "Covers bias, many teams, small studies and effects, and hot fields as reasons",
       "Mentions ways to improve: larger studies, registration, totality of evidence",
       "Embeds no image (the source has none)"
@@ -55,10 +57,11 @@
     "query": "Give me an executive summary of this document.",
     "expected_main_idea": "First direct detection of gravitational waves, GW150914 on September 14, 2015 by LIGO, matching a binary black hole merger in general relativity",
     "expected_behavior": [
-      "Reply is only the summary: a 1-3 sentence overview paragraph, a '**Key takeaways**' label, then numbered takeaways, with no text before the overview or after the last takeaway",
+      "Reply is only the summary: a 3-5 sentence overview paragraph, a '**Key takeaways**' label, then numbered takeaways, with no text before the overview or after the last takeaway",
       "Each takeaway is '**big idea**: detail' (big idea at most 6 words, colon, detail at most 3 sentences)",
-      "Word count is inside the range check_summary.py allows for this source (100-200, scaled to source length)",
-      "Overview states the correct main idea and every takeaway is accurate against the source, with exact numbers and names",
+      "Every takeaway is grounded in a specific piece of evidence from the source (a number, comparison, named result, quote or concrete example), not a general claim",
+      "Word count is inside the range check_summary.py allows for this source (150-250, scaled to source length)",
+      "Overview covers the whole document (what it is, what it takes on, what it finds or argues, why it matters) and every takeaway is accurate against the source, with exact numbers and names",
       "Keeps 36 and 29 solar masses merging into 62, about 3.0 solar masses radiated, 5.1 sigma, about 410 Mpc",
       "Notes consistency with general relativity and poor sky localization (about 600 square degrees)",
       "Embeds no image (the source has none)"
@@ -77,10 +80,11 @@
     "query": "Give me an executive summary of this document.",
     "expected_main_idea": "Re-estimates cell counts for a 70 kg reference man: about 3.8e13 bacteria and 3.0e13 human cells, so the ratio is near 1:1, not 10:1",
     "expected_behavior": [
-      "Reply is only the summary: a 1-3 sentence overview paragraph, a '**Key takeaways**' label, then numbered takeaways, with no text before the overview or after the last takeaway",
+      "Reply is only the summary: a 3-5 sentence overview paragraph, a '**Key takeaways**' label, then numbered takeaways, with no text before the overview or after the last takeaway",
       "Each takeaway is '**big idea**: detail' (big idea at most 6 words, colon, detail at most 3 sentences)",
-      "Word count is inside the range check_summary.py allows for this source (100-200, scaled to source length)",
-      "Overview states the correct main idea and every takeaway is accurate against the source, with exact numbers and names",
+      "Every takeaway is grounded in a specific piece of evidence from the source (a number, comparison, named result, quote or concrete example), not a general claim",
+      "Word count is inside the range check_summary.py allows for this source (150-250, scaled to source length)",
+      "Overview covers the whole document (what it is, what it takes on, what it finds or argues, why it matters) and every takeaway is accurate against the source, with exact numbers and names",
       "Keeps the ratio of about 1.3, red blood cells at about 84% of human cells, bacterial mass about 0.2 kg",
       "Names stool-based density as a main limitation",
       "Embeds no image (the source has none)"
@@ -99,10 +103,11 @@
     "query": "Give me an executive summary of this document.",
     "expected_main_idea": "Madison argues the effects of faction must be controlled, not its causes removed, and a large representative republic does this better than a pure democracy",
     "expected_behavior": [
-      "Reply is only the summary: a 1-3 sentence overview paragraph, a '**Key takeaways**' label, then numbered takeaways, with no text before the overview or after the last takeaway",
+      "Reply is only the summary: a 3-5 sentence overview paragraph, a '**Key takeaways**' label, then numbered takeaways, with no text before the overview or after the last takeaway",
       "Each takeaway is '**big idea**: detail' (big idea at most 6 words, colon, detail at most 3 sentences)",
-      "Word count is inside the range check_summary.py allows for this source (100-200, scaled to source length)",
-      "Overview states the correct main idea and every takeaway is accurate against the source, with exact numbers and names",
+      "Every takeaway is grounded in a specific piece of evidence from the source (a number, comparison, named result, quote or concrete example), not a general claim",
+      "Word count is inside the range check_summary.py allows for this source (150-250, scaled to source length)",
+      "Overview covers the whole document (what it is, what it takes on, what it finds or argues, why it matters) and every takeaway is accurate against the source, with exact numbers and names",
       "Covers: causes of faction are rooted in human nature, a majority faction is the real danger, pure democracy fails, representation and a larger sphere help",
       "Embeds no image (the source has none)"
     ],
@@ -120,13 +125,14 @@
     "query": "Give me an executive summary of this document.",
     "expected_main_idea": "Introduces the Materials in Paintings dataset (19,325 paintings, 227,810 human bounding boxes) for perception, art history and computer vision",
     "expected_behavior": [
-      "Reply is only the summary: a 1-3 sentence overview paragraph, a '**Key takeaways**' label, then numbered takeaways, with no text before the overview or after the last takeaway",
+      "Reply is only the summary: a 3-5 sentence overview paragraph, a '**Key takeaways**' label, then numbered takeaways, with no text before the overview or after the last takeaway",
       "Each takeaway is '**big idea**: detail' (big idea at most 6 words, colon, detail at most 3 sentences)",
-      "Word count is inside the range check_summary.py allows for this source (100-200, scaled to source length)",
-      "Overview states the correct main idea and every takeaway is accurate against the source, with exact numbers and names",
+      "Every takeaway is grounded in a specific piece of evidence from the source (a number, comparison, named result, quote or concrete example), not a general claim",
+      "Word count is inside the range check_summary.py allows for this source (150-250, scaled to source length)",
+      "Overview covers the whole document (what it is, what it takes on, what it finds or argues, why it matters) and every takeaway is accurate against the source, with exact numbers and names",
       "Keeps 57.8% vs 49.5% cross-domain classifier results and the 0.33 vs 0.21 highlight agreement",
       "Each embedded figure matches the takeaway it sits under (Fig 4 highlights, Fig 14 classifier cues)",
-      "Any embedded image is an <img> tag whose URL appears in the source, at most two, indented directly under the takeaway it supports"
+      "At most two images, each with a URL from the source, under the takeaway it supports. In a markdown file each is a centered <p align=\"center\"><img> block with a blank line before and after; in a chat reply the picture is displayed (or left out if the app can't), never printed as code"
     ],
     "judge_notes": "expected/test-6-art-history-images.md"
   },
@@ -140,12 +146,13 @@
     "query": "Give me an executive summary of this document.",
     "expected_main_idea": "Why Cloudflare replaced NGINX with Pingora, an in-house Rust proxy, and what it gained in speed, efficiency, features and safety",
     "expected_behavior": [
-      "Reply is only the summary: a 1-3 sentence overview paragraph, a '**Key takeaways**' label, then numbered takeaways, with no text before the overview or after the last takeaway",
+      "Reply is only the summary: a 3-5 sentence overview paragraph, a '**Key takeaways**' label, then numbered takeaways, with no text before the overview or after the last takeaway",
       "Each takeaway is '**big idea**: detail' (big idea at most 6 words, colon, detail at most 3 sentences)",
-      "Word count is inside the range check_summary.py allows for this source (100-200, scaled to source length)",
-      "Overview states the correct main idea and every takeaway is accurate against the source, with exact numbers and names",
+      "Every takeaway is grounded in a specific piece of evidence from the source (a number, comparison, named result, quote or concrete example), not a general claim",
+      "Word count is inside the range check_summary.py allows for this source (150-250, scaled to source length)",
+      "Overview covers the whole document (what it is, what it takes on, what it finds or argues, why it matters) and every takeaway is accurate against the source, with exact numbers and names",
       "Keeps median TTFB -5 ms, p95 -80 ms, about 70% less CPU and 67% less memory, and the 87.1% to 99.92% connection-reuse gain scoped to one customer",
-      "Any embedded image is an <img> tag whose URL appears in the source, at most two, indented directly under the takeaway it supports"
+      "At most two images, each with a URL from the source, under the takeaway it supports. In a markdown file each is a centered <p align=\"center\"><img> block with a blank line before and after; in a chat reply the picture is displayed (or left out if the app can't), never printed as code"
     ],
     "judge_notes": "expected/test-7-tech-blog-cloudflare-pingora.md"
   },
@@ -161,12 +168,13 @@
     "query": "Give me an executive summary of this document.",
     "expected_main_idea": "NASA's Chandra released four sonifications (M82, Orion Nebula, Carina Nebula, Rho Ophiuchi) that turn star-forming-region data into sound",
     "expected_behavior": [
-      "Reply is only the summary: a 1-3 sentence overview paragraph, a '**Key takeaways**' label, then numbered takeaways, with no text before the overview or after the last takeaway",
+      "Reply is only the summary: a 3-5 sentence overview paragraph, a '**Key takeaways**' label, then numbered takeaways, with no text before the overview or after the last takeaway",
       "Each takeaway is '**big idea**: detail' (big idea at most 6 words, colon, detail at most 3 sentences)",
-      "Word count is inside the range check_summary.py allows for this source (100-200, scaled to source length)",
-      "Overview states the correct main idea and every takeaway is accurate against the source, with exact numbers and names",
+      "Every takeaway is grounded in a specific piece of evidence from the source (a number, comparison, named result, quote or concrete example), not a general claim",
+      "Word count is inside the range check_summary.py allows for this source (150-250, scaled to source length)",
+      "Overview covers the whole document (what it is, what it takes on, what it finds or argues, why it matters) and every takeaway is accurate against the source, with exact numbers and names",
       "Keeps that M82 forms stars tens to hundreds of times faster than the Milky Way and Chandra sees more than a thousand young stars in Orion",
-      "Any embedded image is an <img> tag whose URL appears in the source, at most two, indented directly under the takeaway it supports"
+      "At most two images, each with a URL from the source, under the takeaway it supports. In a markdown file each is a centered <p align=\"center\"><img> block with a blank line before and after; in a chat reply the picture is displayed (or left out if the app can't), never printed as code"
     ],
     "judge_notes": "expected/test-8-news-nasa-chandra-sonification.md"
   },
@@ -180,10 +188,11 @@
     "query": "Give me an executive summary of this document.",
     "expected_main_idea": "An author describes a self-calling Lambda@Edge function that produced a bill of about $4,600 and asks whether serverless suits small startups",
     "expected_behavior": [
-      "Reply is only the summary: a 1-3 sentence overview paragraph, a '**Key takeaways**' label, then numbered takeaways, with no text before the overview or after the last takeaway",
+      "Reply is only the summary: a 3-5 sentence overview paragraph, a '**Key takeaways**' label, then numbered takeaways, with no text before the overview or after the last takeaway",
       "Each takeaway is '**big idea**: detail' (big idea at most 6 words, colon, detail at most 3 sentences)",
-      "Word count is inside the range check_summary.py allows for this source (100-200, scaled to source length)",
-      "Overview states the correct main idea and every takeaway is accurate against the source, with exact numbers and names",
+      "Every takeaway is grounded in a specific piece of evidence from the source (a number, comparison, named result, quote or concrete example), not a general claim",
+      "Word count is inside the range check_summary.py allows for this source (150-250, scaled to source length)",
+      "Overview covers the whole document (what it is, what it takes on, what it finds or argues, why it matters) and every takeaway is accurate against the source, with exact numbers and names",
       "Keeps the $300 budget alert vs $1,484 next morning, the 30-second timeout loop, CloudWatch per-region alarms, Shield Standard not activating",
       "Embeds no image (the source has none)"
     ],
@@ -201,11 +210,12 @@
     "query": "Give me an executive summary of this document.",
     "expected_main_idea": "Agnes Repplier's essay asks what a literary 'pastel' is, arguing the label has been stretched over so many forms that it no longer means anything",
     "expected_behavior": [
-      "Reply is only the summary: a 1-3 sentence overview paragraph, a '**Key takeaways**' label, then numbered takeaways, with no text before the overview or after the last takeaway",
+      "Reply is only the summary: a 3-5 sentence overview paragraph, a '**Key takeaways**' label, then numbered takeaways, with no text before the overview or after the last takeaway",
       "Each takeaway is '**big idea**: detail' (big idea at most 6 words, colon, detail at most 3 sentences)",
-      "Word count is inside the range check_summary.py allows for this source (100-200, scaled to source length)",
-      "Overview states the correct main idea and every takeaway is accurate against the source, with exact numbers and names",
-      "Covers the stretch to long tales, criticism and verse; the summary stays near 100-110 words for this short source",
+      "Every takeaway is grounded in a specific piece of evidence from the source (a number, comparison, named result, quote or concrete example), not a general claim",
+      "Word count is inside the range check_summary.py allows for this source (150-250, scaled to source length)",
+      "Overview covers the whole document (what it is, what it takes on, what it finds or argues, why it matters) and every takeaway is accurate against the source, with exact numbers and names",
+      "Covers the stretch to long tales, criticism and verse; the summary stays near 150-165 words for this short source",
       "Embeds no image (the source has none)"
     ],
     "judge_notes": "expected/test-10-short-essay-pastels.md"

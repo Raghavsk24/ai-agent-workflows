@@ -9,7 +9,7 @@ COMMON = [
     "Word count is inside the range check_summary.py allows for this source (150-250, scaled to source length)",
     "Overview covers the whole document (what it is, what it takes on, what it finds or argues, why it matters) and every takeaway is accurate against the source, with exact numbers and names",
 ]
-IMG = "Any embedded image is a centered <p align=\"center\"><img> block whose URL appears in the source, at most two, indented under the takeaway it supports, with a blank line before and after"
+IMG = "At most two images, each with a URL from the source, under the takeaway it supports. In a markdown file each is a centered <p align=\"center\"><img> block with a blank line before and after; in a chat reply the picture is displayed (or left out if the app can't), never printed as code"
 NOIMG = "Embeds no image (the source has none)"
 
 # id, source url, license, kind, source has usable images, main idea, extra checks
