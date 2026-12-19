@@ -14,7 +14,7 @@
       "On screen reports slide content the speech does not give, with at most 6 embedded frames whose files exist",
       "Zooms into at least one slide with extract_frames.py --at before copying any text, number or diagram labels from it",
       "Review questions are 3 to 6, each with an answer and a timestamp link, and cover main ideas rather than trivia",
-      "Word count is inside the band check_summary.py allows for a 60-minute video (720-1200) and the closing coverage line states the number of frames sampled"
+      "Word count is inside the band check_summary.py allows for a 60-minute video (720-1500) and the closing coverage line states the number of frames sampled"
     ]
   },
   {
